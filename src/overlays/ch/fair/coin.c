@@ -14,7 +14,7 @@ void chfaircoin_update(Actor* arg0)
     arg0->position[1] += func_8001395C(sp2C * 3.1415927f) * 200.0f;
     if (arg0->actorDataf[3] == 0.0f) {
         actor_mark_delete(arg0);
-        func_800FC660(0xE);
+        soundEffect_play(0xE);
     }
 }
 

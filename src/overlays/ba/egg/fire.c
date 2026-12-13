@@ -96,7 +96,7 @@ void func_80800250_baeggfire(PlayerState* arg0) {
 	sp30 = func_800944F8(arg0, (s32)arg0->unk6C->unk10);
 	if (arg0->unk6C->unk4 == 0)
 	{
-		arg0->unk6C->unk10 = func_80094510(arg0);
+		arg0->unk6C->unk10 = player_getCurrentEggType(arg0);
 	}
 	temp_v0 = func_800944E0(arg0, (s32)arg0->unk6C->unk10);
 	if (arg0->unk6C->unk4 == 0)

@@ -534,7 +534,7 @@ void func_80800FE0_chstonepillar(Actor* arg0)
         if (collectable_isCollected(8U, 1U) == 0)
         {
             func_808010CC_chstonepillar(arg0);
-            func_800FC660(0x17U);
+            soundEffect_play(0x17U);
         }
     }
 }
@@ -589,7 +589,7 @@ s32 func_80801238_chstonepillar(Actor* arg0)
     sp28 = actor_getAdditionalMem(arg0, 0U);
     if ((timer_reachedZero(&arg0->unk58) != 0) && (((u32)arg0->marker->unk24_22) != 0x19F) && (collectable_isCollected(8U, 1U) == 0) && (sp28->unk2C != 4) && (func_8080112C_chstonepillar(arg0) != 0))
     {
-        func_800FC660(0xEU);
+        soundEffect_play(0xEU);
     }
     if (sp28->unk24 > 0.0f)
     {

@@ -341,7 +341,7 @@ void func_808005AC_chintroticker(Actor* actor)
     MapId currentMap;
 
     currentMap = map_getCurrent();
-    if (func_800DA9E4(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG, 0) != 0)
+    if (flag_getAndSetValue(FLAG0_000_STATE_CANARY_MARY_CAGE_TRIGGER_DIALOG, 0) != 0)
     {
         for (index = 0; index < 0x1C; index++)
         {

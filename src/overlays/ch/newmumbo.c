@@ -139,7 +139,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			return;
 		case 7:
 			arg0->unk74_0 = 1;
-			if (func_800DA9E4(FLAG_07D_FTT_MUMBO, 1) == 0)
+			if (flag_getAndSetValue(FLAG_07D_FTT_MUMBO, 1) == 0)
 			{
 				func_808000DC_chnewmumbo(arg0, 0x11D6U, 7U);
 			}
@@ -170,7 +170,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			func_800904C8(0x8D);
 			func_80090590(0x3C, arg0->position);
 			temp_v1->unk0 = 1;
-			if (func_800DA9E4(FLAG_429_FTT_MUMBO_USED, 1) == 0)
+			if (flag_getAndSetValue(FLAG_429_FTT_MUMBO_USED, 1) == 0)
 			{
 				func_80800000_chnewmumbo(arg0, 5, 1);
 				func_808000DC_chnewmumbo(arg0, 0x11E6U, 0xFU);

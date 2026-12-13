@@ -57,7 +57,7 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
         flag_setValueTrue(arg0->unk74_7 + 0xA1D);
         func_8010A624(arg0);
         _chexploder_entrypoint_3(arg0, sp2C, 0xCU);
-        func_800FC660(0xE);
+        soundEffect_play(0xE);
         temp_v0 = _subaddiefind_entrypoint_1(arg0, arg0->unk6C_9, -1, 0);
         if (temp_v0 != NULL)
         {

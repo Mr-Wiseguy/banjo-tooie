@@ -1192,7 +1192,7 @@ s32 func_800F711C(s32 arg0) {
 }
 
 s32 func_800F7150(s32 arg0) {
-    return func_80094510(D_80135490.unk0[arg0]) == 7;
+    return player_getCurrentEggType(D_80135490.unk0[arg0]) == 7;
 }
 
 s32 func_800F7180(s32 arg0) {

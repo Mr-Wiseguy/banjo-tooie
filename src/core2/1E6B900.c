@@ -711,7 +711,7 @@ s32 func_800944F8(PlayerState* arg0, s32 arg1)
 }
 
 //Return current egg type
-s32 func_80094510(PlayerState* arg0)
+s32 player_getCurrentEggType(PlayerState* arg0)
 {
     //arg0->unk64[0] is the index of the egg cycle pointer to reference. arg0->unk64[1] is the current egg cycle index
     return *(arg0->unk64[1] + D_80117E30[arg0->unk64[0]]);
@@ -776,7 +776,7 @@ void func_80094864(PlayerState* arg0)
 		}
 		if (func_80094348(arg0, 8) != 0)
 		{
-			sp24 = _gcegg_entrypoint_5(func_80094510(arg0));
+			sp24 = _egg_getInventoryId(player_getCurrentEggType(arg0));
 			if (func_80094348(arg0, 4) == 0)
 			{
 				inventory_showValue(sp24);
@@ -790,7 +790,7 @@ void func_80094864(PlayerState* arg0)
 				if (bainput_func_80097C7C(arg0) != 0)
 				{
 					arg0->unk64[3] = 1U;
-					func_80094E40(func_80094510(arg0));
+					egg_playSwapSound(player_getCurrentEggType(arg0));
 					func_80094C88(arg0);
 					return;
 				}
@@ -826,7 +826,7 @@ s32 func_80094A10(PlayerState* arg0)
 	s32 nextEggType;
 	s32 startEggType;
 
-	startEggType = func_80094510(arg0);
+	startEggType = player_getCurrentEggType(arg0);
 	if (func_800949BC(arg0) != 0)
 	{
 		return startEggType;
@@ -835,18 +835,18 @@ s32 func_80094A10(PlayerState* arg0)
 	{
 		//arg0->unk64[1] points to the index in the egg cycle
 		arg0->unk64[1]++;
-		nextEggType = func_80094510(arg0);
+		nextEggType = player_getCurrentEggType(arg0);
 		if (nextEggType == 0)
 		{
 			arg0->unk64[1] = 0U;
-			nextEggType = func_80094510(arg0);
+			nextEggType = player_getCurrentEggType(arg0);
 		}
 	} //Returns true if we have the ability for the associated egg type
-	while (_gcegg_entrypoint_6(nextEggType) == 0);
+	while (_egg_hasAbility(nextEggType) == 0);
 
 	if (nextEggType != startEggType)
 	{
-		func_80094E40(nextEggType);
+		egg_playSwapSound(nextEggType);
 	}
 	return nextEggType;
 }
@@ -860,10 +860,10 @@ void func_80094AB4(PlayerState* arg0)
 		if (eggType != 0)
 		{
 			//If egg type is unlocked
-			if (_gcegg_entrypoint_6(eggType) != 0)
+			if (_egg_hasAbility(eggType) != 0)
 			{
 				//Show amount of eggs we have of the given type
-				inventory_showValue(_gcegg_entrypoint_5(eggType));
+				inventory_showValue(_egg_getInventoryId(eggType));
 			}
 		}
 	}
@@ -895,7 +895,7 @@ s32 func_80094DA8(PlayerState* arg0)
 	while (eggType != 0)
 	{
 		//If we have the egg type unlocked and the ui is being shown
-		if ((_gcegg_entrypoint_6(eggType) != 0) && (func_800D27F4(func_800D1C5C(_gcegg_entrypoint_5(eggType))) == 0))
+		if ((_egg_hasAbility(eggType) != 0) && (func_800D27F4(func_800D1C5C(_egg_getInventoryId(eggType))) == 0))
 		{
 			return 0;
 		}
@@ -905,7 +905,7 @@ s32 func_80094DA8(PlayerState* arg0)
 	return 1;
 }
 
-void func_80094E40(s32 arg0)
+void egg_playSwapSound(s32 eggType)
 {
-    func_800FC660(_gcegg_entrypoint_2(arg0));
+    soundEffect_play(_egg_getSwapSound(eggType));
 }

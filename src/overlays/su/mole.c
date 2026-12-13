@@ -375,12 +375,12 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
             case 3:
                 if (sumole_entrypoint_8(arg0, -1) != 0)
                 {
-                    if (func_800DA9E4(FLAG_40C_FTT_JAMJARS, 1) == 0)
+                    if (flag_getAndSetValue(FLAG_40C_FTT_JAMJARS, 1) == 0)
                     {
                         sumole_entrypoint_2(arg0, 0x10);
                         return;
                     }
-                    if (func_800DA9E4(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
+                    if (flag_getAndSetValue(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
                     {
                         sumole_entrypoint_2(arg0, 0x13);
                         return;
@@ -658,7 +658,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
                     sumole_entrypoint_2(arg0, 0xF);
                     return;
                 }
-                if (func_800DA9E4(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
+                if (flag_getAndSetValue(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
                 {
                     sumole_entrypoint_2(arg0, 0x13);
                     return;

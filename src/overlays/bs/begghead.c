@@ -8,7 +8,7 @@ void bsbegghead_init(PlayerState* player){
     baphysics_set_target_horizontal_velocity(player, 0.0f);
     func_800A0CF4(player, 1);
     player->unk15C.word = player->unk160.word = 1;
-    player->unk164.word = func_80094510(player);
+    player->unk164.word = player_getCurrentEggType(player);
     bainput_enable(player, 2, 0);
 }
 

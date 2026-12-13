@@ -112,7 +112,7 @@ void baeggaim_entrypoint_3(PlayerState* self)
 		func_80800264_baeggaim(self, sp28);
 	}
 	sp24 = 0;
-	if (func_80094510(self) == 7)
+	if (player_getCurrentEggType(self) == 7)
 	{
 		if (bakey_held(self, BUTTON_Z) != 0)
 		{

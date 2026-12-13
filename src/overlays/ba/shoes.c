@@ -28,7 +28,7 @@ void func_80800020_bashoes(PlayerState* self)
 	{
 		if (self->shoes->unk4 == 3)
 		{
-			func_800FC660(0x2B);
+			soundEffect_play(0x2B);
 		}
 	}
 	else

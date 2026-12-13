@@ -38,10 +38,10 @@ void func_80800024_chhandcart(s32 arg0)
     switch (arg0) 
     {
     case 1: //Lose
-        func_800FC660(0x17U);
+        soundEffect_play(0x17U);
         return;
     case 2: //Win
-        func_800FC660(0x16U);
+        soundEffect_play(0x16U);
         return;
     }
 }
@@ -1508,7 +1508,7 @@ void func_80802CE8_chhandcart(Actor* arg0, s32 arg1)
             func_80800858_chhandcart(sp2C, arg0, 3, 1);
             func_808023B4_chhandcart(arg0, sp24, 3);
             func_800FDC28(0U);
-            func_800FC660(0x17U);
+            soundEffect_play(0x17U);
             break;
 
         case 15:
@@ -1745,7 +1745,7 @@ void chhandcart_canary_update(Actor* arg0)
         {
             if ((_subaddiedialog_entrypoint_3(arg0->position, (s32)arg0->rotation[1], 0x1F4, 0x46, 6) != 0) && (activePlayer_includedInTransformMask(ALLOW_BK | ALLOW_DETONATOR) != 0))
             {
-                if (func_800DA9E4(FLAG_42A_FTT_CANARY_MARY_CANARY_CAVE, 1) == 0) //If we havent spoken to canary mary set flag to true
+                if (flag_getAndSetValue(FLAG_42A_FTT_CANARY_MARY_CANARY_CAVE, 1) == 0) //If we havent spoken to canary mary set flag to true
                 {
                     func_808023B4_chhandcart(arg0, 0xF7E, 0xB);
                 }

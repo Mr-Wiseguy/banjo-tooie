@@ -148,7 +148,7 @@ s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2)
             }
             inventory_incrementValue(0x52);
             func_80800000_chsecreteggs(arg0);
-            func_800FC660(0xE);
+            soundEffect_play(0xE);
             actorMarker_mark_delete(arg0->marker);
             return 1;
         default:

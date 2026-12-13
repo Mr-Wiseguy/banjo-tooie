@@ -6399,12 +6399,12 @@ entrypoints = [
 name = "gcegg"
 entrypoints = [
   "gcegg_entrypoint_0",
-  "gcegg_entrypoint_1",
-  "gcegg_entrypoint_2",
+  "egg_getTypeFromPropId",
+  "egg_getSwapSound",
   "gcegg_entrypoint_3",
   "gcegg_entrypoint_4",
-  "gcegg_entrypoint_5",
-  "gcegg_entrypoint_6",
+  "egg_getInventoryId",
+  "egg_hasAbility",
   "gcegg_entrypoint_7",
 ]
 

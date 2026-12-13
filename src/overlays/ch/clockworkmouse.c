@@ -32,10 +32,10 @@ void func_80800024_chclockworkmouse(s32 arg0) {
     func_800FDC28(0);
     switch (arg0) { 
     case 1:
-        func_800FC660(0x17);
+        soundEffect_play(0x17);
         return;
     case 2:
-        func_800FC660(0x16);
+        soundEffect_play(0x16);
         return;
     }
 }
@@ -984,7 +984,7 @@ void func_808022E4_chclockworkmouse(Actor* actor, s32 arg1) {
         func_8080079C_chclockworkmouse(sp2C, actor, 3, 1);
         func_80801B44_chclockworkmouse(actor, sp24, 3);
         func_800FDC28(0);
-        func_800FC660(0x17);
+        soundEffect_play(0x17);
         break;
     case 15:
         sp20 = 0;

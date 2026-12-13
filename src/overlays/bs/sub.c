@@ -213,7 +213,7 @@ void func_80800B2C_bssub(PlayerState* self)
     _basub_entrypoint_13(self, 1.0f);
     _baspin_entrypoint_2(self, 0x130, 1.8f, 3, 1);
     _batimer_set(self, 9, 1.8f);
-    func_800FC660(0x19);
+    soundEffect_play(0x19);
 }
 
 void func_80800BD8_bssub(PlayerState* self) {

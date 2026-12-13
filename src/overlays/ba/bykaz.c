@@ -51,7 +51,7 @@ void bababykaz_entrypoint_7(PlayerState *self, s32 arg1) {
 void bababykaz_entrypoint_8(PlayerState *self) {
     self->babykaz->unk4 = 20.0f;
     if (func_800EA068(0x800)) {
-        func_800FC660(0x68);
+        soundEffect_play(0x68);
     } else {
         func_800C77DC(4);
     }

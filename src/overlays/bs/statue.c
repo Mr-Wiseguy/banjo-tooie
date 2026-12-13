@@ -416,7 +416,7 @@ void func_80800DB8_bsstatue(PlayerState* arg0, s32 arg1) {
         func_8009FFD8(arg0, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_2_NORMAL);
         baphysics_set_target_horizontal_velocity(arg0, 0.0f);
         func_8009BA9C(arg0, NULL);
-        func_800FC660(0x17);
+        soundEffect_play(0x17);
         return;
     case 3:
         func_80800D84_bsstatue(arg0);
@@ -473,7 +473,7 @@ void func_80800FEC_bsstatue(PlayerState* arg0) {
     func_8009FFD8(arg0, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 2, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(arg0, 0.0f);
     func_8009BA9C(arg0, NULL);
-    func_800FC660(0x17);
+    soundEffect_play(0x17);
 }
 
 void func_80801060_bsstatue(PlayerState* arg0) {

@@ -149,7 +149,7 @@ s32 collectable_setJinjoPattern()
 
 
 	s32 index;
-	if (func_800DA9E4(FLAG2_6A0_JINJO_PATTERN_ALREADY_APPLIED_TO_GAME, 1) != 0)
+	if (flag_getAndSetValue(FLAG2_6A0_JINJO_PATTERN_ALREADY_APPLIED_TO_GAME, 1) != 0)
 	{
 		return 0;
 	}
@@ -666,7 +666,7 @@ void collectable_setSpawnedFalse(s32 arg0, CollectableId itemType)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/collectable_collectItem.s")
 
-void func_800D0C78(s32 arg0, CollectableId itemType, u32 arg2)
+void collectable_setJiggySpawnedAndCollected(s32 arg0, CollectableId itemType, u32 arg2)
 {
     if (itemType == TYPE_1_JIGGY)
     {
@@ -674,12 +674,12 @@ void func_800D0C78(s32 arg0, CollectableId itemType, u32 arg2)
         collectable_collectItem(arg0, itemType);
         if (arg2 == 0)
         {
-            func_800FC660(5);
+            soundEffect_play(5);
         }
     }
 }
 
-s32 func_800D0CC8(s32 arg0)
+s32 collectable_getJinjoColor(s32 arg0)
 {
     return D_8011AB40[arg0 - 1].color;
 }
@@ -829,7 +829,7 @@ void func_800D1254(s32 arg0, CollectableId arg1, f32* arg2)
     }
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/func_800D129C.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EA9160/collectable_getNumJinjoOfColor.s")
 
 s32 collectable_getNumJinjoCollectedColor(s32 JinjoColor)
 {

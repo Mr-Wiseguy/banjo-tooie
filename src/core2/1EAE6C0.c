@@ -38,7 +38,7 @@ void transformation_affectCurrentHealth(TransformationId arg0, s32 arg1)
     }
     if (arg1 < 0)
     {
-        func_800FC660(0x74);
+        soundEffect_play(0x74);
     }
     transformation_setCurrentHealth(arg0, transformation_getCurrentHealth(arg0) + arg1);
 }

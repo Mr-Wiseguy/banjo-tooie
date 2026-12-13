@@ -46,7 +46,7 @@ void func_80800108_bskazhatch(PlayerState* self)
                 self->unk160.object = func_80099A4C(self);
                 if (event_sendToActorByMarker(self->unk160.object, 0xA0, 0) <= 0)
                 {
-                    func_800FC660(0xE);
+                    soundEffect_play(0xE);
                 }
                 baphysics_set_type(self, BA_PHYSICS_7_FREEZE);
             }

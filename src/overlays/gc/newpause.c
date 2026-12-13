@@ -332,7 +332,7 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 			pauseMenu->Timer = 5.0f; //Set The amount of time in seconds to wait before the grunty fade out
 			func_800FCAE0(0x24, 0, 0x7D0);
 			func_800FCA90(0x24);
-			func_800FC660(0x12);
+			soundEffect_play(0x12);
 			func_80801CCC_gcnewpause(pauseMenu);
 			break;
 		}
@@ -603,7 +603,7 @@ s32 func_80800FA8_gcnewpause(u32 arg0) {
 		if (temp_v0 != 0)
 		{
 			temp_s2 = func_800D27A4(index + 0xE1);
-			if (func_80801844_gcnewpause(temp_v0, func_800D129C(index), index + 0x11, temp_s2, 1, arg0) != 0)
+			if (func_80801844_gcnewpause(temp_v0, collectable_getNumJinjoOfColor(index), index + 0x11, temp_s2, 1, arg0) != 0)
 			{
 				var_s3 = 1;
 			}

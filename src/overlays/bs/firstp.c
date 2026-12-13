@@ -587,7 +587,7 @@ void func_80802BE0_bsfirstp(PlayerState* self)
 
 void func_80802C6C_bsfirstp(PlayerState* self)
 {
-    func_800FC660(0xF);
+    soundEffect_play(0xF);
 }
 
 s32 func_80802C90_bsfirstp(PlayerState* self)

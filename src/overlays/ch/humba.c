@@ -419,7 +419,7 @@ void func_80800CC8_chhumba(Actor* arg0)
 
 s32 func_80800D2C_chhumba(Actor* arg0)
 {
-    if (func_800DA9E4(FLAG_0E2_UNK, 1) == 0)
+    if (flag_getAndSetValue(FLAG_0E2_UNK, 1) == 0)
     {
         func_80800338_chhumba(arg0, 0x11B5, 0xF);
         return 1;
@@ -465,7 +465,7 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
         _fxsplash25d_entrypoint_0(sp34);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80802590_chhumba);
         func_808007F8_chhumba(arg0);
-        func_800FC660(0xE);
+        soundEffect_play(0xE);
         func_80800338_chhumba(arg0, 0x11B4, 0xF);
         break;
     }
@@ -519,7 +519,7 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
         return;
     case 11:
         func_80090658(0);
-        if (func_800DA9E4(func_80800414_chhumba(arg0), 1) == 0)
+        if (flag_getAndSetValue(func_80800414_chhumba(arg0), 1) == 0)
         {
             if (arg0->unk74_29) {
                 func_80090708(2);
@@ -556,7 +556,7 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
         return;
     case 16:
         func_80090658(0);
-        if (func_800DA9E4(FLAG_1D1_UNK, 1) == 0)
+        if (flag_getAndSetValue(FLAG_1D1_UNK, 1) == 0)
         {
             func_80800338_chhumba(arg0, 0x11B6, 0xF);
             return;
@@ -565,7 +565,7 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
         func_80800E44_chhumba(arg0, 7U);
         return;
     case 17:
-        if (func_800DA9E4(FLAG_505_UNK, 1) == 0)
+        if (flag_getAndSetValue(FLAG_505_UNK, 1) == 0)
         {
             func_80800B40_chhumba(arg0);
         }
@@ -957,12 +957,12 @@ void func_80801F74_chhumba(Actor* arg0)
         func_80800E44_chhumba(arg0, 0x13);
         return;
     default:
-        if ((arg0->unk74_29) && (func_800DA9E4(FLAG_055_FTT_IoH_WumbasWigwam, 1) == 0))
+        if ((arg0->unk74_29) && (flag_getAndSetValue(FLAG_055_FTT_IoH_WumbasWigwam, 1) == 0))
         {
             func_80800E44_chhumba(arg0, 2);
             return;
         }
-        if (!(arg0->unk74_29) && (func_800DA9E4(FLAG_08F_FTT_WUMBA, 1) == 0))
+        if (!(arg0->unk74_29) && (flag_getAndSetValue(FLAG_08F_FTT_WUMBA, 1) == 0))
         {
             func_80800E44_chhumba(arg0, 2);
             return;

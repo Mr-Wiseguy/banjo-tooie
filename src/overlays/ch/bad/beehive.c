@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ch/bad/beehive.h"
 
 extern ActorData D_80800B1C_chbadbeehive;
 ActorData* chbadbeehive_entrypoint_0()

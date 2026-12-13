@@ -85,7 +85,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             func_80090734(2, arg0->position);
             func_8010A85C(arg0, 1);
             func_80102424(arg0, 2);
-            if (func_800DA9E4(FLAG2_677_UNK, 1) == 0)
+            if (flag_getAndSetValue(FLAG2_677_UNK, 1) == 0)
             {
                 arg0->unk64_20 = 1;
                 _capod_entrypoint_13(arg0->marker, NULL, 2U, 0x10U);

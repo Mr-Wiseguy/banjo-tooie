@@ -32,7 +32,7 @@ void func_800FC1A8(void);
 void func_800FC348(u32, u32, u32);
 void func_800FC508(s32, s32, s32, s32);
 void func_800FC63C(u32, u32);
-void func_800FC660(s32);
+void soundEffect_play(s32);
 void func_800FC6B0(s32);
 void func_800FC74C(u32);
 void func_800FC7C4();

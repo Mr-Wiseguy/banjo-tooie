@@ -16,13 +16,13 @@ void gcgamefix_entrypoint_1(s32 arg0)
     for (i = 0; i < 9; i++) 
     {
         //Get the number of Jinjos collected for a certain type
-        if (collectable_getNumJinjoCollectedColor(i) == func_800D129C(i))
+        if (collectable_getNumJinjoCollectedColor(i) == collectable_getNumJinjoOfColor(i))
         {
             //Check if we've collected the associated jiggy
             if (collectable_isCollected(i + IoH_JV_JINJO_FAMILY_WHITE, 1U) == 0)
             {
                 //Set Jiggy Collected
-                func_800D0C78(i + IoH_JV_JINJO_FAMILY_WHITE, 1U, 1U);
+                collectable_setJiggySpawnedAndCollected(i + IoH_JV_JINJO_FAMILY_WHITE, 1U, 1U);
             }
         }
     }
@@ -62,6 +62,6 @@ void func_80800164_gcgamefix(void)
     if ((flag_getValue(FLAG_327_UNK) != 0) && (collectable_isCollected(TDL_DIPPY, 1) == 0))
     {
         //Give the dippy reward
-        func_800D0C78(TDL_DIPPY, TYPE_1_JIGGY, 1);
+        collectable_setJiggySpawnedAndCollected(TDL_DIPPY, TYPE_1_JIGGY, 1);
     }
 }

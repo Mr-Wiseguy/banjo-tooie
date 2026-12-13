@@ -275,7 +275,7 @@ void func_808008A4_bsbansnooze(PlayerState* self)
         sp28 = player_getCurrentHealth(self);
         if (sp28 < player_getMaxHealth(self))
         {
-            func_800FC660(8);
+            soundEffect_play(8);
             player_affectCurrentHealth(self, 1);
         }
     }

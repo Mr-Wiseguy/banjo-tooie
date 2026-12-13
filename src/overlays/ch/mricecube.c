@@ -166,7 +166,7 @@ s32 chmricecube_eventHandler(Actor* actor, s32 arg1, s32 arg2) {
             func_80102424(actor, 5);
             _subaddieDll_entrypoint_4(actor, 1U);
             actor_disableCollision(actor);
-            func_800FC660(0xE);
+            soundEffect_play(0xE);
             break;
         case 0x49:
             if ((map_getCurrent() == MAP_127_HP_LAVA_SIDE) && (_glcutDll_entrypoint_19(0x49U) != 0))

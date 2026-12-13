@@ -11,7 +11,7 @@ void bskazegghead_init(PlayerState *self) {
     func_800A0CF4(self, 1);
     self->unk160.word = 1;
     self->unk15C.word = 1;
-    self->unk164.word = func_80094510(self);
+    self->unk164.word = player_getCurrentEggType(self);
     bainput_enable(self, 2, 0);
 }
 

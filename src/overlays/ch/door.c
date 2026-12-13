@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ch/door.h"
 
 void chdoor_update(Actor* arg0)
 {

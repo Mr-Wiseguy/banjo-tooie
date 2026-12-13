@@ -25,7 +25,20 @@ s32 dbskeleton_entrypoint_2(SKELETON_STRUCT* arg0, s32 arg1, f32 arg2[3])
 	return 0;
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/db/skeleton/dbskeleton_entrypoint_3.s")
+s32 dbskeleton_entrypoint_3(SKELETON_STRUCT* arg0, s32 arg1)
+{
+	SKELETON_STRUCT_2* start;
+	SKELETON_STRUCT_2* iter;
+	start = arg0->unk8;
+	for (iter = start; iter < start + arg0->unk4; iter++)
+	{
+		if (arg1 == iter->unkC)
+		{
+			return 1;
+		}
+	}
+	return 0;
+}
 
 s32 dbskeleton_entrypoint_4(SKELETON_STRUCT* arg0, s32 arg1)
 {

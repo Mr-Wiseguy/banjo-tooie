@@ -375,7 +375,7 @@ void func_80800C28_bsbeemain(PlayerState* self)
     anim_ctrl = baanim_getAnimCtrlPtr(self);
     self->unk160.word = func_800EA068(0x40);
     if (self->unk160.word) {
-        func_800FC660(0x19);
+        soundEffect_play(0x19);
     } else {
         _basudie_entrypoint_1(self);
         func_8008E944(self);

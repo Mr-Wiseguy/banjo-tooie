@@ -202,7 +202,7 @@ void baeggsetup_entrypoint_9(PlayerState* arg0)
 
     sp2C = 0;
     sp28 = 1.4f;
-    temp_v0 = func_80094510(arg0);
+    temp_v0 = player_getCurrentEggType(arg0);
     switch (temp_v0)
     {
         case 1:

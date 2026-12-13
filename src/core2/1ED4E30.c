@@ -113,7 +113,7 @@ void func_800FC508(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED4E30/func_800FC63C.s")
 
-void func_800FC660(s32 arg0)
+void soundEffect_play(s32 arg0)
 {
     func_800FC508(arg0, -1, 1, -1);
 }

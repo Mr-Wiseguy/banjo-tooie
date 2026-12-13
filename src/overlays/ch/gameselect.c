@@ -557,27 +557,27 @@ void func_80803718_chgameselect()
 
 void func_80803C60_chgameselect()
 {
-    func_800FC660(0xF);
+    soundEffect_play(0xF);
 }
 
 void func_80803C80_chgameselect()
 {
-    func_800FC660(0xE);
+    soundEffect_play(0xE);
 }
 
 void func_80803CA0_chgameselect()
 {
-    func_800FC660(0x10);
+    soundEffect_play(0x10);
 }
 
 void func_80803CC0_chgameselect()
 {
-    func_800FC660(0x96);
+    soundEffect_play(0x96);
 }
 
 void func_80803CE0_chgameselect()
 {
-    func_800FC660(0x97);
+    soundEffect_play(0x97);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/gameselect/func_80803D00_chgameselect.s")

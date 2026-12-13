@@ -1141,7 +1141,7 @@ s32 func_80802470_chfactoryrobot(Actor* arg0, s32 arg1)
             func_80101FDC(temp_v0, 7U);
             temp_v0->unk64_20 = 0;
             temp_v0->unk58 = 1.0f;
-            func_800FC660(0x10U);
+            soundEffect_play(0x10U);
             _subaddiedialog_entrypoint_11(temp_v0->marker, 0x137BU, 0x44U, temp_v0->position, 0xA3U);
         }
     }

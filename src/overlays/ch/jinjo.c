@@ -20,36 +20,37 @@ extern u16 D_80801390_chjinjo[];
 extern ActorData D_808013A4_chjinjo;
 extern ActorData D_808013EC_chjinjo;
 
-void func_80800000_chjinjo(Actor* arg0)
+void chjinjo_init(Actor* arg0)
 {
-    u32 var_v0;
+    u32 color;
 
     arg0->unk79_4 = 1;
     if (flag_getValue(FLAG2_653_UNK) != 0)
     {
         actor_mark_delete(arg0);
     }
-    if (arg0->unk6C_9 == 0x48F)
+    if (arg0->unk6C_9 == PROP_48F_JINJO_IN_HOME)
     {
-        var_v0 = chjinjo_entrypoint_2(-1);
+        color = chjinjo_entrypoint_2(-1);
     }
     else
     {
-        var_v0 = func_800D0CC8(arg0->unk6C_0);
+        color = collectable_getJinjoColor(arg0->unk6C_0);
     }
-    if (arg0->unk6C_9 == 0x48F && (collectable_getNumJinjoCollectedColor(var_v0) <= arg0->rotation[1]))
+    if (arg0->unk6C_9 == PROP_48F_JINJO_IN_HOME && (collectable_getNumJinjoCollectedColor(color) <= arg0->rotation[1]))
     {
         actor_mark_delete(arg0);
     }
+    //Play the sound effect for being spawned
     if (arg0->unk64_20)
     {
-        func_800FC660(0x10);
+        soundEffect_play(0x10);
     }
 }
 
 s32 func_808000DC_chjinjo(Actor* arg0)
 {
-    return chjinjo_entrypoint_0(func_800D0CC8(arg0->unk6C_0));
+    return chjinjo_entrypoint_0(collectable_getJinjoColor(arg0->unk6C_0));
 }
 
 s16 chjinjo_entrypoint_0(s32 arg0)
@@ -57,7 +58,7 @@ s16 chjinjo_entrypoint_0(s32 arg0)
     return D_80801368_chjinjo[arg0];
 }
 
-void func_80800120_chjinjo(Actor* arg0)
+void chjinjo_destroy(Actor* arg0)
 {
     if (arg0->actorData[5] != 0U)
     {
@@ -70,7 +71,7 @@ void func_80800120_chjinjo(Actor* arg0)
 
 void chjinjo_entrypoint_1(s32 arg0, u32 arg1)
 {
-    func_800D0C78(arg0 + 0x51, TYPE_1_JIGGY, arg1);
+    collectable_setJiggySpawnedAndCollected(arg0 + 0x51, TYPE_1_JIGGY, arg1);
 }
 
 s16 chjinjo_entrypoint_2(MapId arg0)
@@ -103,7 +104,7 @@ s16 chjinjo_entrypoint_3(s32 arg0)
     return -1;
 }
 
-void func_808002E0_chjinjo(Actor* arg0)
+void chjinjo_update(Actor* arg0)
 {
     f32 sp74[3];
     f32 sp68[3];
@@ -114,7 +115,7 @@ void func_808002E0_chjinjo(Actor* arg0)
     f32 sp54;
     f32 sp48[3];
     s32 var_a1;
-    s32 temp_v0_4;
+    s32 color;
 
     sp64 = time_getDelta();
     if (arg0->unk70_3 == 0)
@@ -304,11 +305,11 @@ void func_808002E0_chjinjo(Actor* arg0)
     case 9:
         if (arg0->unk74_30)
         {
-            temp_v0_4 = func_800D0CC8(arg0->unk6C_0);
+            color = collectable_getJinjoColor(arg0->unk6C_0);
             if (arg0->unk64_19)
             {
                 func_800F82D4(arg0->actorData[4], 0);
-                flag_setMultipleValue(FLAG2_6D0_UNK, temp_v0_4, 4);
+                flag_setMultipleValue(FLAG2_6D0_UNK, color, 4);
                 _glcutDll_entrypoint_6(MAP_142_JV_JINJO_VILLAGE, 0x84U);
             }
             else
@@ -331,7 +332,7 @@ void chjinjo_entrypoint_4(s32 arg0, s32 arg1, s32 arg2)
     _glcutDll_entrypoint_6(MAP_142_JV_JINJO_VILLAGE, 0x84U);
 }
 
-s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
+s32 chjinjo_eventHandler(Actor* arg0, s32 eventId, s32 arg2)
 {
     ActorMarker* pad;
     s32 sp40;
@@ -354,17 +355,17 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
 			{
 				if (func_8010A6B0(arg0, pad->unk18_5))
 				{
-					sp40 = func_800D0CC8(arg0->unk6C_0);
+					sp40 = collectable_getJinjoColor(arg0->unk6C_0);
 					_subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801324_chjinjo);
 					func_80102424(arg0, 6);
 					_subaddieDll_entrypoint_4(arg0, 1U);
 					actor_disableCollision(arg0);
-					if (func_800DA9E4(FLAG_035_FTT_JINJO, 1) == 0)
+					if (flag_getAndSetValue(FLAG_035_FTT_JINJO, 1) == 0)
 					{
 						func_800C05B8(0xCDA, 0xC, NULL, NULL, (s32)&_chjinjo_entrypoint_4, 0, func_808000DC_chjinjo(arg0));
 					}
 					collectable_collectItem(arg0->unk6C_0, 0U);
-					func_800D24E8(sp40 + 0xE1, collectable_getNumJinjoCollectedColor(sp40), func_800D129C(sp40));
+					func_800D24E8(sp40 + 0xE1, collectable_getNumJinjoCollectedColor(sp40), collectable_getNumJinjoOfColor(sp40));
 					func_80801098_chjinjo(arg0, pad->unk18_5);
 				}
 			}
@@ -386,13 +387,13 @@ s32 func_80800C10_chjinjo(Actor* arg0, s32 eventId, s32 arg2)
 			arg0->unk64_20 = 1;
 			break;
 		case EVENT_95_ACTOR_SPAWNED:
-			if (arg0->unk6C_9 == 0x48F)
+			if (arg0->unk6C_9 == PROP_48F_JINJO_IN_HOME)
 			{
 				var_v0 = chjinjo_entrypoint_2(-1);
 			}
 			else
 			{
-				var_v0 = func_800D0CC8(arg0->unk6C_0);
+				var_v0 = collectable_getJinjoColor(arg0->unk6C_0);
 			}
 			func_80103140(arg0, 0x643U, var_v0 + 0xC31);
 			break;
@@ -411,7 +412,7 @@ void func_80800F14_chjinjo(Actor* arg0)
 {
     if (func_80101E14(arg0, 0.2f) != 0)
     {
-        if (arg0->unk6C_9 == 0x48F)
+        if (arg0->unk6C_9 == PROP_48F_JINJO_IN_HOME)
         {
             _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80801348_chjinjo);
             return;
@@ -422,7 +423,7 @@ void func_80800F14_chjinjo(Actor* arg0)
 
 void func_80800F80_chjinjo(Actor* arg0)
 {
-    if (arg0->unk6C_9 != 0x48F)
+    if (arg0->unk6C_9 != PROP_48F_JINJO_IN_HOME)
     {
         _subaddieaudioquick_entrypoint_3(arg0, arg0->position, &D_80801330_chjinjo, 0.2f);
     }
@@ -430,17 +431,17 @@ void func_80800F80_chjinjo(Actor* arg0)
 
 void func_80800FC4_chjinjo(Actor* arg0)
 {
-    s32 sp2C;
+    s32 color;
 
-    sp2C = func_800D0CC8(arg0->unk6C_0);
-    func_800C05B8(D_80801390_chjinjo[sp2C], 0x44, NULL, NULL, 0, 0, func_808000DC_chjinjo(arg0));
+    color = collectable_getJinjoColor(arg0->unk6C_0);
+    func_800C05B8(D_80801390_chjinjo[color], 0x44, NULL, NULL, 0, 0, func_808000DC_chjinjo(arg0));
 }
 
 s32 func_8080102C_chjinjo(Actor* arg0, u32 arg1)
 {
     if (arg0->unk74_30)
     {
-        chjinjo_entrypoint_1(func_800D0CC8(arg0->unk6C_0), arg1);
+        chjinjo_entrypoint_1(collectable_getJinjoColor(arg0->unk6C_0), arg1);
         arg0->unk74_30 = 0;
         return 1;
     }
@@ -449,20 +450,20 @@ s32 func_8080102C_chjinjo(Actor* arg0, u32 arg1)
 
 u32 func_80801098_chjinjo(Actor* arg0, s32 arg1)
 {
-    s32 sp2C;
+    s32 collectedAllOfColor;
     s32 pad;
-    s32 temp_v0;
+    s32 color;
 
-    temp_v0 = func_800D0CC8(arg0->unk6C_0);
+    color = collectable_getJinjoColor(arg0->unk6C_0);
     arg0->unk64_19 = 0;
     arg0->unk74_30 = 0;
     arg0->actorData[4] = arg1;
-    sp2C = collectable_getNumJinjoCollectedColor(temp_v0) == func_800D129C(temp_v0);
+    collectedAllOfColor = collectable_getNumJinjoCollectedColor(color) == collectable_getNumJinjoOfColor(color);
     if (collectable_getCollected(TYPE_0_JINJO) == 1)
     {
-        flag_setMultipleValue(FLAG2_6D0_UNK, func_800D0CC8(arg0->unk6C_0), 4);
+        flag_setMultipleValue(FLAG2_6D0_UNK, collectable_getJinjoColor(arg0->unk6C_0), 4);
     }
-    else if (sp2C != 0)
+    else if (collectedAllOfColor)
     {
         arg0->unk74_30 = 1;
         if (flag_getValue(FLAG_43D_FTT_COMPLETE_JINJO_FAMILY) == 0)

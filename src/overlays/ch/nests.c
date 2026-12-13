@@ -518,7 +518,7 @@ void func_80800144_chnests(Actor* arg0, UnkArg2ChNest* arg1) // some struct that
     }
     if (var_v1->unk6 != 0)
     {
-        func_800FC660(var_v1->unk6);
+        soundEffect_play(var_v1->unk6);
     }
     if (var_v1->inventoryId != 0)
     {

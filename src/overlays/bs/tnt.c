@@ -566,7 +566,7 @@ s32 bstnt_entrypoint_8(PlayerState* self)
 	{
 		return 1;
 	}
-	func_800FC660(0xF);
+	soundEffect_play(0xF);
 	return 0;
 }
 

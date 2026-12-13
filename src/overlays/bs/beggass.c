@@ -8,7 +8,7 @@ void bsbeggass_init(PlayerState* arg0){
     baphysics_set_target_horizontal_velocity(arg0, 0.0f);
     func_800A0CDC(arg0, 1);
     arg0->unk15C.word = arg0->unk160.word = 1;
-    arg0->unk164.word = func_80094510(arg0);
+    arg0->unk164.word = player_getCurrentEggType(arg0);
     bainput_enable(arg0, 5, 0);
 }
 

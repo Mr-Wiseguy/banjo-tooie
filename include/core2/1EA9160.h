@@ -53,9 +53,8 @@ void collectable_setSpawnedFalse(s32, CollectableId);
 //Is Item Collected
 s32 collectable_isCollected(s32, CollectableId);
 void collectable_collectItem(s32, CollectableId);
-void func_800D0C78(s32, CollectableId, u32);
-//Set Item Collected Flag
-s32 func_800D0CC8(s32);
+void collectable_setJiggySpawnedAndCollected(s32, CollectableId, u32);
+s32 collectable_getJinjoColor(s32);
 ActorMarker* collectable_itemSetup(s32, f32*, s32, ActorMarker*);
 //Spawn Collectable
 void collectable_spawnItem(u32, CollectableId, f32*, u32, ActorMarker*);
@@ -65,7 +64,7 @@ void func_800D119C(s32, CollectableId);
 void collectable_getJiggyActorPosition(s32, CollectableId, f32*);
 void func_800D1254(s32, CollectableId, f32*);
 //Get Total Number of Jinjos of Type
-s32 func_800D129C(u32);
+s32 collectable_getNumJinjoOfColor(u32);
 //Get Total Number of Jinjos Collected of Type
 s32 collectable_getNumJinjoCollectedColor(s32 JinjoColor);
 s32 func_800D13E8(s32, s32);

@@ -291,7 +291,7 @@ s32 func_800DA980(GameFlag startIndex, s32 length) {
 }
 
 //Return Previous Flag State and Set New Flag State
-s32 func_800DA9E4(GameFlag index, s32 set) {
+s32 flag_getAndSetValue(GameFlag index, s32 set) {
     s32 ret = flag_getValue(index);
     flag_setValue(index, set);
     return ret;

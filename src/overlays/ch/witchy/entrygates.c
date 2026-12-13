@@ -31,10 +31,43 @@ void func_80800000_chwitchyentrygates(Actor* arg0)
     _chdoormake_entrypoint_5(arg0, 0.0f);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/witchy/entrygates/func_808000B8_chwitchyentrygates.s")
-
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/witchy/entrygates/func_80800168_chwitchyentrygates.s")
-
+void func_808000B8_chwitchyentrygates(Actor* arg0)
+{
+    if (arg0->unk70_10 == 3)
+    {
+        if (!(arg0->unk64_20))
+        {
+            func_800C3F48(0x66509D6DU);
+            arg0->actorDataf[7] = 1.5f;
+            arg0->unk64_20 = 1;
+        }
+        else if (timer_reachedZero_dupe(&arg0->actorDataf[7]) != 0)
+        {
+            func_800C3F48(0x66509CA1U);
+            arg0->actorDataf[7] = 1.0f;
+        }
+    }
+    _chdoor_update(arg0);
+}
+void func_80800168_chwitchyentrygates(Actor* arg0, s32 arg1, s32 arg2)
+{
+    s32 var_v0;
+    switch (arg1)
+    {
+        case EVENT_95_ACTOR_SPAWNED:
+            if (arg0->unk74_7 == 0x33)
+            {
+                var_v0 = 0x96C;
+            }
+            else
+            {
+                var_v0 = 0x96D;
+            }
+            func_80103140(arg0, var_v0 & 0xFFFF, arg0->marker->unk16);
+            break;
+    }
+    _chdoor_eventHandler(arg0, arg1, arg2);
+}
 ActorData* chwitchyentrygates_entrypoint_0(void) {
     return &D_808001F0_chwitchyentrygates;
 }

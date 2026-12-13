@@ -165,7 +165,7 @@ void bsbwhirl_entrypoint_0(PlayerState* self)
     func_800A0CF4(self, 1);
     self->unk170 = 0.0f;
     self->unk16C = 0.0f;
-    func_800FC660(0xD);
+    soundEffect_play(0xD);
     func_80800000_bsbwhirl(self);
     func_8009D874(self);
     bainput_enable(self, BA_INPUT_1_ROTATE_CAMERA_RIGHT, 0);

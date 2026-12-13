@@ -70,7 +70,7 @@ void func_808001CC_chmayafarmer(Actor* arg0, s32 arg1)
     func_80102424(arg0, arg1);
     if ((arg0->unk70_10) == 4)
     {
-        func_800FC660(0x10);
+        soundEffect_play(0x10);
         func_80800180_chmayafarmer(arg0, 0xF07U, 0xB);
         arg0->unk58 = 0.0f;
     }
@@ -181,7 +181,7 @@ void func_80800540_chmayafarmer(Actor* arg0)
     _sudeflect_entrypoint_1(arg0->position, 140.0f, 0.0f, 110.0f, 0xE);
     if (!(arg0->unk74_30) && (activePlayer_includedInTransformMask(ALLOW_BK) != 0) && (collectable_isSpawned(4, TYPE_1_JIGGY) == 0))
     {
-        if ((_subaddiedialog_entrypoint_3(sp28, (s32)arg0->rotation[1], 0x15EU, 0x46U, 6) != 0) && (func_800DA9E4(FLAG_04D_FTT_MT_Bovina, 1) == 0))
+        if ((_subaddiedialog_entrypoint_3(sp28, (s32)arg0->rotation[1], 0x15EU, 0x46U, 6) != 0) && (flag_getAndSetValue(FLAG_04D_FTT_MT_Bovina, 1) == 0))
         {
             func_80800000_chmayafarmer(arg0, 2, 0);
             func_80800180_chmayafarmer(arg0, 0xF06, 0xB);
@@ -312,7 +312,7 @@ void func_808009A0_chmayafarmer(Actor* arg0)
     {
     case 1:
     case 2:
-        if (func_800DA9E4(FLAG0_005_UNK, 0) != 0)
+        if (flag_getAndSetValue(FLAG0_005_UNK, 0) != 0)
         {
             func_808000B0_chmayafarmer(sp44, 0xF, 0x418, arg0->marker);
         }

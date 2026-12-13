@@ -124,7 +124,7 @@ s32 func_8080023C_chterryegg(Actor* arg0, s32 arg1, s32 arg2)
         temp_v1 = flag_getValue(FLAG_0E5_PROGRESS_TDL_TERRY_DEFEATED) == 0;
         if ((arg2 != 0) && (temp_v1 != 0))
         {
-            if (func_800DA9E4(FLAG_039_UNK, 1) == 0)
+            if (flag_getAndSetValue(FLAG_039_UNK, 1) == 0)
             {
                 _subaddiedialog_entrypoint_11(arg0->marker, 0x180BU, 0xEU, NULL, 0x57U);
             }

@@ -29,7 +29,7 @@ void bsjig_entrypoint_1(PlayerState* self)
         var_a1 = 0;
     }
     self->unk160.word = var_a1;
-    func_800FC660(5);
+    soundEffect_play(5);
     func_800A4DFC(self, 9);
     func_800C52F4(func_800A4C68(self), 2);
     func_800A0CF4(self, 1);
@@ -142,7 +142,7 @@ void bsjig_entrypoint_9(PlayerState* self)
     yaw_setIdeal(self, func_8009F308(self));
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_2_NORMAL);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
-    func_800FC660(0x1B);
+    soundEffect_play(0x1B);
     func_800A4DFC(self, 9);
     func_800C52F4(func_800A4C68(self), 2);
     func_800A0CF4(self, 1);

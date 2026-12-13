@@ -100,7 +100,7 @@ void bakaztorpedo_entrypoint_8(PlayerState* self)
     }
     if ((sp5C > 0.1f) && (self->kazTorpedo->unk10 <= 0.1f))
     {
-        func_800FC660(0x19);
+        soundEffect_play(0x19);
     }
     if (self->kazTorpedo->unk10 > 0.0f)
     {

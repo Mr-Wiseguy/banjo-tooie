@@ -164,7 +164,7 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
         }
         else
         {
-            func_800D0C78(TDL_SCROTTY, TYPE_1_JIGGY, 0U);
+            collectable_setJiggySpawnedAndCollected(TDL_SCROTTY, TYPE_1_JIGGY, 0U);
             _subaddiedialog_entrypoint_11(arg0->marker, 0x17C2U, 0xCU, arg0->actorDataf, 0x65U);
         }
         break;

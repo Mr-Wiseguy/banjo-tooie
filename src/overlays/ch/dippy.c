@@ -233,7 +233,7 @@ void func_8080047C_chdippy(Actor* arg0, s32 arg1, s32 arg2)
         func_80800654_chdippy(arg0, 0xA);
         return;
     case 0x17EC:
-        func_800D0C78(0x2AU, TYPE_1_JIGGY, 0U);
+        collectable_setJiggySpawnedAndCollected(0x2AU, TYPE_1_JIGGY, 0U);
         func_80800654_chdippy(arg0, 9);
         return;
     case 0x17ED:

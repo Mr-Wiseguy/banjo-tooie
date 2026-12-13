@@ -24,7 +24,7 @@ void func_80800008_basnowball(PlayerState* self, s32 arg1)
     if (arg1 == 2)
     {
         baflag_set(self, 0x3C);
-        func_800FC660(0x1C);
+        soundEffect_play(0x1C);
     }
 }
 
@@ -311,7 +311,7 @@ void basnowball_entrypoint_12(PlayerState* self)
 			{
 				self->snowball->unk0 = 0.0f;
 				player_affectCurrentHealth(self, 1);
-				func_800FC660(8);
+				soundEffect_play(8);
 			}
 		}
 	}
