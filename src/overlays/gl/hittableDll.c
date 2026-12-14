@@ -82,16 +82,80 @@ s32 glhittableDll_entrypoint_5(s32 arg0)
         ((u32)D_80800530_glhittableDll[upper][lower + 2] >> 12));
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/hittableDll/glhittableDll_entrypoint_6.s")
+s32 glhittableDll_entrypoint_6(s32 arg0)
+{
+	u16 upper = arg0 >> 16;
+	u16 lower = arg0;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/hittableDll/glhittableDll_entrypoint_7.s")
+	return  (((u32)D_80800530_glhittableDll[upper][1] << 20 >> 30) |
+		(((u32)D_80800530_glhittableDll[upper][lower + 2]) << 20 >> 30));
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/hittableDll/glhittableDll_entrypoint_8.s")
+s32 glhittableDll_entrypoint_7(s32 arg0) {
+	u16 upper = arg0 >> 16;
+	u16 lower = arg0;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/hittableDll/glhittableDll_entrypoint_9.s")
+	return  (((u32)D_80800530_glhittableDll[upper][1] << 22 >> 29) |
+		(((u32)D_80800530_glhittableDll[upper][lower + 2]) << 22 >> 29));
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/hittableDll/glhittableDll_entrypoint_10.s")
+s32 glhittableDll_entrypoint_8(s32 arg0) {
+	u16 upper = arg0 >> 16;
+	u16 lower = arg0;
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/hittableDll/func_80800444_glhittableDll.s")
+	return  (((u32)D_80800530_glhittableDll[upper][1] << 25 >> 30) |
+		(((u32)D_80800530_glhittableDll[upper][lower + 2]) << 25 >> 30));
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/gl/hittableDll/func_808004D8_glhittableDll.s")
+s32 glhittableDll_entrypoint_9(s32 arg0) {
+	u16 upper = arg0 >> 16;
+	u16 lower = arg0;
+
+	return  (((u32)D_80800530_glhittableDll[upper][1] << 27 >> 29) |
+		(((u32)D_80800530_glhittableDll[upper][lower + 2]) << 27 >> 29));
+}
+
+s32 glhittableDll_entrypoint_10(s32 arg0) {
+	u16 upper = arg0 >> 16;
+	u16 lower = arg0;
+
+	return  (((u32)D_80800530_glhittableDll[upper][1]) & 3 |
+		(((u32)D_80800530_glhittableDll[upper][lower + 2]) & 3));
+}
+
+u32 func_80800444_glhittableDll(ActorMarker* arg0,s32 arg1)
+{
+	u32 charIndex;
+
+	if (arg0 != NULL)
+	{
+		if (((u32)arg0->unk24_22) == 0)
+		{
+			charIndex = arg0->unk18_5;
+			if (func_800F52B8(charIndex, arg1) == 6)
+			{
+				return -1U;
+			}
+			else if (character_includedInTransformMask(charIndex, ALLOW_TREXLARGE | ALLOW_GOLDENGOLIATH) != 0) //0x42000
+			{
+				return -1U;
+			}
+		}
+		return arg0->unk24_22;
+	}
+	return -1U;
+}
+
+s32 func_808004D8_glhittableDll(ActorMarker* arg0, s32 arg1)
+{
+
+	if (arg0 == NULL)
+	{
+		return 6;
+	}
+	if (((u32)arg0->unk24_22) == 0)
+	{
+		return func_800F52B8(arg0->unk18_5, arg1);
+	}
+	return 0;
+}

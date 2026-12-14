@@ -312,14 +312,14 @@ s32 func_800F5268(s32 arg0) {
     return 1;
 }
 
-void func_800F52B8(s32 arg0,s32 arg1)
+s32 func_800F52B8(s32 arg0,s32 arg1)
 {
-    func_8008EF3C(D_80135490.unk0[arg0],arg1);
+    return func_8008EF3C(D_80135490.unk0[arg0],arg1);
 }
 
-void func_800F52E4(s32 arg0)
+void func_800F52E4(s32 arg0,s32 arg1)
 {
-    func_8008F4F0(D_80135490.unk0[arg0]);
+    func_8008F4F0(D_80135490.unk0[arg0],arg1);
 }
 
 s32 func_800F5310(void) {
