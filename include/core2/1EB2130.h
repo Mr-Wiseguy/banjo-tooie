@@ -5,5 +5,6 @@
 #include "freelist.h"
 
 f32 func_800D8840(s32);
+s16* func_800D8F40();
 
 #endif

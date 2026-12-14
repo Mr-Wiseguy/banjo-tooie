@@ -43,4 +43,6 @@ void func_800EA45C();
 void func_800EA51C();
 int func_800EB15C(ActorMarker* arg0);
 void func_800EB210(ActorMarker*, ActorMarker*, s32);
+void func_800EB2DC(ActorMarker*, ActorMarker*, s32);
+
 #endif
