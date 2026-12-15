@@ -545,7 +545,7 @@ void func_8080101C_bsbansack(PlayerState* self, s32 arg1)
         case 2:
             temp_f0 = player_getModelYaw(self);
             self->unk170 = temp_f0;
-            temp_f0 = func_800F1DCC(self->unk174, temp_f0);
+            temp_f0 = ml_balancedNormalizeAngle_diff_f(self->unk174, temp_f0);
             var_f2 = temp_f0;
             if (temp_f0 < 0.0f)
             {

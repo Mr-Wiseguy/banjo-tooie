@@ -119,7 +119,7 @@ void bsvan_entrypoint_3(PlayerState* self)
 
 
     sp2C = yaw_getIdeal(self);
-    _bavan_entrypoint_5(self, func_800F1DCC(sp2C, yaw_get(self)));
+    _bavan_entrypoint_5(self, ml_balancedNormalizeAngle_diff_f(sp2C, yaw_get(self)));
     var_f12 = baphysics_get_horizontal_velocity(self);
     var_f12 = var_f12 > 1.0f ? ml_map_f(var_f12, 30.0f, 900.0f, 45.0f, 1350.0f) : 0.0f;
     _bavan_entrypoint_6(self, var_f12);

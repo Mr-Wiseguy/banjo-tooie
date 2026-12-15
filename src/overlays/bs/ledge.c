@@ -33,7 +33,7 @@ void func_80800040_bsledge(PlayerState *self, f32 arg1[3]) {
     }
     angle = bastick_getAngleRelativeToBanjo(self);
     sp34 = func_800974FC(self);
-    sp30 = func_800F1DCC(angle, sp34);
+    sp30 = ml_balancedNormalizeAngle_diff_f(angle, sp34);
     sp18 = mlAbsF(sp30);
     if (sp18 > 90.0f) {
         sp18 = 180.0f - sp18;

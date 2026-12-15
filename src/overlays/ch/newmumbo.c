@@ -598,7 +598,7 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 		}
 		break;
 	case 16:
-		arg0->rotation[1] = ml_absNormalizeAngle_f(activePlayer_getYaw());
+		arg0->rotation[1] = ml_balancedNormalizeAngle_f(activePlayer_getYaw());
 		arg0->rotation[0] = func_8008FEF0();
 		func_80800264_chnewmumbo(arg0, 9);
 		return;

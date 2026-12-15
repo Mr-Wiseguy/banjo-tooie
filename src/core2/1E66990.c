@@ -406,7 +406,7 @@ s32 func_8008E260(PlayerState* self)
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1E66990/func_8008E2AC.s")
 
 int func_8008E300(PlayerState* self) {
-	return (mlAbsF(func_800F1DCC(yaw_getIdeal(self), yaw_get(self))) > 135.0f);
+	return (mlAbsF(ml_balancedNormalizeAngle_diff_f(yaw_getIdeal(self), yaw_get(self))) > 135.0f);
 }
 
 int player_inWater(PlayerState* self)

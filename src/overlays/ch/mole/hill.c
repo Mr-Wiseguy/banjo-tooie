@@ -14,7 +14,7 @@ s32 func_80800000_chmolehill(Actor* arg0)
         return 0;
     }
 
-    if (mlAbsF(func_800F1DCC(func_8010CD28(arg0), arg0->rotation[1] + 15.0f)) > 5.0f)
+    if (mlAbsF(ml_balancedNormalizeAngle_diff_f(func_8010CD28(arg0), arg0->rotation[1] + 15.0f)) > 5.0f)
     {
         return 0;
     }
@@ -32,7 +32,7 @@ void func_80800088_chmolehill(Actor* arg0)
     {
         func_8010D254(sp28);
         temp_f0 = func_800F1DF4(arg0->position, sp28);
-        var_f2 = ml_absNormalizeAngle_f(func_800F1DCC(temp_f0, arg0->rotation[1] + 15.0f));
+        var_f2 = ml_balancedNormalizeAngle_f(ml_balancedNormalizeAngle_diff_f(temp_f0, arg0->rotation[1] + 15.0f));
         if (var_f2 < -15.0f)
         {
             var_f2 = -15.0f;
@@ -193,7 +193,7 @@ void func_8080058C_chmolehill(Actor* arg0)
     {
         func_8010D254(sp30);
         temp_f0 = func_800F1DF4(arg0->position, sp30);
-        var_f2 = ml_absNormalizeAngle_f(func_800F1DCC(temp_f0, arg0->rotation[1] + 15.0f));
+        var_f2 = ml_balancedNormalizeAngle_f(ml_balancedNormalizeAngle_diff_f(temp_f0, arg0->rotation[1] + 15.0f));
         var_f2 = var_f2;
         if (var_f2 < -15.0f)
         {

@@ -99,7 +99,7 @@ void func_80800300_bswasher(PlayerState* self) {
     f32 temp_f0;
 
     sp2C = yaw_getIdeal(self);
-    _bawasher_entrypoint_4(self, func_800F1DCC(sp2C, yaw_get(self)));
+    _bawasher_entrypoint_4(self, ml_balancedNormalizeAngle_diff_f(sp2C, yaw_get(self)));
     temp_f0 = baphysics_get_horizontal_velocity(self);
     if (temp_f0 > 1.0f)
     {

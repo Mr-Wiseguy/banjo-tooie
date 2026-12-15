@@ -4,5 +4,6 @@
 #include "common.h"
 
 ActorMarker* _suchase_entrypoint_0();
+s32 _suchase_entrypoint_1(Actor*);
 
 #endif

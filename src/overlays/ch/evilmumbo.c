@@ -513,7 +513,7 @@ s32 func_80800E50_chevilmumbo(Actor* actor)
     f32 temp_f0;
     s32 var_v0;
 
-    temp_f0 = func_800F1DCC(actor->unk54, actor->rotation[1]);
+    temp_f0 = ml_balancedNormalizeAngle_diff_f(actor->unk54, actor->rotation[1]);
 
     if ((temp_f0 < -3.0f) || (temp_f0 > 3.0f))
     {
@@ -676,9 +676,9 @@ void func_808030AC_chevilmumbo(Actor* arg0)
             sp30[1] += 100.0f;
             arg0->unk54 = func_800F1DF4(arg0->position, sp30);
             arg0->unk50 = func_800F1828(arg0->position, sp30);
-            sp2C = (arg0->actorDataf)[7] * func_800F1DCC(arg0->unk54, arg0->rotation[1]);
+            sp2C = (arg0->actorDataf)[7] * ml_balancedNormalizeAngle_diff_f(arg0->unk54, arg0->rotation[1]);
             arg0->rotation[1] += sp2C;
-            arg0->rotation[0] += func_800F1DCC(arg0->unk50, arg0->rotation[0]) * (arg0->actorDataf)[7];
+            arg0->rotation[0] += ml_balancedNormalizeAngle_diff_f(arg0->unk50, arg0->rotation[0]) * (arg0->actorDataf)[7];
             if (!(arg0->unk79_0))
             {
                 (arg0->actorDataf)[1] += sp2C > 0.0f ? sp2C : -sp2C;

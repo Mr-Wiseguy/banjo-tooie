@@ -149,7 +149,7 @@ void bafly_entrypoint_11(PlayerState* self) {
         sp44 += 0.4f;
     }
     func_80110818(func_800A4CA8(self), &sp38);
-    temp_f0 = func_800F1DCC(sp38.pos.y + 180.0f, yaw_get(self));
+    temp_f0 = ml_balancedNormalizeAngle_diff_f(sp38.pos.y + 180.0f, yaw_get(self));
     temp_f0 = mlAbsF(temp_f0);
     sp44 -= ml_map_f(temp_f0, 0.0f, 50.0f, 0.0f, 0.4f);
     sp44 += self->unk8C->unk0;

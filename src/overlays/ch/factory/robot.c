@@ -287,8 +287,8 @@ s32 func_808006DC_chfactoryrobot(Actor* arg0, f32 arg1, f32 arg2)
 {
     f32 gamespeed;
     gamespeed = time_getDelta();
-    arg0->unk54 = ml_clamp_f(ml_absNormalizeAngle_f(arg0->unk54), -80.0f, 80.0f);
-    arg0->unk50 = ml_clamp_f(ml_absNormalizeAngle_f(arg0->unk50), -60.0f, 60.0f);
+    arg0->unk54 = ml_clamp_f(ml_balancedNormalizeAngle_f(arg0->unk54), -80.0f, 80.0f);
+    arg0->unk50 = ml_clamp_f(ml_balancedNormalizeAngle_f(arg0->unk50), -60.0f, 60.0f);
     (arg0->actorDataf)[5] = func_800F1FF0((arg0->actorDataf)[5], arg0->unk54, 0.15f, gamespeed * arg1, gamespeed * arg2);
     (arg0->actorDataf)[6] = func_800F1FF0((arg0->actorDataf)[6], arg0->unk50, 0.15f, gamespeed * arg1, gamespeed * arg2);
     return func_800F20BC((arg0->actorDataf)[5], arg0->unk54, 4.0f);

@@ -307,7 +307,7 @@ void func_800F16AC(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
     s32 var_s1;
     for (var_s1 = 0; var_s1 < 3; var_s1++)
     {
-        arg0[var_s1] = arg1[var_s1] - func_800F1DCC(arg1[var_s1], arg2[var_s1]) * arg3;
+        arg0[var_s1] = arg1[var_s1] - ml_balancedNormalizeAngle_diff_f(arg1[var_s1], arg2[var_s1]) * arg3;
     }
 }
 

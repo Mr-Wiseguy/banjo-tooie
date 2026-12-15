@@ -194,7 +194,7 @@ s32 bashoessuck_entrypoint_5(PlayerState* self, f32* arg1)
         return 1;
     }
     func_800F1E6C(sp4C, sp34, &sp64);
-    if (mlAbsF(func_800F1DCC(sp64, sp68)) > 45.0f)
+    if (mlAbsF(ml_balancedNormalizeAngle_diff_f(sp64, sp68)) > 45.0f)
     {
         return 0;
     }

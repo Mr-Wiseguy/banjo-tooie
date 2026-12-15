@@ -35,6 +35,7 @@
 #include "su/baddiefade.h"
 #include "su/baddiejoy.h"
 #include "su/baddierouteDll.h"
+#include "su/chase.h"
 
 
 #endif

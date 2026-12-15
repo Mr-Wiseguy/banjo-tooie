@@ -258,7 +258,7 @@ void suexpression_entrypoint_15(SUEXPRESSION_STRUCT_2* arg0, ActorMarker* arg1, 
 
 	suexpression_entrypoint_2(arg0->unkC, arg1, sp3C);
 	func_800F1E6C(sp3C, arg2, &sp54);
-	var_f22 = ml_absNormalizeAngle_f(var_f22);
+	var_f22 = ml_balancedNormalizeAngle_f(var_f22);
 	sp54 = func_800F0E7C(sp54, var_f22);
 	if ((sp54 < (arg0->unk6 + var_f22)) && ((var_f22 - arg0->unk6) < sp54) && (arg0->unk6 != 0))
 	{
@@ -271,7 +271,7 @@ void suexpression_entrypoint_15(SUEXPRESSION_STRUCT_2* arg0, ActorMarker* arg1, 
 			arg0->unk4 -= ((arg0->unk4 + var_f22) - sp54) * 0.1f;
 		}
 		sp50 = func_800F1828(sp3C, arg2);
-		var_f20 = ml_absNormalizeAngle_f(var_f20);
+		var_f20 = ml_balancedNormalizeAngle_f(var_f20);
 		temp_f0 = func_800F0E7C(sp50, var_f20);
 		if ((temp_f0 < (arg0->unkA + var_f20)) && ((var_f20 - arg0->unkA) < temp_f0) && (arg0->unkA != 0))
 		{

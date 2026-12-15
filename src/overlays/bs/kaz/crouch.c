@@ -125,7 +125,7 @@ void bskazcrouch_entrypoint_2(PlayerState* self)
 		yaw_setIdeal(self, yaw_get(self));
 	}
 	sp28 = yaw_getIdeal(self);
-	temp_f0 = mlAbsF(func_800F1DCC(sp28, yaw_get(self)));
+	temp_f0 = mlAbsF(ml_balancedNormalizeAngle_diff_f(sp28, yaw_get(self)));
 	switch (self->unk15C.word)
 	{
 	case 0:

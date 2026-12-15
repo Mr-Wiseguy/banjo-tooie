@@ -18,7 +18,7 @@ void bapitch_update_limited(PlayerState* self, f32 arg1, f32 arg2)
 
 	gameSpeed = time_getDelta();
 	temp2 = self->unkDC;
-	sp2C = ml_absNormalizeAngle_f(temp2->unk4 - temp2->unk0);
+	sp2C = ml_balancedNormalizeAngle_f(temp2->unk4 - temp2->unk0);
 	temp_f2 = sp2C * arg2;
 	if (temp_f2 != 0.0f)
 	{

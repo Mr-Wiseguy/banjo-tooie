@@ -124,7 +124,7 @@ void func_80800374_bamovespline(PlayerState* self)
     sp4C = func_800F1DF4(sp30, sp3C);
     if (bastick_distance(self) != 0.0f)
     {
-        temp = func_800F1DCC(sp4C, bastick_getAngleRelativeToBanjo(self));
+        temp = ml_balancedNormalizeAngle_diff_f(sp4C, bastick_getAngleRelativeToBanjo(self));
         if (mlAbsF(temp) < 90.0f)
         {
             baphysics_set_target_yaw(self, sp4C);
@@ -135,7 +135,7 @@ void func_80800374_bamovespline(PlayerState* self)
         }
     }
     func_80800000_bamovespline(self);
-    sp48 = func_800F1DCC(sp4C, self->unkC8->targetYaw);
+    sp48 = ml_balancedNormalizeAngle_diff_f(sp4C, self->unkC8->targetYaw);
 
     self->unkC8->unk92 = mlAbsF(sp48) > 40.0f;
     sp54 = ml_vec2f_magnitude(self->unkC8->velocity) * time_getDelta();

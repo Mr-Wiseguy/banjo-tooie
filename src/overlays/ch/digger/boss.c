@@ -3000,8 +3000,8 @@ s32 func_808063C8_chdiggerboss(Actor* arg0, s32 arg1, f32 arg2) {
 	sp34 = func_8010CD50(arg0, func_80802248_chdiggerboss(arg0));
 	sp30 = sp24->rotation[1];
 	sp24->rotation[1] = func_800F1F38(sp30, sp34, sp28 * arg2);
-	sp2C = func_800F1DCC(sp24->rotation[1], sp30);
-	if (mlAbsF(func_800F1DCC(sp30, sp34)) > 20.0f)
+	sp2C = ml_balancedNormalizeAngle_diff_f(sp24->rotation[1], sp30);
+	if (mlAbsF(ml_balancedNormalizeAngle_diff_f(sp30, sp34)) > 20.0f)
 	{
 		func_80805B8C_chdiggerboss(arg0, sp2C);
 	}

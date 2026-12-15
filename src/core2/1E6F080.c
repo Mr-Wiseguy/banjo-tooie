@@ -27,7 +27,7 @@ void func_80095798(PlayerState* arg0) {
     }
     player_getClimbBase_pos(arg0, &sp3C);
     func_800F1E6C(arg0->unk94->unk78, &sp3C, &sp30);
-    if (mlAbsF(func_800F1DCC(sp30, yaw_get(arg0))) > 1.0f) {
+    if (mlAbsF(ml_balancedNormalizeAngle_diff_f(sp30, yaw_get(arg0))) > 1.0f) {
         yaw_setIdeal(arg0, sp30);
         yaw_applyIdeal(arg0);
     }

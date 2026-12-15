@@ -587,9 +587,9 @@ void func_80801260_chhumba(Actor* arg0)
     }
     func_800907C0(sp34);
     activePlayer_getRotation(sp34);
-    sp34[1] += func_800F1DCC(180.0f, sp34[1]) * 0.05f;
-    sp34[0] += func_800F1DCC(0.0f, sp34[0]) * 0.05f;
-    sp34[2] += func_800F1DCC(0.0f, sp34[2]) * 0.05f;
+    sp34[1] += ml_balancedNormalizeAngle_diff_f(180.0f, sp34[1]) * 0.05f;
+    sp34[0] += ml_balancedNormalizeAngle_diff_f(0.0f, sp34[0]) * 0.05f;
+    sp34[2] += ml_balancedNormalizeAngle_diff_f(0.0f, sp34[2]) * 0.05f;
     activePlayer_setRotation(sp34);
 }
 
