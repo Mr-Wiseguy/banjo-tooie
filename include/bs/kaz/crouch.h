@@ -23,10 +23,9 @@
 #include "core2/1E72EA0.h"
 
 extern BanjoStateId _bskazcrouch_entrypoint_0(PlayerState* self, BanjoStateId arg1);
-extern void _bskazcrouch_entrypoint_1(PlayerState *self);
-// This might be inaccurate
-// extern void _bskazcrouch_entrypoint_2(PlayerState *self);
-extern void _bskazcrouch_entrypoint_3(PlayerState *self);
+extern void _bskazcrouch_init(PlayerState *self);
+extern void _bskazcrouch_update(PlayerState *self);
+extern void _bskazcrouch_end(PlayerState *self);
 BsScript _bskazcrouch_entrypoint_4(BsScriptType);
 
 #endif // __BS_KAZ_CROUCH_H__

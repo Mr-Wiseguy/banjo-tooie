@@ -30,7 +30,7 @@
 
 void func_8008EE88(PlayerState *, f32);
 void func_8008EEC4(PlayerState*, f32*, f32, s32);
-s32 func_8008EF3C(PlayerState*, s32);
+s32 func_8008EF3C(PlayerState*, ActorMarker*);
 s32 func_8008F568(PlayerState*, s32, s32);
 void func_8008F6B8(PlayerState*, s32);
 void inventory_incrementByProp(s32, PropId);

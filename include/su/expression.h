@@ -45,6 +45,7 @@ void _suexpression_entrypoint_9(SUEXPRESSION_STRUCT_2*);
 void _suexpression_entrypoint_10(SUEXPRESSION_STRUCT_2*, ActorMarker*, u32);
 void _suexpression_entrypoint_11(SUEXPRESSION_STRUCT_2*);
 void _suexpression_entrypoint_12(SUEXPRESSION_STRUCT_2*, f32, f32);
+void _suexpression_entrypoint_14(SUEXPRESSION_STRUCT_2*, f32, f32);
 void _suexpression_entrypoint_17(SUEXPRESSION_STRUCT_2*, s32);
 void _suexpression_entrypoint_18(SUEXPRESSION_STRUCT_2*, s32);
 void _suexpression_entrypoint_19(SUEXPRESSION_STRUCT_2*, Actor*);

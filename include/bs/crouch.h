@@ -36,9 +36,9 @@
 #include "player.h"
 #include "su/inv.h"
 
-void _bscrouch_entrypoint_0(PlayerState*);
-void _bscrouch_entrypoint_1(PlayerState*);
-void _bscrouch_entrypoint_2(PlayerState*);
+void _bscrouch_init(PlayerState*);
+void _bscrouch_update(PlayerState*);
+void _bscrouch_end(PlayerState*);
 BsScript _bscrouch_entrypoint_3(BsScriptType);
 BanjoStateId _bscrouch_entrypoint_4(PlayerState*, BanjoStateId);
 

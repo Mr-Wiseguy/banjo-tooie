@@ -123,7 +123,7 @@ s32 glhittableDll_entrypoint_10(s32 arg0) {
 		(((u32)D_80800530_glhittableDll[upper][lower + 2]) & 3));
 }
 
-u32 func_80800444_glhittableDll(ActorMarker* arg0,s32 arg1)
+u32 func_80800444_glhittableDll(ActorMarker* arg0, ActorMarker* arg1)
 {
 	u32 charIndex;
 
@@ -146,7 +146,7 @@ u32 func_80800444_glhittableDll(ActorMarker* arg0,s32 arg1)
 	return -1U;
 }
 
-s32 func_808004D8_glhittableDll(ActorMarker* arg0, s32 arg1)
+s32 func_808004D8_glhittableDll(ActorMarker* arg0, ActorMarker* arg1)
 {
 
 	if (arg0 == NULL)

@@ -43,6 +43,7 @@ void ml_vec3f_subtract(f32 dst[3], f32 src[3]); // ml_vec3f_subtract
 void ml_vec3f_getNormalized(f32[3], f32[3]);
 void func_800EF4E4(f32[3], f32, f32, f32, f32, f32);
 void func_800EF5A0(f32[3], f32[3], f32, f32, f32);
+void func_800EF6A8(f32[3], f32[3], f32, f32, f32);
 void func_800EF8BC(f32[3], f32[3], f32);
 void func_800EF934(f32[3], f32[3], f32);
 void ml_getScaledVec3f(f32[3], f32[3], f32);

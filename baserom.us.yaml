@@ -1281,15 +1281,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x01F1AED0
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F1AED0, c, crouch]
-      - [0x01F1B840, .rodata, crouch]
-      - [0x01F1B860, data, crouch]
-      - [0x01F1B870, bss, crouch]
+      - [auto, c, crouch]
   - name: bsdie_header
     dir: overlays/bsdie
     type: bin
@@ -1623,15 +1617,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x01F22040
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F22040, c, crouch]
-      - [0x01F227E0, .rodata, crouch]
-      - [0x01F22800, data, crouch]
-      - [0x01F22810, bss, crouch]
+      - [auto, c, crouch]
   - name: bskazeggass_header
     dir: overlays/bskazeggass
     type: bin

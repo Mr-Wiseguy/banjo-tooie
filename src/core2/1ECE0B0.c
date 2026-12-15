@@ -312,7 +312,7 @@ s32 func_800F5268(s32 arg0) {
     return 1;
 }
 
-s32 func_800F52B8(s32 arg0,s32 arg1)
+s32 func_800F52B8(s32 arg0, ActorMarker* arg1)
 {
     return func_8008EF3C(D_80135490.unk0[arg0],arg1);
 }

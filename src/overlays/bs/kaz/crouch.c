@@ -2,7 +2,7 @@
 
 #include "bs/kaz/crouch.h"
 
-extern s32 D_808007C0_bskazcrouch[];
+BsScript D_808007C0_bskazcrouch[] = { _bskazcrouch_end,_bskazcrouch_init,_bskazcrouch_update,func_80099B94 };
 
 void func_80800000_bskazcrouch(PlayerState *self) {
     baanim_playForDuration_loopSmooth(self, ASSET_28F_ANIM_BSKAZCROUCH_UNKNOWN, 0.5f);
@@ -53,7 +53,7 @@ BanjoStateId bskazcrouch_entrypoint_0(PlayerState* self, BanjoStateId arg1) {
     return arg1;
 }
 
-void bskazcrouch_entrypoint_1(PlayerState *self) {
+void bskazcrouch_init(PlayerState *self) {
     AnimCtrl* animCtrl;
     f32 unk0;
     f32 pad0;
@@ -98,7 +98,7 @@ void bskazcrouch_entrypoint_1(PlayerState *self) {
 }
 
 
-void bskazcrouch_entrypoint_2(PlayerState* self)
+void bskazcrouch_update(PlayerState* self)
 {
 	BanjoStateId nextState;
 	f32 sp38;
@@ -208,11 +208,11 @@ void bskazcrouch_entrypoint_2(PlayerState* self)
 	bs_setState(self, nextState);
 }
 
-void bskazcrouch_entrypoint_3(PlayerState *self) {
+void bskazcrouch_end(PlayerState *self) {
     _bskaz_entrypoint_2(self);
 }
 
 
-s32 bskazcrouch_entrypoint_4(s32 idx) {
+BsScript bskazcrouch_entrypoint_4(s32 idx) {
     return D_808007C0_bskazcrouch[idx];
 }

@@ -101,7 +101,7 @@ void func_8008FC9C(s32 arg0)
     func_800F521C(character_getActiveIndex(),arg0);
 }
 
-s32 func_8008FCC8(s32 arg0)
+s32 func_8008FCC8(ActorMarker* arg0)
 {
     return func_800F52B8(character_getActiveIndex(),arg0);
 }

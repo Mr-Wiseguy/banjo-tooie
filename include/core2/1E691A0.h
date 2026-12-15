@@ -20,6 +20,7 @@ void func_8008FBE0(u32 a0);
 s32 activePlayer_getCurrentHealth();
 s32 activePlayer_getMaxHealth();
 void activePlayer_incrementCurrentHealth();
+s32 func_8008FCC8(ActorMarker*);
 TransformationId activePlayer_getTransformation();
 s32 activePlayer_getTransformationBit();
 s32 activePlayer_getFloorProperties();

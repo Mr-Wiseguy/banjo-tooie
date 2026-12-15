@@ -496,9 +496,9 @@ entrypoints = [
 [[overlay]] # Overlay 36
 name = "bscrouch"
 entrypoints = [
-  "bscrouch_entrypoint_0",
-  "bscrouch_entrypoint_1",
-  "bscrouch_entrypoint_2",
+  "bscrouch_init",
+  "bscrouch_update",
+  "bscrouch_end",
   "bscrouch_entrypoint_3",
   "bscrouch_entrypoint_4",
 ]
@@ -704,9 +704,9 @@ entrypoints = [
 name = "bskazcrouch"
 entrypoints = [
   "bskazcrouch_entrypoint_0",
-  "bskazcrouch_entrypoint_1",
-  "bskazcrouch_entrypoint_2",
-  "bskazcrouch_entrypoint_3",
+  "bskazcrouch_init",
+  "bskazcrouch_update",
+  "bskazcrouch_end",
   "bskazcrouch_entrypoint_4",
 ]
 

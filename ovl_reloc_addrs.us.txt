@@ -8379,7 +8379,7 @@ rom:0x01F9C5FC symbol:D_808003C0_chgobiwitchy reloc:MIPS_LO16
 rom:0x01F9C6A8 symbol:D_808003E8_chgobiwitchy reloc:MIPS_32
 rom:0x01F9C6B0 symbol:func_8080000C_chgobiwitchy reloc:MIPS_32
 rom:0x01F9C6C8 symbol:func_808001C8_chgobiwitchy reloc:MIPS_32
-rom:0x01F9C6D4 symbol:func_808001E8_chgobiwitchy reloc:MIPS_32
+rom:0x01F9C6D4 symbol:chgobiwitchy_init reloc:MIPS_32
 rom:0x01F9C6E0 symbol:chgobiwitchy_eventHandler reloc:MIPS_32
 rom:0x01F9C790 symbol:D_80800770_chbabydino reloc:MIPS_HI16
 rom:0x01F9C798 symbol:D_80800770_chbabydino reloc:MIPS_LO16
@@ -12340,8 +12340,8 @@ rom:0x01FE1E90 symbol:D_80800818_chgobihailfire reloc:MIPS_HI16
 rom:0x01FE1E94 symbol:D_80800818_chgobihailfire reloc:MIPS_LO16
 rom:0x01FE2190 symbol:D_80800730_chgobihailfire reloc:MIPS_32
 rom:0x01FE2198 symbol:func_808000C8_chgobihailfire reloc:MIPS_32
-rom:0x01FE21BC symbol:func_80800018_chgobihailfire reloc:MIPS_32
-rom:0x01FE21C8 symbol:func_8080032C_chgobihailfire reloc:MIPS_32
+rom:0x01FE21BC symbol:chgobihailfire_init reloc:MIPS_32
+rom:0x01FE21C8 symbol:chgobihailfire_eventHandler reloc:MIPS_32
 rom:0x01FE21D8 symbol:D_80800778_chgobihailfire reloc:MIPS_32
 rom:0x01FE2280 symbol:D_808000C8_chbigfoot reloc:MIPS_HI16
 rom:0x01FE2288 symbol:D_808000C8_chbigfoot reloc:MIPS_LO16

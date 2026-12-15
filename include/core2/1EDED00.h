@@ -19,6 +19,8 @@ void func_80105410();
 UNK80105494* func_80105494(Actor*);
 void func_801054D4(Actor*);
 void func_80105634(Actor*);
+void func_801056EC(Actor*, f32);
+void func_8010573C(Actor*, f32);
 void func_80105834(Actor*);
 void func_801058C4(Actor*, s32, f32, u32);
 s32 func_80105998(Actor*, f32); 

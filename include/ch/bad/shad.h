@@ -4,5 +4,6 @@
 #include "common.h"
 
 void _chbadshad_entrypoint_1(Actor*, f32*, f32);
+void _chbadshad_entrypoint_2(Actor*, s32, f32, s32);
 
 #endif

@@ -153,7 +153,7 @@ s32 func_800F4F34(s32, f32*, f32, f32);
 void character_drawAll(GraphicsBuffers*);
 void func_800F50D0(GraphicsBuffers*);
 void func_800F51CC();
-s32 func_800F52B8(s32,s32);
+s32 func_800F52B8(s32, ActorMarker*);
 void func_800F52E4(s32,s32);
 s32 func_800F5310(void);
 AnimCtrl* func_800F5378(s32);
