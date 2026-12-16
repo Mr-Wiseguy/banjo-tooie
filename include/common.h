@@ -226,6 +226,7 @@ typedef struct {
 typedef struct {
     Gfx* gfx;
     Mtx* mtx;
+    Vtx* vtx;
 } GraphicsBuffers;
 
 typedef struct ActorData {

@@ -6,7 +6,7 @@
 void func_800A9924(s16, u8);
 void func_800A9998(void);
 void func_800A9A14();
-void func_800A9AA4(Gfx**);
+void func_800A9AA4(GraphicsBuffers*);
 void func_800A9AF8(void);
 void func_800A9B84(void);
 void func_800A9B8C(s32, s32);

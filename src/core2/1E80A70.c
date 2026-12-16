@@ -5,7 +5,7 @@ extern s32 D_8011A3F4;
 extern f32 D_801255F8;
 extern D_80127630_unk D_80127630;
 extern s16 D_80127632;
-extern unkStructD_80127658 D_80127658;
+extern GraphicsBuffers D_80127658;
 extern s32 D_80127674;
 extern unkStruct800CA334* D_801276BC;
 extern f32 D_80127638;
@@ -20,7 +20,7 @@ extern f32 D_801255F4;
 extern s32 D_8011A3F8[];
 extern s32 D_8011A418;
 
-extern unkStructD_8011A420 D_8011A420[];
+extern s16 D_8011A420[][4];
 
 extern unk_D_80127688 D_80127688[];
 extern unk_D_80127670 D_80127670;
@@ -112,27 +112,27 @@ void func_800A73F4(s32 arg0, s32 arg1) {
     func_800A8670();
     func_800A9378();
     func_800F5184();
-    func_800A8BA8(&D_80127658.gfx, arg1);
-    while (func_800A8BD4(&D_80127658.gfx, -1, arg1) != 0) {
+    func_800A8BA8(&D_80127658, arg1);
+    while (func_800A8BD4(&D_80127658, -1, arg1) != 0) {
         func_800E9F20(func_800A89F8(), arg1);
     }
-    func_800A8CCC(&D_80127658.gfx, arg1);
+    func_800A8CCC(&D_80127658, arg1);
     if (D_80127632 == 5) {
-        func_800A9AA4(&D_80127658.gfx);
+        func_800A9AA4(&D_80127658);
     }
     if (func_800EA358() != 0) {
-        func_800EB51C(3, &D_80127658.gfx);
+        func_800EB51C(3, &D_80127658);
     }
-    func_800C0984(&D_80127658.gfx);
-    func_800C9358(&D_80127658.gfx, arg1);
-    func_800C0130(&D_80127658.gfx);
+    func_800C0984(&D_80127658);
+    func_800C9358(&D_80127658, arg1);
+    func_800C0130(&D_80127658);
     if (func_800EA358() != 0) {
-        func_800EB51C(4, &D_80127658.gfx);
+        func_800EB51C(4, &D_80127658);
     }
-    func_800FA508(&D_80127658.gfx);
-    func_800B7448(&D_80127658.gfx);
-    func_800C940C(&D_80127658.gfx, arg1);
-    func_800E7EF4(&D_80127658.gfx);
+    func_800FA508(&D_80127658);
+    func_800B7448(&D_80127658);
+    func_800C940C(&D_80127658, arg1);
+    func_800E7EF4(&D_80127658);
     osWritebackDCache(sp24, (D_80127658.mtx - sp24) * sizeof(Mtx));
     osWritebackDCache(sp20, (D_80127658.vtx - sp20) * sizeof(Vtx));
     func_800F51A8();
@@ -234,7 +234,7 @@ void func_800A7840(s32 arg0) {
     if (D_80127634 != 0) {
         func_8001A4B8(&D_80127658);
     }
-    sp1C = D_80127658.gfx;
+      sp1C = D_80127658.gfx;
     func_800A73F4(func_80014F58(), arg0);
     if (D_80127634 == 0) {
         sp18 = D_80127658.gfx;
@@ -650,20 +650,20 @@ s32 func_800A8380(s32 arg0) {
 }
 
 void func_800A8424(s32 arg0, s32* arg1, s32* arg2, s32* arg3, s32* arg4) {
-    *arg1 = D_8011A420[arg0].unk0 * D_80127670.unkC;
-    if (D_8011A420[arg0].unk0 == 1) {
+    *arg1 = D_8011A420[arg0][0] * D_80127670.unkC;
+    if (D_8011A420[arg0][0] == 1) {
         *arg1 = *arg1 + 1;
     }
-    *arg2 = D_8011A420[arg0].unk2 * D_80127670.unk10;
-    if (D_8011A420[arg0].unk2 != 0) {
+    *arg2 = D_8011A420[arg0][1] * D_80127670.unk10;
+    if (D_8011A420[arg0][1] != 0) {
         *arg2 = *arg2 + 1;
     }
-    *arg3 = D_8011A420[arg0].unk4 * D_80127670.unkC;
-    if (D_8011A420[arg0].unk4 == 1) {
+    *arg3 = D_8011A420[arg0][2] * D_80127670.unkC;
+    if (D_8011A420[arg0][2] == 1) {
         *arg3 = *arg3 - 1;
     }
-    *arg4 = D_8011A420[arg0].unk6 * D_80127670.unk10;
-    if (D_8011A420[arg0].unk6 == 1) {
+    *arg4 = D_8011A420[arg0][3] * D_80127670.unk10;
+    if (D_8011A420[arg0][3] == 1) {
         *arg4 = *arg4 - 1;
     }
 }
@@ -831,7 +831,7 @@ void func_800A8AF0(s32 arg0)
     func_80015D14(D_80127688[arg0].unk0);
 }
 
-void func_800A8B24(Gfx** arg0, s32 arg1) {
+void func_800A8B24(GraphicsBuffers* arg0, s32 arg1) {
     s32 sp34;
     s32 sp30;
     s32 sp2C;
@@ -841,17 +841,17 @@ void func_800A8B24(Gfx** arg0, s32 arg1) {
     sp24 = D_80127688[D_80127674].unk0;
     func_80015CC0(sp24, &sp34, &sp30, &sp2C, &sp28);
     func_800E7FB0(sp34, sp30, sp2C, sp28);
-    func_800E7EC0(arg0);
+    func_800E7EC0(&arg0->gfx);
     func_800157EC(sp24, arg0);
 }
 
-void func_800A8BA8(Gfx** arg0, s32 arg1)
+void func_800A8BA8(GraphicsBuffers* arg0, s32 arg1)
 {
     D_80127674 = -1;
-    func_800E7E70(arg0);
+    func_800E7E70(&arg0->gfx);
 }
 
-s32 func_800A8BD4(Gfx** arg0, s32 arg1, s32 arg2) {
+s32 func_800A8BD4(GraphicsBuffers* arg0, s32 arg1, s32 arg2) {
     if (arg1 >= 0) {
         D_80127670.unk4 = arg1 - 1;
     }
@@ -872,7 +872,7 @@ s32 func_800A8BD4(Gfx** arg0, s32 arg1, s32 arg2) {
     return 1;
 }
 
-void func_800A8CCC(Gfx** arg0, s32 arg1)
+void func_800A8CCC(GraphicsBuffers* arg0, s32 arg1)
 {
     func_800A89BC(4);
     func_800A8B24(arg0, arg1);

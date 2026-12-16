@@ -444,7 +444,7 @@ void func_800C9310(void) {
     }
 }
 
-void func_800C9358(Gfx** arg0, s32 arg1) {
+void func_800C9358(GraphicsBuffers* arg0, s32 arg1) {
     s32 temp_a1;
     unkStruct800C9150** var_s0;
     s32 var_s1;
@@ -467,7 +467,7 @@ void func_800C9358(Gfx** arg0, s32 arg1) {
     }
 }
 
-void func_800C940C(Gfx** arg0, s32 arg1) {
+void func_800C940C(GraphicsBuffers* arg0, s32 arg1) {
     unkStruct800C9150** var_a0;
     unkStruct800C9150* temp_a2;
     s32 var_v1;

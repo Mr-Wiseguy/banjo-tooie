@@ -90,19 +90,6 @@ typedef struct {
     s32 unk10;
 } unk_D_80127670;
 
-typedef struct {
-    s16 unk0;
-    s16 unk2;
-    s16 unk4;
-    s16 unk6;
-} unkStructD_8011A420;
-
-typedef struct {
-    Gfx* gfx;
-    Mtx* mtx;
-    Vtx* vtx;
-} unkStructD_80127658;
-
 GraphicsBuffers* graphics_getGraphicsBuffer(void);
 void func_800A718C();
 void func_800A71E0(void);
@@ -163,10 +150,10 @@ void func_800A8A44(s32, s32*, s32*, s32*, s32*);
 void func_800A8A88(s32, f32);
 f32 func_800A8AD4(s32);
 void func_800A8AF0(s32);
-void func_800A8B24(Gfx**, s32);
-void func_800A8BA8(Gfx**, s32);
-s32 func_800A8BD4(Gfx**, s32, s32);
-void func_800A8CCC(Gfx**, s32);
+void func_800A8B24(GraphicsBuffers*, s32);
+void func_800A8BA8(GraphicsBuffers*, s32);
+s32 func_800A8BD4(GraphicsBuffers*, s32, s32);
+void func_800A8CCC(GraphicsBuffers*, s32);
 void func_800A8D00(s32, s32);
 
 #endif // __CORE2_1E80A70_H__

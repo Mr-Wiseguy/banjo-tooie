@@ -7,7 +7,7 @@ extern u8 D_80136D10[];
 extern u8 D_80136BE8;
 extern u8 D_80124400;
 extern u8 D_80136BF8;
-extern u8 D_80136D88;
+extern unkStructD_80136D88 D_80136D88[];
 
 unkStruct800DFAD0* func_801040D0(void) {
     D_80135AB0.unk0 = &D_80135AB8;
@@ -37,6 +37,6 @@ void* func_8010413C(void) {
     return D_80136D10;
 }
 
-void* func_80104148(s32 arg0) {
-    return (arg0 * 0x14) + &D_80136D88;
+unkStructD_80136D88* func_80104148(s32 arg0) {
+    return &D_80136D88[arg0];
 }

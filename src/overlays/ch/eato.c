@@ -291,7 +291,7 @@ s32 func_80800888_chcheato(void)
 {
     s32 temp_v0;
     temp_v0 = func_80800BB8_chcheato();
-    func_800D3EF4(temp_v0);
+    cheat_setTypeable(temp_v0);
     return temp_v0 + 0x114A;
 }
 
@@ -331,7 +331,7 @@ void func_80800A04_chcheato(OptionState* arg0)
     for (var_s0 = 0; var_s0 < temp_v0; var_s0++)
     {
         temp_s1 = var_s0 + 1;
-        if (func_800D3E14(temp_s1) != 0)
+        if (cheat_isAvailable(temp_s1) != 0)
         {
             _gcnewoption_entrypoint_21(arg0, var_s0);
         }
@@ -382,7 +382,7 @@ s32 func_80800BB8_chcheato(void) {
 
     for (var_s0 = 1; var_s0 < 6; var_s0++)
     {
-        if (func_800D3DD0(var_s0) == 0)
+        if (cheat_isTypeable(var_s0) == 0)
         {
             return var_s0;
         }
@@ -397,7 +397,7 @@ s32 func_80800C0C_chcheato(void)
     var_s1 = 0;
     for (var_s0 = 1; var_s0 < 6; var_s0++)
     {
-        if (func_800D3DD0(var_s0) != 0)
+        if (cheat_isTypeable(var_s0) != 0)
         {
             var_s1 += 1;
         }

@@ -14,7 +14,7 @@ void func_80015178(s32);
 s32 func_80015184();
 void func_80015410(void);
 void func_80015768(void);
-void func_800157EC(s32, Gfx**);
+void func_800157EC(s32, GraphicsBuffers*);
 void func_80015878(void);
 void func_800158E4(s32);
 s32 func_8001592C(s32, s32, s32, s32);

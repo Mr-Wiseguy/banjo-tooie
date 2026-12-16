@@ -5,7 +5,7 @@
 #include "sc/infobar.h"
 
 void func_800FA240(s32, s32);
-void func_800FA508(Gfx**);
+void func_800FA508(GraphicsBuffers*);
 void func_800FA608(void);
 void func_800FA6B8(s32, u32, u32);
 //Draw Item Tag

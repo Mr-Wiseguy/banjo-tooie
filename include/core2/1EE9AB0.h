@@ -25,7 +25,6 @@
 #include "core2/1EEBA50.h"
 #include "freelist.h"
 
-// func_801101C0
 void func_801101C0();
 // func_80110280
 // func_80110424
