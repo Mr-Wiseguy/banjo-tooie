@@ -529,7 +529,7 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         if (arg0->unk64_20)
         {
             flag_setValueTrue(FLAG_3E4_SNS_EGG_HATCHED_BLUE);
-            func_800D3EF4(0xC);
+            cheat_setTypeable(0xC);
             _subaddiedialog_entrypoint_11(arg0->marker, 0x1541U, 0xEU, arg0->position, 0xCBU);
         }
         else
@@ -633,7 +633,7 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
             return 1;
         case 0x1541:
             func_80800ECC_chheggy(arg0, arg0->unk64_19 ? 0xC : 0x12);
-            func_800D3EF4(0xC);
+            cheat_setTypeable(0xC);
             return 1;
         case 0x1542:
             func_80800ECC_chheggy(arg0, 0x12);

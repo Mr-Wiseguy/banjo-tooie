@@ -58,7 +58,6 @@ f32 func_80092BD0(PlayerState*);
 f32 player_getModelScale(PlayerState*);
 f32 player_getModelYaw(PlayerState *);
 f32 func_80092BF4(PlayerState *);
-
 void func_80092C00(PlayerState*, f32[3]);
 void func_80092C24(PlayerState*, f32[3]);
 void func_80092C48(PlayerState*, f32[3]);

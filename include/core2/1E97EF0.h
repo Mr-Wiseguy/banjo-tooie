@@ -19,6 +19,7 @@ s32 func_800BEE40(f32*, f32*, f32*, f32);
 s32 func_800BEF00(f32[3], f32[3], f32[3], s32);
 s32 func_800BF3E4();
 void func_800BF48C(u8, u8, u8);
+void func_800BF58C(void);
 s32 func_800BF6B8();
 void func_800BF744(s32, s32);
 s32 func_800BF8E4();

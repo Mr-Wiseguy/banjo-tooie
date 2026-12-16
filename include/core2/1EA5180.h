@@ -13,6 +13,7 @@ typedef struct UNKfunc_800CC63C {
     s16 unkC;
 }UNKfunc_800CC63C;
 UNKfunc_800CC63C* func_800CC63C(s32, s32);
+void func_800CCFEC(void);
 void func_800CD08C(s32, f32*);
 void func_800CD1E0(s32, u32*, f32, Actor*);
 #endif

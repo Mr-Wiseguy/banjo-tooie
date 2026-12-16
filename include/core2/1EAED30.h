@@ -12,7 +12,8 @@
 #include "vector.h"
 
 s32 func_800D56C4(void*);
-void func_800D58CC();
+void func_800D58AC(void);
+void func_800D58CC(void);
 s32 func_800D58FC(s32);
 s32 func_800D5B34(s32);
 void func_800D5D70();

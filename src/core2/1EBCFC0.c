@@ -1,7 +1,16 @@
 #include "core2/1EBCFC0.h"
 
-extern f32* D_8012D500;
-extern f32* D_8012D504;
+typedef struct {
+    Gfx* unk0;
+    Mtx* unk4;
+} Unkfunc_800E44FC;
+
+typedef struct {
+    u8 unk0[68];
+} Unkfunc_800E44FC_2;
+
+extern unkStruct800CA334* D_8012D500;
+extern unkStruct800CA334* D_8012D504;
 extern s32 D_8012D508;
 extern MtxF D_8012D510;
 extern u16 D_8012D550;
@@ -155,7 +164,7 @@ void func_800E4208() {
 }
 
 void func_800E4244(f32* arg0, f32 arg1) {
-    func_800CA3F4(D_8012D500, arg0, arg1);
+    func_800CA3F4(D_8012D500->unk0, arg0, arg1);
 }
 
 void func_800E4278() {
@@ -166,11 +175,11 @@ void func_800E4290() {
     D_8012D500 = D_8012D504 = 0;
 }
 
-f32* func_800E42A8() {
+unkStruct800CA334* func_800E42A8() {
     return D_8012D500;
 }
 
-void func_800E42B4(f32* arg0) {
+void func_800E42B4(unkStruct800CA334* arg0) {
     D_8012D500 = arg0;
 }
 

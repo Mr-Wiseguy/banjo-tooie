@@ -15,6 +15,7 @@
 #include "vector.h"
 
 void func_800BD594(GraphicsBuffers*);
+void func_800BD600(void);
 s32 func_800BD97C(s32[3]);
 s32 func_800BDB9C(s32);
 void func_800BE52C(u32*, u32*);
