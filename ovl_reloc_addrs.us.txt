@@ -16647,7 +16647,7 @@ rom:0x02024AA0 symbol:D_80800278_chdiggerbossinterior reloc:MIPS_LO16
 rom:0x02024B4C symbol:func_80800178_chdiggerbossinterior reloc:MIPS_26
 rom:0x02024B6C symbol:func_80800178_chdiggerbossinterior reloc:MIPS_26
 rom:0x02024C7C symbol:chdiggerbossinterior_update reloc:MIPS_32
-rom:0x02024CA4 symbol:func_8080000C_chdiggerbossinterior reloc:MIPS_32
+rom:0x02024CA4 symbol:chdiggerbossinterior_init reloc:MIPS_32
 rom:0x02024CB0 symbol:chdiggerbossinterior_eventHandler reloc:MIPS_32
 rom:0x02024D60 symbol:D_80800410_chbottlesparty reloc:MIPS_HI16
 rom:0x02024D68 symbol:D_80800410_chbottlesparty reloc:MIPS_LO16
@@ -17074,9 +17074,9 @@ rom:0x0202C084 symbol:func_8080000C_chchompaslunch reloc:MIPS_32
 rom:0x0202C090 symbol:func_80800118_chchompaslunch reloc:MIPS_32
 rom:0x0202C190 symbol:D_80800040_chdiggerbossdeflect reloc:MIPS_HI16
 rom:0x0202C198 symbol:D_80800040_chdiggerbossdeflect reloc:MIPS_LO16
-rom:0x0202C1DC symbol:func_80800020_chdiggerbossdeflect reloc:MIPS_32
-rom:0x0202C204 symbol:func_8080000C_chdiggerbossdeflect reloc:MIPS_32
-rom:0x0202C210 symbol:func_80800028_chdiggerbossdeflect reloc:MIPS_32
+rom:0x0202C1DC symbol:chdiggerbossdeflect_update reloc:MIPS_32
+rom:0x0202C204 symbol:chdiggerbossdeflect_init reloc:MIPS_32
+rom:0x0202C210 symbol:chdiggerbossdeflect_eventHandler reloc:MIPS_32
 rom:0x0202C358 symbol:D_80800BD0_chmoley reloc:MIPS_HI16
 rom:0x0202C390 symbol:D_80800BD0_chmoley reloc:MIPS_LO16
 rom:0x0202C5C0 symbol:jtbl_80800A00_chmoley reloc:MIPS_HI16

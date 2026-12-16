@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ch/digger/groundgen.h"
 
 extern ActorData D_80800500_chdiggergroundgen;
 ActorData* chdiggergroundgen_entrypoint_0()

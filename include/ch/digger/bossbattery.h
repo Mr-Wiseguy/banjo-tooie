@@ -1,5 +1,5 @@
-#ifndef __CH_BOSSBATTERY_H__
-#define __CH_BOSSBATTERY_H__
+#ifndef __CH_DIGGER_BOSSBATTERY_H__
+#define __CH_DIGGER_BOSSBATTERY_H__
 
 #include "common.h"
 #include "su/baddiefind.h"
