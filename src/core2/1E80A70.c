@@ -49,7 +49,7 @@ void func_800A71E0(void) {
         func_800DF874();
         _cosectionstor_entrypoint_2();
         func_800C9484();
-        func_800B5E3C();
+        graphics_defragSimpleText();
         func_800D58AC();
         func_800E4C7C();
         func_800CA174();
@@ -209,7 +209,7 @@ void func_800A76F4(s32 arg0) {
     func_800A759C(2, 0);
     D_80127630.unk1C = arg0;
     func_800A5CF0(0);
-    if ((func_800DA9E4(0x647, 0) == 0) || (_gcsectionDll_entrypoint_4(D_80127630.mapValue) == D_8012762C)) {
+    if ((flag_getAndSetValue(0x647, 0) == 0) || (_gcsectionDll_entrypoint_4(D_80127630.mapValue) == D_8012762C)) {
         if (flag_getValue(0x650) == 0) {
             _cosectionstor_entrypoint_3(map_getCurrent());
         }
@@ -253,28 +253,28 @@ void func_800A7840(s32 arg0) {
     D_80127650 = 0;
 }
 
-void func_800A791C(s32 arg0, s32 arg1, s32 arg2)
+void map_travelToTarget(MapId arg0, s32 arg1, s32 arg2)
 {
-    func_800A79D4(arg0, arg1);
-    func_800A7A90(arg2);
-    func_800A7B18(1U);
+    map_setTarget(arg0, arg1);
+    map_setTransition(arg2);
+    map_activateTransition(1U);
 }
 
 void func_800A794C(s32 arg0, s32 arg1, s32 arg2) {
     func_800FE8EC();
     func_800A7A18(arg0, arg1);
-    func_800A7A90(arg2);
-    func_800A7B18(1U);
+    map_setTransition(arg2);
+    map_activateTransition(1U);
 }
 
 void func_800A7990(s32 arg0, s32 arg1, s32 arg2) {
     func_800FE8EC();
     func_800A7A6C(arg0, arg1);
-    func_800A7A90(arg2);
-    func_800A7B18(1U);
+    map_setTransition(arg2);
+    map_activateTransition(1U);
 }
 
-void func_800A79D4(s32 arg0, s32 arg1) {
+void map_setTarget(MapId arg0, s32 arg1) {
     func_800FE4E4();
     D_80127630.unk16 = 1;
     D_80127630.unk15 = 0;
@@ -303,7 +303,7 @@ void func_800A7A6C(s32 arg0, s32 arg1) {
     D_80127630.unk18 = 0;
 }
 
-void func_800A7A90(s32 arg0) {
+void map_setTransition(s32 arg0) {
     D_80127630.unk14 = (u8) arg0;
     D_80127630.unk17 = 0;
     if ((arg0 != 0) && (func_800C9510() == 0)) {
@@ -320,7 +320,7 @@ void func_800A7AD4(s32 arg0, s32 arg1) {
 }
 
 //Set Warp Bit To On
-void func_800A7B18(u32 warpVal)
+void map_activateTransition(u32 warpVal)
 {
     D_80127630.unk12 = warpVal;
 }
@@ -509,7 +509,7 @@ void func_800A7FD4(void) {
     func_800BD600();
     func_800CCFEC();
     func_800A5D6C();
-    func_800B5E3C();
+    graphics_defragSimpleText();
     func_800DA1E0();
     inventory_defrag();
     func_8010E030();

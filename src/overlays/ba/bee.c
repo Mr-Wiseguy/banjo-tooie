@@ -22,7 +22,7 @@ s32 babee_entrypoint_0(void) {
 
 void func_80800008_babee(f32 arg0[3], f32 arg1[3], f32 arg2) {
     f32 sp24[3];
-    func_800EFA98(sp24, arg1, arg2);
+    ml_vec3f_getVectorOfMagnitude(sp24, arg1, arg2);
     ml_vec3f_add(sp24, arg0);
     func_800BBCB8(sp24, NULL, 1.0f, 1, &D_80800390_babee);
 }
@@ -42,7 +42,7 @@ void babee_entrypoint_1(s32 arg0) {
     sp3C = func_80092CDC(self, sp50, 4);
     sp40 = func_80092EB0(self);
     if (sp3C && sp40) {
-        sp30 = (player_isStable(self)) ? 0.0f : -func_8009BFCC(self);
+        sp30 = (player_isStable(self)) ? 0.0f : -bapitch_get(self);
         func_800F3BD0(self, 0x5, sp5C);
         func_800EEC30(sp44, sp30, yaw_get(self), bee->unk0[bee->index].unk0);
         func_80800008_babee(sp50, sp44, 0.0f);

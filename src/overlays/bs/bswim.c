@@ -24,7 +24,7 @@ void func_80800000_bsbswim(PlayerState* self)
 
 void func_80800030_bsbswim(PlayerState* self)
 {
-    if (func_8009E77C(self, 0xB) == 0)
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_B_SWIM) == 0)
     {
         _baswim_entrypoint_5(self);
         baroll_setAngularVelocity(self, 130.0f, 0.9f);
@@ -47,11 +47,11 @@ void func_80800030_bsbswim(PlayerState* self)
 
 void func_80800104_bsbswim(PlayerState* self)
 {
-    if (func_8009E74C(self, 0xB) == 0)
+    if (bs_matchesNextStateType(self, BS_STATETYPE_B_SWIM) == 0)
     {
-        func_8009BF5C(self, 0.0f);
+        bapitch_setIdeal(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
-        func_8009BC34(self);
+        baphysics_reset_terminal_and_grav(self);
         func_800A0CF4(self, 0);
         func_800961AC(self, 1);
         func_80093360(self, 0.0f);
@@ -536,7 +536,7 @@ void func_80800EC8_bsbswim(PlayerState* self) {
     func_80800030_bsbswim(self);
     _baswim_entrypoint_10(self, 0.0f);
     _baswim_entrypoint_8(self, 600.0f);
-    func_8009BFE4(self, 200.0f, 2.5f);
+    bapitch_setAngularVelocity(self, 200.0f, 2.5f);
     func_8009D874(self);
     self->unk164.bytes[0] = 0;
 }
@@ -551,7 +551,7 @@ void func_80800F64_bsbswim(PlayerState* self)
     switch (self->unk164.bytes[0])
     {
     case 0:
-        func_8009BF5C(self, 50.0f);
+        bapitch_setIdeal(self, 50.0f);
         if (anctrl_isAt(sp20, 0.2916f) != 0)
         {
             if (_baswim_entrypoint_1(self) != 0)
@@ -610,7 +610,7 @@ void func_808010B8_bsbswim(PlayerState* self)
     func_8009BC5C(self, 1.0f);
     func_8009B94C(self, NULL);
     func_8009BA9C(self, NULL);
-    func_8009BF5C(self, 275.0f);
+    bapitch_setIdeal(self, 275.0f);
     baroll_setIdeal(self, 0.0f);
     func_8008E944(self);
     _batimer_set(self, 0, 0.0f);
@@ -695,7 +695,7 @@ void func_808014A0_bsbswim(PlayerState* self) {
     if (player_inWater(self) == 0) {
         sp1C = 0x74;
     }
-    if (func_8009CC68(self) == 0) {
+    if (bs_getControlState(self) == 0) {
         sp1C = BS_STATE_2B_SWIM_UNDERWATER_KICK;
     }
     bs_setState(self, sp1C);
@@ -747,7 +747,7 @@ void func_80801538_bsbswim(PlayerState* self)
     self->unk178 = temp_f0;
     baphysics_set_vertical_velocity(self, temp_f0);
     func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_9_NO_GRAVITY);
-    baphysics_set_type(self, BA_PHYSICS_6_AIRBORN);
+    baphysics_set_type(self, BA_PHYSICS_6_AIRBORNE);
 }
 
 void func_808016B8_bsbswim(PlayerState* self)
@@ -796,7 +796,7 @@ void func_8080182C_bsbswim(PlayerState* self)
 {
     func_80800030_bsbswim(self);
     _bsdrone_entrypoint_0(self);
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
 }
 
@@ -849,7 +849,7 @@ void func_8080196C_bsbswim(PlayerState* self)
     func_80800000_bsbswim(self);
     func_8009B94C(self, NULL);
     func_8009BA9C(self, NULL);
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
     self->unk164.bytes[1] = 0;
 }
@@ -947,7 +947,7 @@ void func_80801C64_bsbswim(PlayerState* self) {
     func_80800000_bsbswim(self);
     func_8009B94C(self, NULL);
     func_8009BA9C(self, NULL);
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
     func_800A0CF4(self, 1);
 }

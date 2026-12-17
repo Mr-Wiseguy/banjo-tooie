@@ -10,7 +10,7 @@ s32 func_800A06E0()
 }
 
 void func_800A06E8(PlayerState* self) {
-	func_800A0714(self, func_80092B80(self));
+	func_800A0714(self, player_getCurrentModel(self));
 }
 void func_800A0714(PlayerState* self, s32 arg1) {
     s32 temp_a1;
@@ -109,11 +109,12 @@ s32 func_800A0C20(PlayerState* self) {
     return self->unk138->unk10;
 }
 
-f32 func_800A0C2C(PlayerState* self) {
+
+f32 player_getLeftEyelidHeight(PlayerState* self) {
     return self->unk138->unk0;
 }
 
-f32 func_800A0C38(PlayerState* self) {
+f32 player_getRightEyelidHeight(PlayerState* self) {
     return self->unk138->unk4;
 }
 
@@ -121,8 +122,8 @@ void func_800A0C44(PlayerState* self) {
     func_800A0CF4(self, 0);
     func_800A0CE8(self, 0);
     func_800A0CDC(self, 0);
-    func_800A0D74(self, 0);
-    func_800A0D84(self, 0);
+    player_setLeftEyelidHeight(self, 0);
+    player_setRightEyelidHeight(self, 0);
     func_800A0DB8(self, 1);
     func_800A0DD0(self, 0);
     func_800A0CD0(self, 1);
@@ -161,11 +162,11 @@ void func_800A0D68(PlayerState* self, s32 arg1) {
     self->unk138->unk17 = arg1;
 }
 
-void func_800A0D74(PlayerState* self, f32 arg1) {
+void player_setLeftEyelidHeight(PlayerState* self, f32 arg1) {
     self->unk138->unk0 = arg1;
 }
 
-void func_800A0D84(PlayerState* self, f32 arg1) {
+void player_setRightEyelidHeight(PlayerState* self, f32 arg1) {
     self->unk138->unk4 = arg1;
 }
 

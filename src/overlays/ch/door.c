@@ -1,6 +1,6 @@
-#include "common.h"
+#include "ch/door.h"
 
-void chdoor_entrypoint_0(s32 arg0)
+void chdoor_update(Actor* arg0)
 {
     func_80800028_chdoor();
     func_8080050C_chdoor(arg0);
@@ -25,7 +25,7 @@ void chdoor_entrypoint_0(s32 arg0)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/door/func_80800FC0_chdoor.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/door/chdoor_entrypoint_1.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/door/chdoor_eventHandler.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/door/func_80801330_chdoor.s")
 

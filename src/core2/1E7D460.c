@@ -166,7 +166,7 @@ void func_800A4190(PlayerState* arg0) {
     ba_unknown_38_s* temp_v0;
     u8 temp_v1;
 
-    if ((func_800A4D40(arg0) != 0) && (func_800F65D0(arg0->unk184) != 0) && (func_8009CC68(arg0) == 0) && (func_800F3ED0(arg0) != 4) && (_batimer_get(arg0, 7) == 0.0f) && (bainput_should_exit_first_person(arg0) != 0)) {
+    if ((func_800A4D40(arg0) != 0) && (func_800F65D0(arg0->unk184) != 0) && (bs_getControlState(arg0) == 0) && (func_800F3ED0(arg0) != 4) && (_batimer_get(arg0, 7) == 0.0f) && (bainput_should_exit_first_person(arg0) != 0)) {
         temp_v0 = arg0->unk38;
         if ((temp_v0->unk4 == 0) && (temp_v0->unk3B == 0)) {
             temp_v1 = temp_v0->unk2;
@@ -375,7 +375,7 @@ s32 func_800A4878(PlayerState* arg0) {
     if (arg0->unk38->unk5 != 0) {
         return func_80110EFC(temp_v0, 2, sp24);
     }
-    if ((func_800A4D40(arg0) == 0) || (func_8009CC68(arg0) != 0) || (func_800F65D0(arg0->unk184) == 0) || (arg0->unk38->unk3B != 0)) {
+    if ((func_800A4D40(arg0) == 0) || (bs_getControlState(arg0) != 0) || (func_800F65D0(arg0->unk184) == 0) || (arg0->unk38->unk3B != 0)) {
         return 0;
     }
     if (bainput_func_80097B4C(arg0) != 0) {
@@ -529,7 +529,7 @@ PlayerState* func_800A4CA8(PlayerState* arg0) {
 }
 
 void func_800A4CE8(PlayerState* arg0, f32* arg1) {
-    func_800CA7E4(func_800A4C48(arg0), arg1);
+    ml_vec3f_copy_reversed(func_800A4C48(arg0), arg1);
 }
 
 void func_800A4D14(PlayerState* arg0, s32 arg1) {
@@ -572,7 +572,7 @@ void func_800A4E30(PlayerState* arg0) {
     }
 }
 
-void func_800A4E74(s32 arg0)
+void func_800A4E74(PlayerState* arg0)
 {
     func_800A3F14(arg0,0x5);
 }

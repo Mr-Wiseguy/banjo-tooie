@@ -24,7 +24,7 @@ void func_80800000_chheggy(Actor* arg0, Unk80100094* arg1, s32 arg2)
 {
     func_8008F8B0();
     func_8008F8D8(1);
-    func_8008F904(&func_8010D5DC, arg0->unk0);
+    func_8008F904(&func_8010D5DC, arg0->marker);
     func_8008F938(1);
     func_8008F990(arg1->unk0[arg2].f, 500.0f);
 }
@@ -136,13 +136,13 @@ void func_8080015C_chheggy(Actor* arg0)
     }
 }
 
-void func_808006C4_chheggy(Actor* arg0, Unk80132ED0* arg1, s32 arg2, s32 arg3)
+void func_808006C4_chheggy(Actor* arg0, ActorMarker* arg1, s32 arg2, s32 arg3)
 {
 
     switch (arg0->actorData[4])
     {
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 0x28U, 0);
+        _capod_entrypoint_2(arg0->marker, 0x28U, 0);
     case 1:
         arg0->actorData[4] = 2;
     case 3:
@@ -153,12 +153,12 @@ void func_808006C4_chheggy(Actor* arg0, Unk80132ED0* arg1, s32 arg2, s32 arg3)
     }
 }
 
-void func_80800750_chheggy(Actor* arg0, Unk80132ED0* arg1, s32 arg2, s32 arg3)
+void func_80800750_chheggy(Actor* arg0, ActorMarker* arg1, s32 arg2, s32 arg3)
 {
     switch (arg0->actorData[4])
     {
         case 0:
-            _capod_entrypoint_2(arg0->unk0, 0x28U, 0);
+            _capod_entrypoint_2(arg0->marker, 0x28U, 0);
         case 1:
         case 2:
             arg0->actorData[4] = 3;
@@ -173,14 +173,14 @@ void func_808007D4_chheggy(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg0->actorData[4])
     {
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 0x28U, 0);
+        _capod_entrypoint_2(arg0->marker, 0x28U, 0);
     case 2:
     case 3:
         arg0->actorData[4] = 1;
         _capod_entrypoint_8(1);
         arg1 = 2;
         arg2 = 1;
-        _gcdialogcamera_entrypoint_6(arg0->unk0);
+        _gcdialogcamera_entrypoint_6(arg0->marker);
         _gcdialogcamera_entrypoint_8();
     case 1:
         _capod_entrypoint_7(arg1, arg2);
@@ -254,7 +254,7 @@ void func_808009DC_chheggy(Actor* arg0)
         {
             if (arg0->unk3C != NULL)
             {
-                func_80106790(arg0->unk3C)->rotation[1] = sp4C->rotation[1];
+                actorList_getFromMarker(arg0->unk3C)->rotation[1] = sp4C->rotation[1];
             }
         }
         if (_subaddieitem_entrypoint_3(arg0, sp50->unk0[arg0->actorData[7] == 0x515 ? 3 : 4].f, sp54) != 0)
@@ -368,7 +368,7 @@ void func_808009DC_chheggy(Actor* arg0)
             {
                 var_a1 = 0x1547;
             }
-            _subaddiedialog_entrypoint_11(arg0->unk0, var_a1, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->marker, var_a1, 0xEU, arg0->position, 0xCBU);
         }
         break;
     case 3:
@@ -392,7 +392,7 @@ void func_808009DC_chheggy(Actor* arg0)
 void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
 {
     Unk80100094* sp34;
-    Unk80132ED0** temp_v0;
+    ActorMarker** temp_v0;
 
     s32 sp2C;
     s32 var_a2;
@@ -406,32 +406,32 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         temp_v0 = _subaddiefind_entrypoint_2(arg0->actorData[7], 0);
         if (temp_v0 != NULL)
         {
-            func_800FFA88(*temp_v0);
+            actorMarker_mark_delete(*temp_v0);
         }
-        func_80106790(arg0->unk3C)->unk64_16 = 1;
+        actorList_getFromMarker(arg0->unk3C)->unk64_16 = 1;
     }
     switch (arg1)
     {
     case 1:
         func_80800000_chheggy(arg0, actor_getAdditionalMem(arg0, 0U), 0);
         flag_setValueTrue(FLAG_3E8_FTT_IoH_HEGGY);
-        func_80800750_chheggy(arg0, arg0->unk0, 8, 0x40);
+        func_80800750_chheggy(arg0, arg0->marker, 8, 0x40);
         break;
     case 3:
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x153CU, 0xEU, arg0->position, 0xCBU);
+        _subaddiedialog_entrypoint_11(arg0->marker, 0x153CU, 0xEU, arg0->position, 0xCBU);
         break;
     case 4:
         if ((flag_getValue(FLAG_3E4_SNS_EGG_HATCHED_BLUE) != 0) || (flag_getValue(FLAG_3E6_SNS_EGG_HATCHED_PINK) != 0))
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x153EU, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x153EU, 0xEU, arg0->position, 0xCBU);
         }
         else
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x153DU, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x153DU, 0xEU, arg0->position, 0xCBU);
         }
         break;
     case 5:
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x153FU, 0xEU, arg0->position, 0xCBU);
+        _subaddiedialog_entrypoint_11(arg0->marker, 0x153FU, 0xEU, arg0->position, 0xCBU);
         break;
     case 6:
         if (flag_getValue(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) != 0)
@@ -443,7 +443,7 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
             arg0->actorData[7] = 0x516;
         }
         func_80800000_chheggy(arg0, sp34, arg0->actorData[7] == 0x515 ? 1 : 2);
-        func_80800750_chheggy(arg0, arg0->unk0, flag_getValue(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) != 0 ? 3 : 1, 0x40);
+        func_80800750_chheggy(arg0, arg0->marker, flag_getValue(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE) != 0 ? 3 : 1, 0x40);
         break;
     case 7:
         func_80090734(2, sp34->unk0[arg0->actorData[7] == 0x515 ? 3 : 4].f);
@@ -465,7 +465,7 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         break;
     case 11:
         func_80090708(0);
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x1540U, 0xEU, arg0->position, 0xCBU);
+        _subaddiedialog_entrypoint_11(arg0->marker, 0x1540U, 0xEU, arg0->position, 0xCBU);
         break;
     case 12:
         func_800F82D4(character_getActiveIndex(), 2);
@@ -476,20 +476,20 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
                 arg0->unk3C = sp34->unk48[6];
                 func_801058C4(arg0, sp34->unk48[4], 500.0f, 1U);
                 arg0->unk64_20 = 0;
-                func_80800750_chheggy(arg0, arg0->unk0, 2, 0x11);
+                func_80800750_chheggy(arg0, arg0->marker, 2, 0x11);
             }
             else
             {
                 arg0->unk3C = sp34->unk48[5];
                 func_801058C4(arg0, sp34->unk48[0], 500.0f, 1U);
-                func_80800750_chheggy(arg0, arg0->unk0, 3, 0x11);
+                func_80800750_chheggy(arg0, arg0->marker, 3, 0x11);
             }
         }
         else if (arg0->unk64_19)
         {
             arg0->unk3C = sp34->unk48[6];
             func_801058C4(arg0, sp34->unk48[2], 500.0f, 1U);
-            func_80800750_chheggy(arg0, arg0->unk0, 2, 0x11);
+            func_80800750_chheggy(arg0, arg0->marker, 2, 0x11);
         }
         func_80105BAC(arg0);
         break;
@@ -497,18 +497,18 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         func_80105634(arg0);
         arg0->unk58 = 1.0f;
         ml_vec3f_copy(sp34->unk64, arg0->position);
-        ml_vec3f_copy(sp34->unk70, func_80106790(arg0->unk3C)->position);
+        ml_vec3f_copy(sp34->unk70, actorList_getFromMarker(arg0->unk3C)->position);
         if (arg0->unk64_20)
         {
-            func_808006C4_chheggy(arg0, arg0->unk0, 4, 0x30);
+            func_808006C4_chheggy(arg0, arg0->marker, 4, 0x30);
         }
         else
         {
-            func_808006C4_chheggy(arg0, arg0->unk0, 6, 0x30);
+            func_808006C4_chheggy(arg0, arg0->marker, 6, 0x30);
         }
         break;
     case 15:
-        func_8010114C(arg0->unk3C, 0x18, 0);
+        event_sendToActorByMarker(arg0->unk3C, 0x18, 0);
         arg0->unk58 = 1.0f;
         ml_vec3f_copy(sp34->unk64, arg0->position);
         if (arg0->unk64_20)
@@ -530,13 +530,13 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         {
             flag_setValueTrue(FLAG_3E4_SNS_EGG_HATCHED_BLUE);
             cheat_setTypeable(0xC);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1541U, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x1541U, 0xEU, arg0->position, 0xCBU);
         }
         else
         {
             flag_setValueTrue(FLAG_3E6_SNS_EGG_HATCHED_PINK);
             func_800C7074(0x32, 1);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1542U, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x1542U, 0xEU, arg0->position, 0xCBU);
         }
         break;
     case 18:
@@ -544,13 +544,13 @@ void func_80800ECC_chheggy(Actor* arg0, s32 arg1)
         {
             arg0->unk64_20 = 0;
             func_801058C4(arg0, sp34->unk48[1], 500.0f, 1U);
-            func_80800750_chheggy(arg0, arg0->unk0, 3, 0x11);
+            func_80800750_chheggy(arg0, arg0->marker, 3, 0x11);
         }
         else if (arg0->unk64_19)
         {
             arg0->unk64_19 = 0;
             func_801058C4(arg0, sp34->unk48[3], 500.0f, 1U);
-            func_80800750_chheggy(arg0, arg0->unk0, 1, 0x11);
+            func_80800750_chheggy(arg0, arg0->marker, 1, 0x11);
         }
         func_80105BAC(arg0);
         break;
@@ -593,7 +593,7 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         {
         case 1:
             func_808007D4_chheggy(arg0, 2, 0);
-            _subaddiedialog_entrypoint_11(arg0->unk0, flag_getValue(FLAG_3E8_FTT_IoH_HEGGY) != 0 ? 0x153B : 0x153A, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->marker, flag_getValue(FLAG_3E8_FTT_IoH_HEGGY) != 0 ? 0x153B : 0x153A, 0xEU, arg0->position, 0xCBU);
             return 1;
         case 6:
             func_80800ECC_chheggy(arg0, 7);
@@ -651,23 +651,23 @@ s32 func_80801570_chheggy(Actor* arg0, s32 arg1, s32 arg2)
     case 0x3D:
         temp_v1 = actor_getAdditionalMem(arg0, 0U);
         temp_v0_2 = func_80108528(0x517, &temp_v1->unk0[arg0->actorData[7] == 0x515 ? 3 : 4], 0, &arg0);
-        arg0->unk3C = temp_v0_2->unk0;
+        arg0->unk3C = temp_v0_2->marker;
         temp_v0_2->unk64_16 = 0;
         if (arg0->actorData[7] == 0x515)
         {
-            temp_v1->unk48[5] = (Unk80132ED0*)temp_v0_2->unk0;
-            func_80103140(temp_v0_2, 0x975, arg0->unk0->unk16);
+            temp_v1->unk48[5] = (ActorMarker*)temp_v0_2->marker;
+            func_80103140(temp_v0_2, 0x975, arg0->marker->unk16);
             func_80102424(temp_v0_2, 1);
             return 1;
         }
-        temp_v1->unk48[6] = (Unk80132ED0*)temp_v0_2->unk0;
-        func_80103140(temp_v0_2, 0x974, arg0->unk0->unk16);
+        temp_v1->unk48[6] = (ActorMarker*)temp_v0_2->marker;
+        func_80103140(temp_v0_2, 0x974, arg0->marker->unk16);
         func_80102424(temp_v0_2, 1);
         return 1;
     case 0x18:
         if (arg2 != 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1543U, 0xEU, arg0->position, 0xCBU);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x1543U, 0xEU, arg0->position, 0xCBU);
         }
         return 1;
     case 0x52:
@@ -723,13 +723,13 @@ s32 func_80801A00_chheggy(Actor* arg0, s32 arg1, s32 arg2)
         func_8010A624(arg0);
         return 1;
     case 0xF:
-        sp34 = func_80106790(func_80101080());
+        sp34 = actorList_getFromMarker(func_80101080());
         func_800C4140(0x59919413, arg0->position, 0x04B000FA);
         func_800BBCB8(arg0->position, arg0->position, 1.0f, 6, &D_80801EE4_chheggy);
         func_800BBCB8(arg0->position, arg0->position, 1.0f, 3, &D_80801F1C_chheggy);
         _chskeletonexplode_entrypoint_3(sp34, 1, 0);
         _chskeletonexplode_entrypoint_3(sp34, 2, 1);
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->marker);
         return 1;
     case EVENT_1F_ACTOR_ONSCREEN:
         func_801015D0(arg0);

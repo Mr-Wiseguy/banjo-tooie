@@ -1,9 +1,9 @@
 #include "bs/stand.h"
 
 extern u8* D_80800D90_bsstand[];
-extern s32 D_80800D98_bsstand[];
-extern s32 D_80800DA8_bsstand[];
-extern s32 D_80800DB8_bsstand[];
+extern BsScript D_80800D98_bsstand[];
+extern BsScript D_80800DA8_bsstand[];
+extern BsScript D_80800DB8_bsstand[];
 
 u8* func_80800000_bsstand(PlayerState* self)
 {
@@ -62,7 +62,7 @@ BanjoStateId func_80800038_bsstand(PlayerState* self, BanjoStateId arg1)
     {
         arg1 = _badrone_entrypoint_24(self);
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         arg1 = _badrone_entrypoint_25(self);
     }
@@ -78,9 +78,9 @@ void bsstand_entrypoint_0(PlayerState* self)
     BanjoStateId temp_v0;
 
     temp_v0 = bs_getPreviousState(self);
-    if (func_8009CBDC(self, temp_v0) == 0xA)
+    if (bs_getStateType(self, temp_v0) == BS_STATETYPE_A_CLIMB)
     {
-        func_80098840(self);
+        player_exitPoleClimb(self);
     }
     if (temp_v0 == 0x5B)
     {
@@ -362,7 +362,7 @@ void bsstand_entrypoint_2(PlayerState* self)
     func_800951B4(self);
 }
 
-s32 bsstand_entrypoint_3(s32 arg0) {
+BsScript bsstand_entrypoint_3(s32 arg0) {
     return D_80800D98_bsstand[arg0];
 }
 
@@ -401,7 +401,7 @@ void bsstand_entrypoint_6(s32 arg0)
 {
 }
 
-s32 bsstand_entrypoint_7(s32 arg0)
+BsScript bsstand_entrypoint_7(s32 arg0)
 {
     return D_80800DA8_bsstand[arg0];
 }
@@ -426,7 +426,7 @@ void bsstand_entrypoint_11(PlayerState* self)
     _bsdrone_entrypoint_2(self);
 }
 
-s32 bsstand_entrypoint_12(s32 arg0)
+BsScript bsstand_entrypoint_12(s32 arg0)
 {
     return D_80800DB8_bsstand[arg0];
 }

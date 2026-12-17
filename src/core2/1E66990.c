@@ -47,7 +47,7 @@ int player_canDive(PlayerState* arg0) {
 //Can Use Eggs
 s32 player_canEggShoot(PlayerState* arg0)
 {
-    enum transform_e temp_v0;
+    TransformationId temp_v0;
 
 	if (ability_getValue(ABILITY_06_BK_USE_EGGS) == 0)
 	{
@@ -255,7 +255,7 @@ int func_8008DC90(PlayerState* self, f32* arg1, f32 arg2)
     f32 sp18[2];
 
     player_getCoords(self, sp20);
-    func_8008FF40(sp2C);
+    activePlayer_getRotation(sp2C);
     func_800F18FC(sp20, arg1, sp18);
     return func_800F20BC(sp2C[0], sp18[0], arg2) && func_800F20BC(sp2C[1], sp18[1], arg2);
 }
@@ -266,9 +266,9 @@ int func_8008DD04(PlayerState* self)
         && player_isStable(self) == 0;
 }
 
-s32 func_8008DD70(PlayerState* self)
+s32 player_inFirstPState(PlayerState* self)
 {
-    return func_8009E71C(self,0x5);
+    return bs_matchesCurrentStateType(self,BS_STATETYPE_5_FIRST_PERSON);
 }
 
 s32 func_8008DD90(PlayerState* self) {
@@ -282,17 +282,17 @@ s32 func_8008DD90(PlayerState* self) {
     return 0;
 }
 
-s32 func_8008DDEC(PlayerState* arg0, f32* arg1, f32 arg2)
+s32 player_within_horiz_dist(PlayerState* self, f32* point, f32 dist)
 {
-    f32 sp1C[3];
+    f32 coords[3];
 
-    player_getCoords(arg0, sp1C);
-    return func_800F0064(arg1, arg2, sp1C);
+    player_getCoords(self, coords);
+    return ml_vec3f_within_horizontal_distance(point, dist, coords);
 }
 
-s32 func_8008DE24(PlayerState* arg0)
+s32 player_should_wade(PlayerState* arg0)
 {
-    return func_80096568(arg0,0xE00);
+    return func_80096568(arg0,property_wading);
 }
 
 s32 func_8008DE44(s32 arg0) {
@@ -316,9 +316,9 @@ int func_8008DEA4(PlayerState* arg0, f32* arg1, f32 arg2)
 
 }
 
-int func_8008DF18(PlayerState* self)
+int bs_trotSlideTimerActive(PlayerState* self)
 {
-	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_6_UNKNOWN) || func_800A3378(self) == 1.0f && func_8009659C(self, 0x40);
+	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_6_TROT_SLIDE_TIMER) || bs_get_slope_tolerance(self) == 1.0f && player_floorHasGivenProperty(self, property_slope);
 }
 
 int func_8008DF8C(PlayerState* arg0, s32 arg1)
@@ -329,7 +329,7 @@ int func_8008DF8C(PlayerState* arg0, s32 arg1)
 	{
 		return 1;
 	}
-	func_800963C0(arg0, sp24);
+	player_getFloorNormal(arg0, sp24);
 	if ((sp24[1] < D_80124AE4) && (sp24[1] >= 0.0f))
 	{
 		return 0;
@@ -352,13 +352,13 @@ int func_8008E0E8(PlayerState* self)
 	return (player_isSplitUp(self) && !func_8008E0C8(self));
 }
 
-s32 func_8008E124(PlayerState* self) {
-	return func_8009CC68(self) != 0;
+s32 bs_isUncontrolled(PlayerState* self) {
+	return bs_getControlState(self) != 0;
 }
 
-int func_8008E148(PlayerState* self)
+int bs_slideTimerActive(PlayerState* self)
 {
-	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_5_UNKNOWN) != 0 || func_800A3378(self) == 1.0f;
+	return bastatetimer_isActive(self, BA_STATE_TIMER_ID_5_SLIDE_TIMER) != 0 || bs_get_slope_tolerance(self) == 1.0f;
 }
 
 s32 func_8008E1A0(PlayerState* self) {
@@ -371,8 +371,8 @@ int func_8008E1C4(PlayerState* self)
 	s32 var_v0;
 	s32 var_v0_2;
 
-	var_a2 = func_8009659C(self, 0x10) && baflag_isFalse(self, BA_FLAG_3);
-	var_v0_2 = func_8009659C(self, 0x40) && baflag_isFalse(self, BA_FLAG_4);
+	var_a2 = player_floorHasGivenProperty(self, property_extreme_slope) && baflag_isFalse(self, BA_FLAG_3);
+	var_v0_2 = player_floorHasGivenProperty(self, property_slope) && baflag_isFalse(self, BA_FLAG_4);
 	if ((var_a2) || (var_v0_2))
 	{
 		return 1;
@@ -406,7 +406,7 @@ s32 func_8008E260(PlayerState* self)
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1E66990/func_8008E2AC.s")
 
 int func_8008E300(PlayerState* self) {
-	return (mlAbsF(func_800F1DCC(yaw_getIdeal(self), yaw_get(self))) > 135.0f);
+	return (mlAbsF(ml_balancedNormalizeAngle_diff_f(yaw_getIdeal(self), yaw_get(self))) > 135.0f);
 }
 
 int player_inWater(PlayerState* self)

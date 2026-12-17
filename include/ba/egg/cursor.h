@@ -13,10 +13,14 @@
 #include "core2/1ECA640.h"
 
 void _baeggcursor_entrypoint_1(PlayerState*);
+s32 _baeggcursor_entrypoint_2(PlayerState*);
 void _baeggcursor_entrypoint_3(PlayerState*, f32*, f32*);
 void _baeggcursor_entrypoint_4(PlayerState*);
 void _baeggcursor_entrypoint_5(PlayerState*);
+void _baeggcursor_entrypoint_6(PlayerState*);
+void _baeggcursor_entrypoint_7(PlayerState*, s32);
 void _baeggcursor_entrypoint_8(PlayerState*);
+s32 baeggcursor_entrypoint_9(PlayerState*);
 void _baeggcursor_entrypoint_10(PlayerState*, f32, f32);
 void _baeggcursor_entrypoint_11(PlayerState*);
 

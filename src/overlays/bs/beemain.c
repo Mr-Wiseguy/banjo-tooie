@@ -134,7 +134,7 @@ void func_808003F0_bsbeemain(PlayerState* self) {
     anctrl_setDuration(anim_ctrl, 1.2f);
     anctrl_setPlaybackType(anim_ctrl, 1);
     anctrl_start(anim_ctrl);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }
@@ -156,7 +156,7 @@ void func_80800548_bsbeemain(PlayerState* self) {
     sp30 = baanim_getAnimCtrlPtr(self);
     _bsbee_entrypoint_2(self);
     func_80800058_bsbeemain(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if ((bakey_released(self, BUTTON_A)) && (sp24[1] > 0.0f)) {
         baphysics_reset_gravity(self);
     }
@@ -233,7 +233,7 @@ void func_808007C4_bsbeemain(PlayerState* self) {
     anctrl_setSubrange(temp_s0, 0.0f, 0.51f);
     anctrl_setPlaybackType(temp_s0, 1);
     anctrl_start(temp_s0);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     self->unk15C.word = 0;
 }
 
@@ -247,7 +247,7 @@ void func_80800874_bsbeemain(PlayerState* self) {
     _bsbee_entrypoint_2(self);
     func_8009D3A8(self, 0);
     func_80800058_bsbeemain(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     switch (self->unk15C.word) {
         case 0:
             if (func_8008DF8C(self, 0x82)) {
@@ -375,7 +375,7 @@ void func_80800C28_bsbeemain(PlayerState* self)
     anim_ctrl = baanim_getAnimCtrlPtr(self);
     self->unk160.word = func_800EA068(0x40);
     if (self->unk160.word) {
-        func_800FC660(0x19);
+        soundEffect_play(0x19);
     } else {
         _basudie_entrypoint_1(self);
         func_8008E944(self);
@@ -404,7 +404,7 @@ void func_80800C28_bsbeemain(PlayerState* self)
     baphysics_set_horizontal_velocity(self, sp48, baphysics_get_target_horizontal_velocity(self));
     baphysics_set_vertical_velocity(self, 420.0f);
     baphysics_set_gravity(self, -1200.0f);
-    func_8009BFE4(self, 1000.0f, 12.0f);
+    bapitch_setAngularVelocity(self, 1000.0f, 12.0f);
     func_8009D820(self, 1.8f);
     _batimer_set(self, 0, 2.9f);
     self->unk15C.word = 0;

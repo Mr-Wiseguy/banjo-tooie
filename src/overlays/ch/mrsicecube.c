@@ -18,17 +18,21 @@ typedef struct {
     u32 unk8;
 } MRSICECUBEStruct;
 
-Unk80132ED0* func_80800508_chmrsicecube(Actor*);
+ActorMarker* func_80800508_chmrsicecube(Actor*);
 void func_80800634_chmrsicecube(Actor*);
 void func_8080066C_chmrsicecube(Actor*, f32*);
 void func_808006C4_chmrsicecube(Actor*);
 void func_80800818_chmrsicecube(Actor*);
 void func_80800898_chmrsicecube(Actor*);
+
+//Mildred
 ActorData* chmrsicecube_entrypoint_0()
 {
     return &D_8080099C_chmrsicecube;
 }
-ActorData* chmrsicecube_entrypoint_1()
+
+//Ice Cube
+ActorData* chmrsicecube_entrypoint_1() 
 {
     return &D_808009E4_chmrsicecube;
 }
@@ -56,7 +60,7 @@ void func_80800018_chmrsicecube(Actor* arg0)
     }
 }
 
-void func_808000BC_chmrsicecube(Actor* arg0)
+void chmrsicecube_update(Actor* arg0)
 {
     s32* sp44;
     Actor* temp_v0;
@@ -116,7 +120,7 @@ void func_808000BC_chmrsicecube(Actor* arg0)
     }
 }
 
-s32 func_80800260_chmrsicecube(Actor* arg0, s32 arg1, s32 arg2)
+s32 chmrsicecube_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     s32 temp_v0;
     s32* sp20;
@@ -164,7 +168,7 @@ s32 func_80800260_chmrsicecube(Actor* arg0, s32 arg1, s32 arg2)
     return 1;
 }
 
-void func_808003BC_chmrsicecube(Actor* arg0, void* arg1)
+void chmrsicecube_draw(Actor* arg0, GraphicsBuffers* arg1)
 {
     Actor* temp_v0;
 
@@ -211,7 +215,7 @@ Actor* func_8080048C_chmrsicecube(Actor* arg0, s32 arg1, f32* arg2)
     return var_v1;
 }
 
-Unk80132ED0* func_80800508_chmrsicecube(Actor* arg0)
+ActorMarker* func_80800508_chmrsicecube(Actor* arg0)
 {
     u32 temp_s0;
     Actor* var_v0;
@@ -243,7 +247,7 @@ Unk80132ED0* func_80800508_chmrsicecube(Actor* arg0)
         {
             func_80103014(var_v0);
         }
-        return var_v0->unk0;
+        return var_v0->marker;
     }
     return NULL;
 }
@@ -270,7 +274,7 @@ void func_808006C4_chmrsicecube(Actor* arg0)
     temp_v1 = arg0->actorData[4];
     if (!temp_v1)
     {
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x12D3U, 0x44U, NULL, 0xA7U);
+        _subaddiedialog_entrypoint_11(arg0->marker, 0x12D3U, 0x44U, NULL, 0xA7U);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80800A54_chmrsicecube);
         flag_setValueTrue(FLAG_378_PHYSICAL_HFP_KilledMildred);
     }

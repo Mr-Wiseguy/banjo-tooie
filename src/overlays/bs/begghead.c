@@ -1,19 +1,19 @@
 #include "bs/begghead.h"
 
 // bsegghead_init
-void bsbegghead_entrypoint_0(PlayerState* player){
+void bsbegghead_init(PlayerState* player){
     baanim_playForDuration_once(player, ASSET_2A_ANIM_BSEGGHEAD, 1.0f);
     func_8009FFD8(player, 1,3,1, BA_PHYSICS_3_LOCKED_ROTATION);
     yaw_setVelocityBounded(player, 350.0f, 14.0f);
     baphysics_set_target_horizontal_velocity(player, 0.0f);
     func_800A0CF4(player, 1);
     player->unk15C.word = player->unk160.word = 1;
-    player->unk164.word = func_80094510(player);
+    player->unk164.word = player_getCurrentEggType(player);
     bainput_enable(player, 2, 0);
 }
 
 // bsegghead_update
-void bsbegghead_entrypoint_1(PlayerState* player) {
+void bsbegghead_update(PlayerState* player) {
     BanjoStateId next_state;
     AnimCtrl* aCtrl;
     s32 has_eggs;
@@ -58,19 +58,19 @@ void bsbegghead_entrypoint_1(PlayerState* player) {
 }
 
 // bsegghead_end
-void bsbegghead_entrypoint_2(PlayerState* player){
+void bsbegghead_end(PlayerState* player){
     bainput_enable(player, 2, 1);
     baphysics_reset_gravity(player);
     func_800A0CF4(player, 0);
 }
 
-void* D_808002E0_bsbegghead[] = {
-    _bsbegghead_entrypoint_2,
-    _bsbegghead_entrypoint_0,
-    _bsbegghead_entrypoint_1,
+BsScript D_808002E0_bsbegghead[] = {
+    _bsbegghead_end,
+    _bsbegghead_init,
+    _bsbegghead_update,
     func_8009AB78
 };
 
-void* bsbegghead_entrypoint_3(s32 arg0) {
+BsScript bsbegghead_entrypoint_3(s32 arg0) {
     return D_808002E0_bsbegghead[arg0];
 }

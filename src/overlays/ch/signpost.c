@@ -29,7 +29,7 @@ void func_80800058_chsignpost(Actor* arg0)
         {
             if ((func_8010CAC0(arg0->position, 0x15EU) != 0) && (func_8010CD88(arg0, 360.0f, 70.0f) != 0) && (func_800F4B8C(character_getActiveIndex(), -1U, 0) != 0))
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x16C2U, 0xEU, arg0->position, 0x28U);
+                _subaddiedialog_entrypoint_11(arg0->marker, 0x16C2U, 0xEU, arg0->position, 0x28U);
                 func_80101FDC(arg0, 2U);
                 flag_setValueTrue(FLAG_03A_FTT_SIGNPOST);
                 return;
@@ -111,6 +111,6 @@ s32 func_80800274_chsignpost(Actor* arg0)
             var_a1 = 0x16BF;
         }
     }
-    _subaddiedialog_entrypoint_11(arg0->unk0, var_a1, 0xFU, arg0->position, 0x28U);
+    _subaddiedialog_entrypoint_11(arg0->marker, var_a1, 0xFU, arg0->position, 0x28U);
     return 1;
 }

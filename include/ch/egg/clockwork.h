@@ -24,6 +24,8 @@
 #include "core2/1ED8C80.h"
 #include "core2/1EE1510.h"
 
+void _cheggclockwork_entrypoint_1(f32*, f32*, f32*, s32, s32);
 s32 _cheggclockwork_entrypoint_2(Vec3f, f32, s32, s32);
+void _cheggclockwork_entrypoint_3(f32*, f32, s32, ActorMarker*);
 
 #endif

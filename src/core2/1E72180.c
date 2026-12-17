@@ -62,14 +62,14 @@ void func_800989E4(PlayerState* self) {
         return;
     }
     player_getCoords(self, sp2C);
-    if (temp_v0 != 2 && (func_800EFED0((self->unkBC->unkC), self->unkBC->unk0, sp2C) != 0))
+    if (temp_v0 != 2 && (ml_vec3f_within_bounds((self->unkBC->unkC), self->unkBC->unk0, sp2C) != 0))
     {
         return;
     }
     if (self->unkBC->unk18 == 0)
     {
         self->unkBC->unk18 = 1;
-        if ((func_800D3948() != 0) || (func_800D395C() != 0))
+        if ((game_isMultiplayer() != 0) || (game_isReplayMinigame() != 0))
         {
             _gcfrontend_entrypoint_12();
             return;
@@ -123,7 +123,7 @@ s32 func_80098BA0()
     return sizeof(ba_unknown_B8_s);
 }
 
-void func_80098BA8(PlayerState* self, s32 arg1)
+void func_80098BA8(PlayerState* self, GraphicsBuffers* arg1)
 {
     if (func_80091E80(self, 1) != 0)
     {
@@ -183,9 +183,9 @@ void func_80098C48(PlayerState* self)
     _baattach_entrypoint_4(self);
     func_80098898(self);
     func_8009AC6C(self);
-    func_8009B4FC(self);
+    baphysics_init(self);
     func_8009BD50(self);
-    func_8009BF04(self);
+    bapitch_init(self);
     func_80098538(self);
     func_8009CC90(self);
     baroll_reset(self);
@@ -226,7 +226,7 @@ void func_80098E64(PlayerState* self)
         player_setTransformation(self, TRANSFORM_D_MUMBO);
         func_800F8EBC(self->unk184);
     }
-    sp30 = func_8009CBDC(self, bs_getCurrentState(self));
+    sp30 = bs_getStateType(self, bs_getCurrentState(self));
     if (func_8008DAA8(self) != 0)
     {
         func_8009E880();
@@ -258,27 +258,27 @@ void func_80098E64(PlayerState* self)
         func_8009E9FC(0.0f);
         switch (sp30)
         {
-        case 8:
-            func_8009E9FC(bastatetimer_get(self, BA_STATE_TIMER_ID_2_LONGLEG));
-            break;
-        case 9:
-            if (player_getTransformation(self) == TRANSFORM_6_BEE)
-            {
-                func_8009EAD0(4);
-            }
-            break;
-        case 18:
-            func_8009EAD0(3);
-            break;
-        case 19:
-            func_8009EAD0(6);
-            break;
-        case 20:
-            func_8009EAD0(7);
-            break;
+            case BS_STATETYPE_8_STILT:
+                func_8009E9FC(bastatetimer_get(self, BA_STATE_TIMER_ID_2_LONGLEG));
+                break;
+            case BS_STATETYPE_9_FLYING:
+                if (player_getTransformation(self) == TRANSFORM_6_BEE)
+                {
+                    func_8009EAD0(4);
+                }
+                break;
+            case BS_STATETYPE_12_BANSACK:
+                func_8009EAD0(3);
+                break;
+            case BS_STATETYPE_13_BANSHACK:
+                func_8009EAD0(6);
+                break;
+            case BS_STATETYPE_14_BANSNOOZE:
+                func_8009EAD0(7);
+                break;
         }
     }
-    var_a1 = func_8009E71C(self, 5)?1:0;
+    var_a1 = bs_matchesCurrentStateType(self, BS_STATETYPE_5_FIRST_PERSON)?1:0;
     var_a1 &= func_800EA068(8)?1:0;
     func_8009EB18(var_a1);
     bs_setState(self, 0x5A);
@@ -324,7 +324,7 @@ void func_8009919C(PlayerState* self, s32* arg1, s32 arg2) {
     self->unkB8->unk4 = arg2;
 }
 
-void func_800991B0(PlayerState* self)
+void player_updateComponents(PlayerState* self)
 {
     s32 sp24;
     s32 sp20;
@@ -346,10 +346,10 @@ void func_800991B0(PlayerState* self)
         {
             _baduo_entrypoint_13(self);
         }
-        func_8009E83C(self);
+        bs_stateUpdate(self);
         if ((func_80091E80(self, 2) != 0) && (func_8008E454(self) != 0))
         {
-            func_8009B590(self);
+            baphysics_update(self);
         }
         if (func_8009AD78(self, 6) != 0)
         {
@@ -362,7 +362,7 @@ void func_800991B0(PlayerState* self)
         func_80095C94(self);
         if (func_80091E80(self, 2) != 0)
         {
-            func_8009BF34(self);
+            bapitch_update(self);
             baroll_update(self);
             func_8009D088(self);
         }
@@ -378,6 +378,7 @@ void func_800991B0(PlayerState* self)
         if (sp24 != 0) {
             func_800987CC(self);
         }
+		//Is Idle?
         if (func_8009AD78(self, 4) != 0)
         {
             func_80090A4C(self);
@@ -436,7 +437,7 @@ void func_800991B0(PlayerState* self)
         }
         func_80093448(self);
         func_800A2534(self);
-        if ((cheat_isActive(CHEAT_4_HONEYBACK) != 0) && (func_8008DAA8(self) != 0) && (func_8008E124(self) == 0))
+        if ((cheat_isActive(CHEAT_4_HONEYBACK) != 0) && (func_8008DAA8(self) != 0) && (bs_isUncontrolled(self) == 0))
         {
             func_800A18E8(self);
         }

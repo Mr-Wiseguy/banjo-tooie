@@ -24,7 +24,7 @@ void bskazjump_entrypoint_0(PlayerState *self) {
     anctrl_setSubrange(animCtrl, 0, 0.5042);
     anctrl_setPlaybackType(animCtrl, 1);
     anctrl_start(animCtrl);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }
@@ -65,7 +65,7 @@ void bskazjump_entrypoint_1(PlayerState *self) {
     } else {
         _bskazmove_entrypoint_0(self);
     }
-    func_8009BB24(self, &sp24);
+    baphysics_get_velocity_vec3f(self, &sp24);
     if (((bakey_released(self, BUTTON_A) != 0) && (sp28 > 0.0f) && (self->unk164.word == 0)) || (player_canFullJump(self) == 0)) {
         baphysics_reset_gravity(self);
     }
@@ -166,7 +166,7 @@ void bskazjump_entrypoint_5(PlayerState *self) {
     if ((baflag_isTrue(self, BA_FLAG_7) != 0) && (baphysics_get_vertical_velocity(self) > 700.0f)) {
         baphysics_set_vertical_velocity(self, 700.0f);
     }
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     self->unk15C.word = 0;
     if (func_8008DF8C(self, 0x64) != 0) {
         func_808004C4_bskazjump(self, 2);
@@ -186,7 +186,7 @@ void bskazjump_entrypoint_6(PlayerState *self) {
     } else {
         _bskazmove_entrypoint_0(self);
     }
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     switch (self->unk15C.word) {
     case 2:
         break;
@@ -267,7 +267,7 @@ void bskazjump_entrypoint_9(PlayerState *self) {
 
     next_state = BS_STATE_0_INVALID;
     animCtrl = baanim_getAnimCtrlPtr(self);
-    func_8009BB24(self, &sp24);
+    baphysics_get_velocity_vec3f(self, &sp24);
     switch (self->unk15C.word) {
     case 2:
         break;
@@ -328,7 +328,7 @@ void bskazjump_entrypoint_14(PlayerState *self) {
     _batimer_decrement(self, 0);
     _bskazmove_entrypoint_0(self);
     if (_batimer_isZero(self, 1) != 0) {
-        func_8009BF5C(self, func_8009BFD8(self) + 20.0f);
+        bapitch_setIdeal(self, bapitch_getIdeal(self) + 20.0f);
     }
     if (player_inWater(self) != 0) {
         next_state = BS_STATE_160;

@@ -17,11 +17,11 @@ void func_80800098_chjadestatue(Actor* arg0) {
 	if (arg0->unk64_20)
 	{
 		func_808001C0_chjadestatue(arg0);
-		func_800FFA88(arg0->unk0);
+		actorMarker_mark_delete(arg0->marker);
 	}
 }
 
-void func_80800104_chjadestatue(Actor* arg0, void* arg1)
+void func_80800104_chjadestatue(Actor* arg0, GraphicsBuffers* arg1)
 {
 	func_80101870(arg0, arg1);
 	if (arg0->unk7C_12) {
@@ -56,7 +56,7 @@ void func_808001C0_chjadestatue(Actor* arg0)
 	s32 temp_v0;
 	_fxsparkle_entrypoint_1(arg0->position, 0xCU);
 	collectable_collectItem((arg0->unk74_7) - 0x32, 5U);
-	temp_v0 = func_800D035C(5);
+	temp_v0 = collectable_getCollected(TYPE_5_JADE_TOTEM);
 	func_800D24E8(0xEE, temp_v0, 0);
 	func_800FC63C(0xEU, 0x3E80U);
 	switch (temp_v0)
@@ -72,7 +72,7 @@ void func_808001C0_chjadestatue(Actor* arg0)
 
 void func_8080026C_chjadestatue(Actor* arg0)
 {
-	if (func_800D035C(5) >= 0x14)
+	if (collectable_getCollected(TYPE_5_JADE_TOTEM) >= 0x14)
 	{
 		actor_mark_delete(arg0);
 	}
@@ -83,7 +83,7 @@ void func_808002A4_chjadestatue(Actor* arg0)
 	s32 sp1C;
 	s32 temp_v0;
 
-	temp_v0 = func_800D035C(5);
+	temp_v0 = collectable_getCollected(TYPE_5_JADE_TOTEM);
 	sp1C = temp_v0;
 	func_800D24E8(0xEE, temp_v0, 0);
 	if (sp1C >= 0x14)

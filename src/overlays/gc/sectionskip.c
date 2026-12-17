@@ -105,7 +105,7 @@ void func_808002A0_gcsectionskip(s32 arg0, Prop* arg1)
         sp2C = arg1->unk12_7;
         temp_t9 = arg1->unk6_7;
         func_800F5D9C(arg0, &sp30);
-        func_800F5D70(arg0, &sp3C);
+        character_get_velocity_vec3f(arg0, &sp3C);
         ml_vec3f_apply_scale(&sp3C, time_getDelta());
         ml_getdiff_vec3f(&sp48, &sp30, &sp3C);
         ml_vec3s_to_vec3f(&sp54, arg1);
@@ -149,7 +149,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
     }
     sp24 = character_getTransform(temp_v0);
     _gcgoto_entrypoint_0(&mapToEnter, &mapEntranceToUse);
-    if ((func_800F6D24(temp_v0) != 0) || (func_800F8004((s32)temp_v0) != 0) || (func_800F6CC8(temp_v0) != 0) || (func_800F66F0(temp_v0) != 0) || (func_800F70BC(character_getActiveIndex()) != 0))
+    if ((func_800F6D24(temp_v0) != 0) || (func_800F8004((s32)temp_v0) != 0) || (func_800F6CC8(temp_v0) != 0) || (func_800F66F0(temp_v0) != 0) || (character_inTaxiState(character_getActiveIndex()) != 0))
     {
         func_808002A0_gcsectionskip(temp_v0, arg0);
         return 0;
@@ -243,7 +243,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             }
             break;
         case 12:
-            if (func_800DA9E4(FLAG_409_RANDOMISER_CCL_SKULL_SET, 1) == 0)
+            if (flag_getAndSetValue(FLAG_409_RANDOMISER_CCL_SKULL_SET, 1) == 0)
             {
                 flag_setValue(FLAG_40A_RANDOMISER_CCL_SKULL_1, rand_percentChance(0.5f) != 0 ? 0 : 1);
             }
@@ -474,7 +474,7 @@ s32 gcsectionskip_entrypoint_1(Prop* arg0, MapId mapToEnter, s32 mapEntranceToUs
             break;
         }
     }
-    if ((func_800D395C() != 0) || (func_800D3948() != 0))
+    if ((game_isReplayMinigame() != 0) || (game_isMultiplayer() != 0))
     {
         func_808002A0_gcsectionskip(temp_v0, arg0);
         return 0;

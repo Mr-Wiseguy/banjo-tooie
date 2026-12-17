@@ -51,13 +51,13 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1)
     {
     case 0x40:
-        ml_vec3f_copy(sp2C, (f32*)arg0->actorData);
+        ml_vec3f_copy(sp2C, arg0->actorDataf);
         ml_translateAngleDist(sp2C, arg0->rotation[1], -400.0f);
         sp2C[1] -= 80.0f;
         flag_setValueTrue(arg0->unk74_7 + 0xA1D);
         func_8010A624(arg0);
         _chexploder_entrypoint_3(arg0, sp2C, 0xCU);
-        func_800FC660(0xE);
+        soundEffect_play(0xE);
         temp_v0 = _subaddiefind_entrypoint_1(arg0, arg0->unk6C_9, -1, 0);
         if (temp_v0 != NULL)
         {
@@ -65,7 +65,7 @@ s32 func_80800170_chdiggerbossbattery(Actor* arg0, s32 arg1, s32 arg2)
         }
         break;
     case 0x90:
-        temp_v0_2 = func_80106790(func_80101080());
+        temp_v0_2 = actorList_getFromMarker(func_80101080());
         _chexploder_entrypoint_9(temp_v0_2, 1, 2);
         _chexploder_entrypoint_15((s32)temp_v0_2, 2U, 1.0f);
         _chexploder_entrypoint_13((s32)temp_v0_2, 1U);

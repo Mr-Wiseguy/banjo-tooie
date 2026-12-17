@@ -19,7 +19,7 @@ s32 func_80800000_bsbansack(PlayerState* self, BanjoStateId arg1, s32 arg2)
             arg1 = BS_STATE_169_SACK_JUMP;
         }
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         arg1 = BS_STATE_1_IDLE;
     }
@@ -39,7 +39,7 @@ BanjoStateId func_80800084_bsbansack(PlayerState* self, BanjoStateId arg1)
     {
         arg1 = BS_STATE_169_SACK_JUMP;
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         arg1 = BS_STATE_1_IDLE;
     }
@@ -102,7 +102,7 @@ void func_808001D4_bsbansack(PlayerState* arg0)
 
 void func_80800238_bsbansack(PlayerState* self)
 {
-    if (func_8009E74C(self, 0x12) != 0)
+    if (bs_matchesNextStateType(self, BS_STATETYPE_12_BANSACK) != 0)
     {
         if (_babackpack_get_state(self) != 4)
         {
@@ -124,7 +124,7 @@ void func_80800238_bsbansack(PlayerState* self)
 
 void func_808002D4_bsbansack(PlayerState* self)
 {
-    if (func_8009E77C(self, 0x12) == 0)
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_12_BANSACK) == 0)
     {
         func_800A0CD0(self, 0);
         _babackpack_set_state(self, 4);
@@ -144,7 +144,7 @@ void func_80800368_bsbansack(PlayerState* self)
         func_8009D2F0(self, 0, 0.5f);
         return;
     }
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
 }
 
@@ -281,7 +281,7 @@ void func_808007A4_bsbansack(PlayerState* self)
 {
     func_808002D4_bsbansack(self);
     baanim_playForDuration_onceSmooth(self, 0x28A, 1.0f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     baphysics_set_gravity(self, -800.0f);
     baphysics_set_vertical_velocity(self, 300.0f);
 }
@@ -424,7 +424,7 @@ void func_80800AF4_bsbansack(PlayerState* self, s32 arg1)
     case 0:
         func_80800A78_bsbansack(self);
         baphysics_reset_gravity(self);
-        func_8009BF5C(self, 0.0f);
+        bapitch_setIdeal(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
     default:
         return;
@@ -538,14 +538,14 @@ void func_8080101C_bsbansack(PlayerState* self, s32 arg1)
         case 1:
             temp_f0 = yaw_get(self);
             self->unk174 = temp_f0;
-            func_8009328C(self, temp_f0);
+            player_setModelYaw(self, temp_f0);
             func_800931AC(self, 3);
             _batimer_set(self, 0, 1.2f);
             break;
         case 2:
-            temp_f0 = func_80092BE8(self);
+            temp_f0 = player_getModelYaw(self);
             self->unk170 = temp_f0;
-            temp_f0 = func_800F1DCC(self->unk174, temp_f0);
+            temp_f0 = ml_balancedNormalizeAngle_diff_f(self->unk174, temp_f0);
             var_f2 = temp_f0;
             if (temp_f0 < 0.0f)
             {
@@ -582,7 +582,7 @@ s32 func_8080119C_bsbansack(PlayerState* self)
 	f32 sp2C;
 	f32 temp_f12;
 
-	sp2C = func_80092BE8(self);
+	sp2C = player_getModelYaw(self);
 	gameSpeed = time_getDelta();
 	_batimer_decrement(self, 0);
 	switch (self->unk15C.bytes[0])
@@ -590,7 +590,7 @@ s32 func_8080119C_bsbansack(PlayerState* self)
 	case 1:
 		sp34 = ml_map_f(_batimer_get(self, 0.0f), 0.0f, 1.2f, 700.0f, 1400.0f);
 		sp2C += (sp34 * gameSpeed);
-		func_8009328C(self, sp2C);
+		player_setModelYaw(self, sp2C);
 		if (func_8008DF8C(self, 1) != 0)
 		{
 			self->unk16C = sp34;
@@ -601,7 +601,7 @@ s32 func_8080119C_bsbansack(PlayerState* self)
 		temp_f12 = ml_map_f(_batimer_get(self, 0), 0.0f, 0.5f, 1.0f, 0.0f) * 90.0f;
 		sp3C = self->unk174 - self->unk170;
 		sp2C = (func_80013970(temp_f12) * (sp3C)) + self->unk170;
-		func_8009328C(self, sp2C);
+		player_setModelYaw(self, sp2C);
 		if (_batimer_get(self, 0) != 0.0f)
 		{
 			return 0;
@@ -821,7 +821,7 @@ void func_80801680_bsbansack(PlayerState* self, s32 arg1)
         return;
     case 0:
         func_80800A78_bsbansack(self);
-        func_8009BF5C(self, 0.0f);
+        bapitch_setIdeal(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
         break;
     }

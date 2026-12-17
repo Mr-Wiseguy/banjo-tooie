@@ -19,7 +19,7 @@ ActorData D_808003F4_chhoneycarrier=
     /*0x4*/ 0x612,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
-    /*0xC*/ func_80800260_chhoneycarrier,
+    /*0xC*/ chhoneycarrier_update,
     /*0x10*/ func_80105834,
     /*0x14*/ func_80800380_chhoneycarrier,
     /*0x18*/ 0,
@@ -37,13 +37,13 @@ ActorData D_808003F4_chhoneycarrier=
     /*0x38*/ func_80107C2C,
     /*0x3C*/ 0x8800,
     /*0x3E*/ 0x3000,
-    /*0x40*/ func_808000C4_chhoneycarrier,
+    /*0x40*/ chhoneycarrier_eventHandler,
     /*0x44*/ 0,
     /*0x46*/ 0,
 };
 
 //Called when the object is touched
-void func_80800000_chhoneycarrier(Actor* arg0, Unk80132ED0* arg1)
+void func_80800000_chhoneycarrier(Actor* arg0, ActorMarker* arg1)
 {
     if ((func_800F4B4C(arg1->unk18_5) != 0) && (flag_getValue(FLAG2_663_EMPTY_HONEYCOMB_COLLISION) == 0))
     {
@@ -60,17 +60,17 @@ void func_80800000_chhoneycarrier(Actor* arg0, Unk80132ED0* arg1)
         //Increment Inventory Value for honeycomb
         inventory_incrementValue(0x49);
         _fxsparkle_entrypoint_1(arg0->position, 0);
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->marker);
     }
 }
 
-s32 func_808000C4_chhoneycarrier(Actor* arg0, s32 arg1, s32 arg2)
+s32 chhoneycarrier_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     f32 sp2C[3];
     switch (arg1)
     {
         case EVENT_3E_ACTOR_TOUCHED:
-            func_80800000_chhoneycarrier(arg0, (Unk80132ED0*)arg2);
+            func_80800000_chhoneycarrier(arg0, (ActorMarker*)arg2);
             break;
         case 0x12:
             arg0->unk64_19 = arg2;
@@ -79,13 +79,13 @@ s32 func_808000C4_chhoneycarrier(Actor* arg0, s32 arg1, s32 arg2)
             arg0->unk50 = (f32)arg2;
             break;
         case 0x55:
-            arg0->unk6C_0 = func_800C8A98();
-            func_800C8CB8(arg0->unk6C_0, arg0->position);
+            arg0->unk6C_0 = light_createNew();
+            light_setPosition(arg0->unk6C_0, arg0->position);
             func_800C8D4C(arg0->unk6C_0, D_808003EC_chhoneycarrier);
-            func_800C8E84(arg0->unk6C_0, D_808003E0_chhoneycarrier);
+            light_setColors(arg0->unk6C_0, D_808003E0_chhoneycarrier);
             ml_vec3f_copy(sp2C, arg0->position);
             sp2C[1] += 150.0f;
-            func_800C8CB8(arg0->unk6C_0, sp2C);
+            light_setPosition(arg0->unk6C_0, sp2C);
             break;
         default:
             return 0;
@@ -106,7 +106,7 @@ void func_80800210_chhoneycarrier(Actor* arg0)
     arg0->unk58 = -200.0f;
 }
 
-void func_80800260_chhoneycarrier(Actor* arg0)
+void chhoneycarrier_update(Actor* arg0)
 {
 
     s32 var_s1 = 0;
@@ -130,7 +130,7 @@ void func_80800260_chhoneycarrier(Actor* arg0)
     func_80103110(arg0, 0U);
 }
 
-void func_80800380_chhoneycarrier(Actor* arg0,void* arg1)
+void func_80800380_chhoneycarrier(Actor* arg0, GraphicsBuffers* arg1)
 {
     func_80101870(arg0, arg1);
     if (arg0->unk7C_12)

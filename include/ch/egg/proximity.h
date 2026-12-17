@@ -3,6 +3,6 @@
 
 #include "common.h"
 
-
+void _cheggproximity_entrypoint_1(f32*, f32*, f32*, s32);
 
 #endif

@@ -12,7 +12,7 @@ extern s32 D_808025B4_sumole[];
 
 extern s32 _sumole_entrypoint_21;
 s32 sumole_entrypoint_17(Actor* arg0, s16 arg1, s32 arg2, s32 arg3);
-Unk80132ED0* func_80802178_sumole(Actor* arg0);
+ActorMarker* func_80802178_sumole(Actor* arg0);
 
 s32 func_80800000_sumole(Actor* arg0, MoveData* arg1)
 {
@@ -35,7 +35,7 @@ void sumole_entrypoint_0(Actor* arg0, s32 arg1)
     }
     if ((arg0->unk3C == NULL) && !(arg0->unk64_20))
     {
-        _chbaddiesetup_entrypoint_2(&_sumole_entrypoint_21, arg0->unk0, arg1);
+        _chbaddiesetup_entrypoint_2(&_sumole_entrypoint_21, arg0->marker, arg1);
         arg0->unk64_20 = 1;
     }
     _subaddieDll_entrypoint_4(arg0, 1U);
@@ -50,7 +50,7 @@ s32 sumole_entrypoint_1(Actor* arg0, s32 arg1, u32 arg2, s32 arg3)
     }
     if ((arg2 != 0) && (func_8010CAC0(arg0->position, 0x177U) != 0) && ((arg3 == -1) || (ability_getValue(arg3) == 0)))
     {
-        func_800D2498(0xD0U, func_800D035C(6), 0U);
+        func_800D2498(0xD0U, collectable_getCollected(TYPE_6_NOTE), 0U);
         func_800D2498(0xEAU, arg2, 0U);
     }
     if (_subaddiedialog_entrypoint_4(arg0->position, 0xFA, 0) != 0)
@@ -97,7 +97,7 @@ void func_808002E0_sumole(Actor* arg0, s32 arg1, s32 arg2, s32 arg3)
     switch (arg0->unk7A_9)
     {
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 4U, 0x800);
+        _capod_entrypoint_2(arg0->marker, 4U, 0x800);
     case 1:
         _capod_entrypoint_8(1);
         arg0->unk7A_9 = 2;
@@ -115,7 +115,7 @@ void func_8080037C_sumole(Actor* arg0, s32 arg1, s32 arg2, s32 arg3)
     switch (arg0->unk7A_9)
     {
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 4, 0x800);
+        _capod_entrypoint_2(arg0->marker, 4, 0x800);
     case 2:
         arg0->unk7A_9 = 1;
     case 1:
@@ -140,7 +140,7 @@ typedef union {
     struct { s16 s_0; s16 s_1; };
 } Arg2;
 
-s32 sumole_entrypoint_3(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
+s32 sumole_eventHandler(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
 {
     s32 a1;
     Actor* temp_v0;
@@ -149,7 +149,7 @@ s32 sumole_entrypoint_3(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
 
     switch (arg1)
     {
-    case 0x95:
+    case EVENT_95_ACTOR_SPAWNED:
         if (_glcutDll_entrypoint_20() != 0)
         {
             sumole_entrypoint_2(arg0, 0xC);
@@ -197,7 +197,7 @@ s32 sumole_entrypoint_3(Actor* arg0, s32 arg1, Arg2 arg2, MoveData* arg3)
         }
         break;
     case 0x2F:
-        sp24 = func_80106790(arg0->unk3C);
+        sp24 = actorList_getFromMarker(arg0->unk3C);
         switch (arg2.s_1)
         {
         case 1:
@@ -292,7 +292,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
             }
             if (var_v1 != arg0->unk74_29)
             {
-                temp_v0 = func_80106790(arg0->unk3C);
+                temp_v0 = actorList_getFromMarker(arg0->unk3C);
                 temp_v0->unk74_29 = var_v1;
                 arg0->unk74_29 = var_v1;
             }
@@ -312,7 +312,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
                         if ((arg1[(s32)arg0->unk54].AbilityToLearn != -1) && (ability_getValue((s32)arg1[(s32)arg0->unk54].AbilityToLearn) == 0))
                         {
                             var_v1 = func_80800000_sumole(arg0, arg1);
-                            if (var_v1 > func_800D035C(6))
+                            if (var_v1 > collectable_getCollected(TYPE_6_NOTE))
                             {
                                 sumole_entrypoint_2(arg0, 0xE);
                                 arg0->unk6C_0 = 0xF;
@@ -375,12 +375,12 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
             case 3:
                 if (sumole_entrypoint_8(arg0, -1) != 0)
                 {
-                    if (func_800DA9E4(FLAG_40C_FTT_JAMJARS, 1) == 0)
+                    if (flag_getAndSetValue(FLAG_40C_FTT_JAMJARS, 1) == 0)
                     {
                         sumole_entrypoint_2(arg0, 0x10);
                         return;
                     }
-                    if (func_800DA9E4(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
+                    if (flag_getAndSetValue(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
                     {
                         sumole_entrypoint_2(arg0, 0x13);
                         return;
@@ -431,7 +431,7 @@ void sumole_entrypoint_4(Actor* arg0, MoveData* arg1)
                 var_v1 = activePlayer_getCurrentHealth();
                 if (var_v1 >= activePlayer_getMaxHealth())
                 {
-                    if (_chmolehill_entrypoint_3(func_80106790(arg0->unk3C)) != 0)
+                    if (_chmolehill_entrypoint_3(actorList_getFromMarker(arg0->unk3C)) != 0)
                     {
                         sumole_entrypoint_2(arg0, 9);
                         return;
@@ -507,14 +507,14 @@ s32 sumole_entrypoint_6(Actor* arg0, s32 arg1, f32 arg2)
 
 void sumole_entrypoint_7(Actor* arg0)
 {
-    _chmolehill_entrypoint_1(func_80106790(arg0->unk3C), 1);
+    _chmolehill_entrypoint_1(actorList_getFromMarker(arg0->unk3C), 1);
 }
 
 s32 sumole_entrypoint_8(Actor* arg0, s32 arg1)
 {
     Actor* sp1C;
 
-    sp1C = func_80106790(arg0->unk3C);
+    sp1C = actorList_getFromMarker(arg0->unk3C);
     if ((func_800C064C() == -1) && ((sp1C->unk64_19) == 1) && (sp1C->unk3C != NULL))
     {
         if (arg1 != -1)
@@ -528,14 +528,14 @@ s32 sumole_entrypoint_8(Actor* arg0, s32 arg1)
 
 void sumole_entrypoint_9(Actor* arg0)
 {
-    _chmolehill_entrypoint_1(func_80106790(arg0->unk3C), 3);
+    _chmolehill_entrypoint_1(actorList_getFromMarker(arg0->unk3C), 3);
 }
 
 s32 sumole_entrypoint_10(Actor* arg0, s32 arg1)
 {
     Actor* sp1C;
 
-    sp1C = func_80106790(arg0->unk3C);
+    sp1C = actorList_getFromMarker(arg0->unk3C);
     if ((func_800C064C() == -1) && ((sp1C->unk64_19) == 1) && (sp1C->unk3C != NULL))
     {
         if (arg1 != -1)
@@ -549,12 +549,12 @@ s32 sumole_entrypoint_10(Actor* arg0, s32 arg1)
 
 void sumole_entrypoint_11(Actor* arg0)
 {
-    _chmolehill_entrypoint_1(func_80106790(arg0->unk3C), 4);
+    _chmolehill_entrypoint_1(actorList_getFromMarker(arg0->unk3C), 4);
 }
 
 s32 sumole_entrypoint_12(Actor* arg0)
 {
-    if ((func_80106790(arg0->unk3C)->unk70_10) == 1)
+    if ((actorList_getFromMarker(arg0->unk3C)->unk70_10) == 1)
     {
         return 1;
     }
@@ -563,12 +563,12 @@ s32 sumole_entrypoint_12(Actor* arg0)
 
 void sumole_entrypoint_13(Actor* arg0)
 {
-    _chmolehill_entrypoint_1(func_80106790(arg0->unk3C), 2);
+    _chmolehill_entrypoint_1(actorList_getFromMarker(arg0->unk3C), 2);
 }
 
 s32 sumole_entrypoint_14(Actor* arg0)
 {
-    if ((func_80106790(arg0->unk3C)->unk70_10) == 1)
+    if ((actorList_getFromMarker(arg0->unk3C)->unk70_10) == 1)
     {
         return 1;
     }
@@ -643,7 +643,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
     MoveData* temp_v0;
     s32 sp28;
 
-    func_8010114C((s32)arg0->unk0, 0x21, 0);
+    event_sendToActorByMarker(arg0->marker, 0x21, 0);
     temp_v0 = (MoveData*)func_80101080();
     arg0->unk58 = 0.0f;
     switch (arg0->unk70_10)
@@ -653,12 +653,12 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
         {
             if (ability_getValue(temp_v0[(s32)arg0->unk54].AbilityToLearn) == 0)
             {
-                if (func_80800000_sumole(arg0, temp_v0) > func_800D035C(6))
+                if (func_80800000_sumole(arg0, temp_v0) > collectable_getCollected(TYPE_6_NOTE))
                 {
                     sumole_entrypoint_2(arg0, 0xF);
                     return;
                 }
-                if (func_800DA9E4(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
+                if (flag_getAndSetValue(FLAG_424_FTT_JAMJARS_FIRST_LESSON_INTRO, 1) == 0)
                 {
                     sumole_entrypoint_2(arg0, 0x13);
                     return;
@@ -688,7 +688,7 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
         sumole_entrypoint_2(arg0, 0x11);
         return;
     case 19:
-        if (func_80800000_sumole(arg0, temp_v0) > func_800D035C(6))
+        if (func_80800000_sumole(arg0, temp_v0) > collectable_getCollected(TYPE_6_NOTE))
         {
             sumole_entrypoint_2(arg0, 0xF);
             return;
@@ -696,14 +696,14 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
         sumole_entrypoint_2(arg0, 7);
         return;
     case 10:
-        if (_chmolehill_entrypoint_3(func_80106790(arg0->unk3C)) == 0)
+        if (_chmolehill_entrypoint_3(actorList_getFromMarker(arg0->unk3C)) == 0)
         {
             func_800C0850();
         }
         sumole_entrypoint_2(arg0, 0x11);
         return;
     case 17:
-        if (_chmolehill_entrypoint_3(func_80106790(arg0->unk3C)) == 0)
+        if (_chmolehill_entrypoint_3(actorList_getFromMarker(arg0->unk3C)) == 0)
         {
             func_800C0850();
         }
@@ -738,8 +738,8 @@ void sumole_entrypoint_16(Actor* arg0, s32 arg1)
 
 s32 sumole_entrypoint_17(Actor* arg0, s16 message, s32 arg2, s32 arg3)
 {
-    Unk80132ED0* temp_a3;
-    Unk80132ED0* temp_v0;
+    ActorMarker* temp_a3;
+    ActorMarker* temp_v0;
     s32 var_v1;
 
     temp_v0 = func_80802178_sumole(arg0);
@@ -928,33 +928,33 @@ s32 sumole_entrypoint_20(Actor* arg0, s32 arg1, s32 arg2)
     return 0;
 }
 
-Unk80132ED0* func_80802178_sumole(Actor* arg0)
+ActorMarker* func_80802178_sumole(Actor* arg0)
 {
     Actor* temp_v0;
 
     temp_v0 = _subaddiefind_entrypoint_0(arg0->position, 0x18F, -1, 0);
     if (temp_v0 != NULL)
     {
-        return temp_v0->unk0;
+        return temp_v0->marker;
     }
     return 0;
 }
 
-void sumole_entrypoint_21(Unk80132ED0* arg0, s32 arg1)
+void sumole_entrypoint_21(ActorMarker* arg0, s32 arg1)
 {
     Actor* sp24;
     Actor* sp20;
     Actor* temp_v0;
     if (&arg0) {}
 
-    sp24 = func_80106790(arg0);
+    sp24 = actorList_getFromMarker(arg0);
     temp_v0 = func_801084B0(0x247, &sp24);
     sp20 = temp_v0;
-    sp24->unk3C = temp_v0->unk0;
-    _chmolehill_entrypoint_4(temp_v0, sp24->unk0);
+    sp24->unk3C = temp_v0->marker;
+    _chmolehill_entrypoint_4(temp_v0, sp24->marker);
     func_80108944(sp20, sp24);
     if (arg1 != 0)
     {
-        func_80103140(sp20, 0x629U, sp24->unk0->unk16);
+        func_80103140(sp20, 0x629U, sp24->marker->unk16);
     }
 }

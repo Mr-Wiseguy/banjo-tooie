@@ -9,7 +9,7 @@ void func_800DBEB0(UNKfunc_800DBEB0_ARG0* arg0)
     }
 }
 
-void func_800DBEFC(UNKfunc_800DBEB0_ARG0* arg0, s32 arg1, f32* arg2)
+void func_800DBEFC(UNKfunc_800DBEB0_ARG0* arg0, s32 arg1, f32 arg2[3])
 {
     ml_vec3f_copy(arg2, arg0->unk4[arg1].f);
 }

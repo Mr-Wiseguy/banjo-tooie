@@ -31,7 +31,7 @@ void func_800C1070(f32* arg0, void* arg1) {
             func_8010FFB0(sp28, arg0, sp1C);
         }
     } else {
-        func_800E3980(arg0);
+        camera_getCoords(arg0);
     }
 }
 
@@ -345,7 +345,7 @@ void func_800C1AA4(unkStruct800C39D0* arg0) {
     Vec3f sp38;
     Vec3f sp2C;
 
-    func_800E3980(sp5C);
+    camera_getCoords(sp5C);
     ml_getdiff_vec3f(sp50.f, arg0->unk0, sp5C);
     if ((SQ(sp50.f[0]) + SQ(sp50.f[1]) + SQ(sp50.f[2])) < 10.0f) {
         arg0->unk14 = 64.0f;
@@ -1087,7 +1087,7 @@ void func_800C3584(u8 id, f32 arg1, f32 arg2) {
     }
 }
 
-void func_800C35E8(u8 id, s32 arg1) {
+void func_800C35E8(u8 id, f32 arg1[3]) {
     unkStruct800C39D0* sp1C;
 
     if (id != 0) {
@@ -1403,8 +1403,8 @@ void func_800C4208(s32 arg0, f32 arg1, s32 arg2, f32* arg3, f32 arg4, f32 arg5) 
     func_800C401C(arg0, arg1, arg2, arg3, arg4, arg5, 1);
 }
 
-void func_800C4244(Unk80132ED0* arg0, f32 arg1, u32 arg2, f32* arg3, f32 arg4, f32 arg5) {
-    func_800C401C((s32) arg0, arg1, (s32) arg2, arg3, arg4, arg5, 0);
+void func_800C4244(s32 arg0, f32 arg1, u32 arg2, f32* arg3, f32 arg4, f32 arg5) {
+    func_800C401C(arg0, arg1, (s32) arg2, arg3, arg4, arg5, 0);
 }
 
 

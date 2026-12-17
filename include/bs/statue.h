@@ -5,11 +5,45 @@
 #include <ultra64.h>
 #include "common.h"
 #include "ba/playerstate.h"
+#include "bs.h"
+#include "ba/anim.h"
+#include "ba/dialog.h"
+#include "ba/drone.h"
+#include "ba/flag.h"
+#include "ba/input.h"
+#include "ba/key.h"
+#include "ba/physics.h"
+#include "ba/stick.h"
+#include "ba/yaw.h"
+#include "bs/drone.h"
+#include "bs/mum/move.h"
+#include "bs/rest.h"
+#include "bs/state.h"
+#include "core1/1E29B60.h"
+#include "core2/1E65B90.h"
+#include "core2/1E66990.h"
+#include "core2/1E67DA0.h"
+#include "core2/1E6B900.h"
+#include "core2/1E6F080.h"
+#include "core2/1E72EA0.h"
+#include "core2/1E76CC0.h"
+#include "core2/1E77A20.h"
+#include "core2/1E78170.h"
+#include "core2/1E78BF0.h"
+#include "core2/1E7B250.h"
+#include "core2/1E7BFA0.h"
+#include "core2/1E7D460.h"
+#include "core2/1EA78C0.h"
+#include "core2/1EB5980.h"
+#include "core2/1ECA640.h"
+#include "core2/1ED4E30.h"
+#include "core2/anctrl.h"
+#include "player.h"
 
 // func_80800000_bsstatue
 // func_80800050_bsstatue
-void func_80800078_bsstatue(s32 arg0);
-void func_8080009C_bsstatue(s32 arg0);
+s32 func_80800078_bsstatue(PlayerState*);
+s32 func_8080009C_bsstatue(PlayerState*);
 // func_808000C0_bsstatue
 // func_80800104_bsstatue
 // func_80800130_bsstatue
@@ -35,7 +69,7 @@ void _bsstatue_entrypoint_1(PlayerState*);
 // func_80800C64_bsstatue
 // func_80800C98_bsstatue
 // func_80800CCC_bsstatue
-// bsstatue_entrypoint_5
+BsScript _bsstatue_entrypoint_5(BsScriptType);
 // func_80800D20_bsstatue
 // func_80800D84_bsstatue
 // func_80800DB8_bsstatue
@@ -46,15 +80,15 @@ void func_80800EAC_bsstatue(s32 arg0);
 void func_80800FCC_bsstatue();
 // func_80800FEC_bsstatue
 // func_80801060_bsstatue
-// bsstatue_entrypoint_7
+BsScript _bsstatue_entrypoint_7(BsScriptType);
 void func_808010B4_bsstatue();
 // func_808010D4_bsstatue
 // func_80801144_bsstatue
-// bsstatue_entrypoint_8
+BsScript _bsstatue_entrypoint_8(BsScriptType);
 void func_80801218_bsstatue();
 // func_80801238_bsstatue
 // func_808012E8_bsstatue
-// bsstatue_entrypoint_9
+BsScript _bsstatue_entrypoint_9(BsScriptType);
 // func_8080147C_bsstatue
 
 #endif // __BS_STATUE__

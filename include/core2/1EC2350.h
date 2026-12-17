@@ -6,6 +6,7 @@
 #include "memory.h"
 #include "core2/1EB2840.h"
 #include "core2/1EAF950.h"
+#include "core2/1ECD070.h"
 #include "core2/1ECD170.h"
 #include "core1/1E2A0E0.h"
 #include "core1/1E29B60.h"

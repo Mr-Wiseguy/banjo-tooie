@@ -127,9 +127,9 @@ entrypoints = [
 [[overlay]] # Overlay 12
 name = "bsbbilldrill"
 entrypoints = [
-  "bsbbilldrill_entrypoint_0",
-  "bsbbilldrill_entrypoint_1",
-  "bsbbilldrill_entrypoint_2",
+  "bsbbilldrill_end",
+  "bsbbilldrill_init",
+  "bsbbilldrill_update",
   "bsbbilldrill_entrypoint_3",
 ]
 
@@ -197,18 +197,18 @@ entrypoints = [
 [[overlay]] # Overlay 18
 name = "bsbeggass"
 entrypoints = [
-  "bsbeggass_entrypoint_0",
-  "bsbeggass_entrypoint_1",
-  "bsbeggass_entrypoint_2",
+  "bsbeggass_init",
+  "bsbeggass_update",
+  "bsbeggass_end",
   "bsbeggass_entrypoint_3",
 ]
 
 [[overlay]] # Overlay 19
 name = "bsbegghead"
 entrypoints = [
-  "bsbegghead_entrypoint_0",
-  "bsbegghead_entrypoint_1",
-  "bsbegghead_entrypoint_2",
+  "bsbegghead_init",
+  "bsbegghead_update",
+  "bsbegghead_end",
   "bsbegghead_entrypoint_3",
 ]
 
@@ -496,9 +496,9 @@ entrypoints = [
 [[overlay]] # Overlay 36
 name = "bscrouch"
 entrypoints = [
-  "bscrouch_entrypoint_0",
-  "bscrouch_entrypoint_1",
-  "bscrouch_entrypoint_2",
+  "bscrouch_init",
+  "bscrouch_update",
+  "bscrouch_end",
   "bscrouch_entrypoint_3",
   "bscrouch_entrypoint_4",
 ]
@@ -704,18 +704,18 @@ entrypoints = [
 name = "bskazcrouch"
 entrypoints = [
   "bskazcrouch_entrypoint_0",
-  "bskazcrouch_entrypoint_1",
-  "bskazcrouch_entrypoint_2",
-  "bskazcrouch_entrypoint_3",
+  "bskazcrouch_init",
+  "bskazcrouch_update",
+  "bskazcrouch_end",
   "bskazcrouch_entrypoint_4",
 ]
 
 [[overlay]] # Overlay 55
 name = "bskazeggass"
 entrypoints = [
-  "bskazeggass_entrypoint_0",
-  "bskazeggass_entrypoint_1",
-  "bskazeggass_entrypoint_2",
+  "bskazeggass_init",
+  "bskazeggass_update",
+  "bskazeggass_end",
   "bskazeggass_entrypoint_3",
 ]
 
@@ -772,9 +772,9 @@ entrypoints = [
 [[overlay]] # Overlay 61
 name = "bskazegghead"
 entrypoints = [
-  "bskazegghead_entrypoint_0",
-  "bskazegghead_entrypoint_1",
-  "bskazegghead_entrypoint_2",
+  "bskazegghead_init",
+  "bskazegghead_update",
+  "bskazegghead_end",
   "bskazegghead_entrypoint_3",
 ]
 
@@ -1444,25 +1444,25 @@ name = "bswalk"
 entrypoints = [
   "bswalk_entrypoint_0",
   "bswalk_entrypoint_1",
-  "bswalk_entrypoint_2",
-  "bswalk_entrypoint_3",
-  "bswalk_entrypoint_4",
+  "bswalk_tiptoe_end",
+  "bswalk_tiptoe_init",
+  "bswalk_tiptoe_update",
   "bswalk_entrypoint_5",
-  "bswalk_entrypoint_6",
-  "bswalk_entrypoint_7",
-  "bswalk_entrypoint_8",
+  "bswalk_slowWalk_init",
+  "bswalk_slowWalk_update",
+  "bswalk_slowWalk_end",
   "bswalk_entrypoint_9",
-  "bswalk_entrypoint_10",
-  "bswalk_entrypoint_11",
-  "bswalk_entrypoint_12",
+  "bswalk_walk_init",
+  "bswalk_walk_update",
+  "bswalk_walk_end",
   "bswalk_entrypoint_13",
-  "bswalk_entrypoint_14",
-  "bswalk_entrypoint_15",
-  "bswalk_entrypoint_16",
+  "bswalk_run_init",
+  "bswalk_run_update",
+  "bswalk_run_end",
   "bswalk_entrypoint_17",
-  "bswalk_entrypoint_18",
-  "bswalk_entrypoint_19",
-  "bswalk_entrypoint_20",
+  "bswalk_wading_end",
+  "bswalk_wading_init",
+  "bswalk_wading_update",
   "bswalk_entrypoint_21",
   "bswalk_entrypoint_22",
 ]
@@ -2495,7 +2495,7 @@ entrypoints = [
   "chswitch_entrypoint_3",
   "chswitch_entrypoint_4",
   "chswitch_entrypoint_5",
-  "chswitch_entrypoint_6",
+  "chswitch_update",
   "chswitch_entrypoint_7",
   "chswitch_entrypoint_8",
   "chswitch_entrypoint_9",
@@ -2895,7 +2895,7 @@ entrypoints = [
 [[overlay]] # Overlay 226
 name = "chboggykids"
 entrypoints = [
-  "chboggykids_entrypoint_0",
+  "chboggykids_shouldAppear",
 ]
 
 [[overlay]] # Overlay 227
@@ -3400,8 +3400,8 @@ entrypoints = [
 [[overlay]] # Overlay 293
 name = "chdoor"
 entrypoints = [
-  "chdoor_entrypoint_0",
-  "chdoor_entrypoint_1",
+  "chdoor_update",
+  "chdoor_eventHandler",
 ]
 
 [[overlay]] # Overlay 294
@@ -5837,7 +5837,7 @@ entrypoints = [
   "plsu_entrypoint_0",
   "character_findCharOfTransform",
   "character_soloCharactersExist",
-  "plsu_entrypoint_3",
+  "marker_getCharacterOnTop",
 ]
 
 [[overlay]] # Overlay 639
@@ -6399,12 +6399,12 @@ entrypoints = [
 name = "gcegg"
 entrypoints = [
   "gcegg_entrypoint_0",
-  "gcegg_entrypoint_1",
-  "gcegg_entrypoint_2",
+  "egg_getTypeFromPropId",
+  "egg_getSwapSound",
   "gcegg_entrypoint_3",
   "gcegg_entrypoint_4",
-  "gcegg_entrypoint_5",
-  "gcegg_entrypoint_6",
+  "egg_getInventoryId",
+  "egg_hasAbility",
   "gcegg_entrypoint_7",
 ]
 
@@ -6593,7 +6593,7 @@ entrypoints = [
   "glglobalsettings_entrypoint_0",
   "glglobalsettings_entrypoint_1",
   "glglobalsettings_entrypoint_2",
-  "glglobalsettings_entrypoint_3",
+  "settings_isWideScreenEnabled",
   "glglobalsettings_entrypoint_4",
   "glglobalsettings_entrypoint_5",
   "glglobalsettings_entrypoint_6",
@@ -6613,7 +6613,7 @@ name = "gldbstring"
 entrypoints = [
   "gldbstring_entrypoint_0",
   "gldbstring_entrypoint_1",
-  "gldbstring_entrypoint_2",
+  "gldbstring_free",
 ]
 
 [[overlay]] # Overlay 702
@@ -7708,7 +7708,7 @@ entrypoints = [
   "sumole_entrypoint_0",
   "sumole_entrypoint_1",
   "sumole_entrypoint_2",
-  "sumole_entrypoint_3",
+  "sumole_eventHandler",
   "sumole_entrypoint_4",
   "sumole_entrypoint_5",
   "sumole_entrypoint_6",
@@ -7932,7 +7932,7 @@ entrypoints = [
   "sucoasterfly_entrypoint_1",
   "sucoasterfly_entrypoint_2",
   "sucoasterfly_entrypoint_3",
-  "sucoasterfly_entrypoint_4",
+  "sucoasterfly_eventHandler",
   "sucoasterfly_entrypoint_5",
   "sucoasterfly_entrypoint_6",
 ]
@@ -8081,7 +8081,7 @@ name = "sucoaster"
 entrypoints = [
   "sucoaster_entrypoint_0",
   "sucoaster_entrypoint_1",
-  "sucoaster_entrypoint_2",
+  "sucoaster_update",
   "sucoaster_entrypoint_3",
   "sucoaster_entrypoint_4",
   "sucoaster_entrypoint_5",
@@ -8100,7 +8100,7 @@ entrypoints = [
   "sucoaster_entrypoint_18",
   "sucoaster_entrypoint_19",
   "sucoaster_entrypoint_20",
-  "sucoaster_entrypoint_21",
+  "sucoaster_eventHandler",
   "sucoaster_entrypoint_22",
 ]
 
@@ -8361,7 +8361,7 @@ name = "sujiggy"
 entrypoints = [
   "sujiggy_entrypoint_0",
   "sujiggy_entrypoint_1",
-  "sujiggy_entrypoint_2",
+  "world_getJiggyRequirement",
   "sujiggy_entrypoint_3",
   "sujiggy_entrypoint_4",
   "sujiggy_entrypoint_5",

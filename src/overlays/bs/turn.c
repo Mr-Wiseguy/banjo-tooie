@@ -18,7 +18,7 @@ void bsturn_entrypoint_0(PlayerState* self)
     yaw_setUpdateType(self, YAW_TYPE_1_DEFAULT);
     func_8009D2D8(self, 2);
     baphysics_set_type(self, BA_PHYSICS_3_LOCKED_ROTATION);
-    func_8009BB24(self, &sp28);
+    baphysics_get_velocity_vec3f(self, &sp28);
     self->unk16C = sqrtf((sp28[0] * sp28[0]) + (sp28[2] * sp28[2]));
     func_8009DEC0(self, 0x411, 0.95f, 1.05f, 0x7530, 0x7D00);
     self->unk15C.word = 0;
@@ -39,15 +39,15 @@ void bsturn_entrypoint_1(PlayerState* self)
     switch (self->unk15C.word)
     {
         case -1:
-            sp2C[1] = func_8009BB18(self);
+            sp2C[1] = baphysics_get_target_yaw(self);
             _badust_entrypoint_3(self, sp2C[1] - 10.0f, baphysics_get_horizontal_velocity(self) * 0.88f);
             break;
         case 0:
-            sp2C[1] = func_8009BB18(self);
+            sp2C[1] = baphysics_get_target_yaw(self);
             _badust_entrypoint_3(self, sp2C[1], baphysics_get_horizontal_velocity(self));
             break;
         case 1:
-            sp2C[1] = func_8009BB18(self);
+            sp2C[1] = baphysics_get_target_yaw(self);
             _badust_entrypoint_3(self, sp2C[1] + 10.0f, baphysics_get_horizontal_velocity(self) * 0.88f);
             break;
     }
@@ -73,7 +73,7 @@ void bsturn_entrypoint_1(PlayerState* self)
 void bsturn_entrypoint_2(PlayerState* self)
 {
     yaw_set(self, ml_normalizeAngle_f(yaw_get(self) - 180.0f));
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
 }
 

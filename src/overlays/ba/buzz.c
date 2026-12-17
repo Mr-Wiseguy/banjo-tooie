@@ -11,7 +11,7 @@ s32 babuzz_entrypoint_0(void) {
 }
 
 f32 func_80800008_babuzz(f32 arg0) {
-    f32 tmp_f2 = func_800F0F9C(arg0, 0.7f);
+    f32 tmp_f2 = ml_quotient_fractional_f(arg0, 0.7f);
     tmp_f2 *= 2.0f;
 
     if (1.0f <= tmp_f2) {

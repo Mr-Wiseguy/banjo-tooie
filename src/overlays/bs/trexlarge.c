@@ -48,11 +48,11 @@ void func_80800044_bstrexlarge(PlayerState* self)
     s32 sp2C;
     s32 pad[2];
     player_getCoords(self, sp3C);
-    func_80096394(self, sp30);
+    player_getMovementDelta(self, sp30);
     sp4C = func_800962D4(self);
     sp2C = func_80096518(self) == 0;
     sp48 = baphysics_get_vertical_velocity(self);
-    if ((func_8009650C(self) != 0) && (sp2C != 0) && (sp4C < 70.0f) && (sp30[1] < 5.0f) && (sp48 < -100.0f))
+    if ((player_touchingWall(self) != 0) && (sp2C != 0) && (sp4C < 70.0f) && (sp30[1] < 5.0f) && (sp48 < -100.0f))
     {
         self->unk164.word = (s32)ml_min_f((f32)(self->unk164.word + 1), 100.0f);
         return;
@@ -249,7 +249,7 @@ s32 bstrexlarge_entrypoint_0(s32 arg0) {
 }
 
 void bstrexlarge_entrypoint_1(PlayerState* self) {
-    if (func_8009E74C(self, 0x11) == 0) {
+    if (bs_matchesNextStateType(self, BS_STATETYPE_11_LARGETREX) == 0) {
         bastick_popZone(self);
         func_800A4D6C(self, 1.0f, 1.0f);
         func_80092864(self, 1.0f);
@@ -264,7 +264,7 @@ void bstrexlarge_entrypoint_1(PlayerState* self) {
 
 void bstrexlarge_entrypoint_2(PlayerState* self)
 {
-    if (func_8009E77C(self, 0x11) == 0)
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_11_LARGETREX) == 0)
     {
         bastick_pushZone(self);
         bastick_setZoneMax(self, 0, 0.12f);
@@ -401,7 +401,7 @@ s32 bstrexlarge_entrypoint_7(PlayerState* self, f32* arg1)
     f32 sp18[3];
 
     player_getCoords(self, sp18);
-    temp_f0 = func_800EFC7C(sp18, arg1);
+    temp_f0 = ml_get_dist_sq_horiz_vec3f(sp18, arg1);
     if (temp_f0 < 160000.0f)
     {
         return 1;
@@ -435,7 +435,7 @@ void func_80800BC4_bstrexlarge(PlayerState* self, s32 arg1)
         anctrl_setPlaybackType(temp_a0, 1);
         anctrl_setStart(temp_a0, 0.194f);
         anctrl_start(temp_a0);
-        func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+        func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
         if (bastick_distance(self) != 0.0f)
         {
             yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
@@ -481,7 +481,7 @@ void func_80800E08_bstrexlarge(PlayerState* self)
 
     nextState = BS_STATE_0_INVALID;
     bstrexlarge_entrypoint_3(self);
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp28[1] > 0.0f))
     {
         baphysics_reset_gravity(self);
@@ -683,7 +683,7 @@ void func_808014A4_bstrexlarge(PlayerState* self)
 void func_808014C4_bstrexlarge(PlayerState* self) {
     bstrexlarge_entrypoint_2(self);
     baanim_playForDuration_loopSmooth(self, 0x1CF, 0.7f);
-    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_WIDETURN);
     yaw_setVelocityBounded(self, 300.0f, 3.5f);
     baanim_setDurationRange(self, 0.1f, 10.0f);
     func_8008C9F0(self, 400.0f, 1000.0f, 1.0f, 0.6f);
@@ -751,7 +751,7 @@ void func_808017DC_bstrexlarge(PlayerState* self)
 void func_808017FC_bstrexlarge(PlayerState* self) {
     bstrexlarge_entrypoint_2(self);
     baanim_playForDuration_loopSmooth(self, 0x1CE, 1.2f);
-    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_WIDETURN);
     yaw_setVelocityBounded(self, 300.0f, 3.5f);
     baanim_setDurationRange(self, 0.1f, 10.0f);
     func_8008C9F0(self, 100.0f, 400.0f, 1.5f, 1.0f);

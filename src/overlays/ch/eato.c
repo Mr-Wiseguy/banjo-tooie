@@ -62,7 +62,7 @@ void func_80800068_chcheato(Actor* arg0)
         if (_subaddieitem_entrypoint_3(arg0, sp34, actor_getAdditionalMem(arg0, 1U)) != 0)
         {
             func_80102424(arg0, 2);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x115DU, 0xEU, arg0->position, 0x37U);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x115DU, 0xEU, arg0->position, 0x37U);
             return;
         }
         break;
@@ -97,8 +97,8 @@ s32 func_80800204_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         if (arg2 == 1)
         {
             arg0->unk64_19 = 1;
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1143U, 4U, arg0->position, 0x37U);
-            _capod_entrypoint_13(arg0->unk0, NULL, 1U, 0x830U);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x1143U, 4U, arg0->position, 0x37U);
+            _capod_entrypoint_13(arg0->marker, NULL, 1U, 0x830U);
         }
         break;
     case 0x20:
@@ -159,13 +159,13 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         func_80102424(arg0, 3);
         return;
     case 0x115D:
-        _subaddiedialog_entrypoint_11(arg0->unk0, func_80800888_chcheato(), 0xEU, arg0->position, 0x37U);
+        _subaddiedialog_entrypoint_11(arg0->marker, func_80800888_chcheato(), 0xEU, arg0->position, 0x37U);
         return;
     case 0x1142:
         if (inventory_getValue(0x4A) != 0)
         {
             sp2C = 0xE;
-            _subaddiedialog_entrypoint_11(arg0->unk0, func_80800824_chcheato(&sp2C), sp2C, arg0->position, 0x37U);
+            _subaddiedialog_entrypoint_11(arg0->marker, func_80800824_chcheato(&sp2C), sp2C, arg0->position, 0x37U);
             return;
         }
         func_800C01A8(0x64, 0);
@@ -208,10 +208,10 @@ void func_80800434_chcheato(Actor* arg0, s32 arg1, s32 arg2)
         }
         if (flag_getValue(0x69) == 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1148U, 0xEU, arg0->position, 0x37U);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x1148U, 0xEU, arg0->position, 0x37U);
             return;
         }
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x115EU, 0xEU, arg0->position, 0x37U);
+        _subaddiedialog_entrypoint_11(arg0->marker, 0x115EU, 0xEU, arg0->position, 0x37U);
         return;
     case 0x1143:
         _capod_entrypoint_14();
@@ -433,7 +433,7 @@ void func_80800D08_chcheato(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg0->unk6C_0)
     {
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 0x19U, 0);
+        _capod_entrypoint_2(arg0->marker, 0x19U, 0);
     case 1:
         _capod_entrypoint_8(1);
         arg0->unk6C_0 = 2;

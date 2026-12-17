@@ -22,17 +22,17 @@ void func_80800008_bsbwhirl(PlayerState* self) {
     if (func_800BF8E4() > 0) {
         if (self->unk160.word == 0)
         {
-            self->unk160.word = func_800C8A98();
+            self->unk160.word = light_createNew();
             func_800C8E54(self->unk160.word, 80.0f, 350.0f);
             func_800C8F64(self->unk160.word, 0xB);
-            func_800C8E84(self->unk160.word, &D_80800F50_bsbwhirl);
+            light_setColors(self->unk160.word, &D_80800F50_bsbwhirl);
         }
         sp24 = func_80092B8C(self, sp28);
         player_getCoords(self, sp34);
         ml_vec3f_add(&sp34, sp28);
-        ml_translateAngleDist(&sp34, func_80092BE8(self), sp24);
+        ml_translateAngleDist(&sp34, player_getModelYaw(self), sp24);
         sp34[1] += sp24;
-        func_800C8CB8(self->unk160.word, &sp34);
+        light_setPosition(self->unk160.word, &sp34);
     }
 }
 
@@ -92,7 +92,7 @@ void func_80800200_bsbwhirl(PlayerState* self)
     ml_vec3f_add(sp3C, sp60);
     sp38 = func_800B5BE4(0xE);
     func_800BABB8(sp38, sp3C, NULL, 1.0f, &D_80800F5C_bsbwhirl);
-    func_8009BB24(self, sp60);
+    baphysics_get_velocity_vec3f(self, sp60);
     func_800EFCD8(sp54, self->unk170, 250.0f);
     func_800EFCD8(sp48, self->unk170 + 45.0f, 250.0f);
     sp54[1] = 0.0f;
@@ -165,7 +165,7 @@ void bsbwhirl_entrypoint_0(PlayerState* self)
     func_800A0CF4(self, 1);
     self->unk170 = 0.0f;
     self->unk16C = 0.0f;
-    func_800FC660(0xD);
+    soundEffect_play(0xD);
     func_80800000_bsbwhirl(self);
     func_8009D874(self);
     bainput_enable(self, BA_INPUT_1_ROTATE_CAMERA_RIGHT, 0);
@@ -210,7 +210,7 @@ void bsbwhirl_entrypoint_5(PlayerState* self) {
     nextState = func_808003A8_bsbwhirl(self, nextState);
     func_80800430_bsbwhirl(self, &nextState);
     func_80800008_bsbwhirl(self);
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         nextState = _badrone_entrypoint_25(self);
     }
     if (player_inWater(self) != 0) {
@@ -256,7 +256,7 @@ void bsbwhirl_entrypoint_9(PlayerState* self) {
     }
     func_80800430_bsbwhirl(self, &nextState);
     func_80800008_bsbwhirl(self);
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         nextState = _badrone_entrypoint_25(self);
     }
     bs_setState(self, nextState);
@@ -285,7 +285,7 @@ void bsbwhirl_entrypoint_12(PlayerState* self) {
     anctrl_setSubrange(temp_v0, 0.0f, 0.4495f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }
@@ -308,7 +308,7 @@ void bsbwhirl_entrypoint_13(PlayerState* self) {
     sp30 = baanim_getAnimCtrlPtr(self);
     func_80800200_bsbwhirl(self);
     func_80800114_bsbwhirl(self);
-    func_8009BB24(self, BanjoStateId);
+    baphysics_get_velocity_vec3f(self, BanjoStateId);
     if ((bakey_released(self, BUTTON_A) != 0) && (BanjoStateId[1] > 0.0f))
     {
         baphysics_reset_gravity(self);

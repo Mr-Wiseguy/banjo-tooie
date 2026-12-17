@@ -34,13 +34,13 @@ void func_800CA3F4(f32*, f32*, f32);
 // func_800CA440
 // func_800CA510
 void func_800CA558(unkStruct800CA334*, f32);
-void func_800CA5B8(f32*, f32*);
-void func_800CA5D8(f32*, s32*);
+void ml_vec3f_copy_dupe(f32*, f32*);
+void ml_vec3i_to_vec3f_dupe(f32*, s32*);
 // func_800CA5F8
 void func_800CA628(f32*, s32*, s32*);
 // func_800CA668
 // func_800CA688
-// func_800CA6C0
+void func_800CA6C0(s32, f32, f32);
 // func_800CA6D4
 f32 func_800CA6E8(f32*);
 // func_800CA6F0
@@ -54,8 +54,8 @@ void func_800CA740(f32*, f32*);
 MtxF* func_800CA7AC(s32);
 // func_800CA7B4
 // func_800CA7BC
-f32 func_800CA7E4(unkStruct800CA334*, f32[3]);
-void func_800CA810(unkStruct800CA334*, s32);
+void ml_vec3f_copy_reversed(f32[3], f32[3]);
+void func_800CA810(f32[3], s32[3]);
 // func_800CA8B4
 // func_800CA8F4
 // func_800CA934

@@ -3,6 +3,7 @@
 
 #include "common.h"
 
-Unk80132ED0* _suchase_entrypoint_0();
+ActorMarker* _suchase_entrypoint_0();
+s32 _suchase_entrypoint_1(Actor*);
 
 #endif

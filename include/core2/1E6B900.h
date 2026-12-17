@@ -38,7 +38,7 @@
 #include "ch/baddiesetup.h"
 
 s32 func_80092258(PlayerState*);
-void func_80092444(PlayerState*, s32);
+void func_80092444(PlayerState*, GraphicsBuffers*);
 void func_8009272C(PlayerState*, s32);
 void func_80092744(PlayerState*, s32);
 void func_80092750(PlayerState*, s32, s32, s32, s32);
@@ -51,28 +51,43 @@ void func_80092AA4(PlayerState*);
 void func_80092AB0(PlayerState*);
 Unkfunc_800E0960_1 *func_80092AD8(PlayerState *);
 void *func_80092B04(PlayerState *, s32);
-s32 func_80092B80(PlayerState*);
-// This might take a s32 instead of a PlayerState pointer
-// This might return a s32 instead of a PlayerState pointer
+s32 player_getCurrentModel(PlayerState*);
 f32 func_80092B8C(PlayerState*, f32*);
-f32 func_80092BE8(PlayerState *);
+s32 func_80092BC4(PlayerState*);
+f32 func_80092BD0(PlayerState*);
+f32 player_getModelScale(PlayerState*);
+f32 player_getModelYaw(PlayerState *);
 f32 func_80092BF4(PlayerState *);
 void func_80092C00(PlayerState*, f32[3]);
 void func_80092C24(PlayerState*, f32[3]);
 void func_80092C48(PlayerState*, f32[3]);
+void func_80092C6C(PlayerState*, f32*);
 void func_80092C90(PlayerState*, f32*, s32);
 s32 func_80092CDC(PlayerState*, f32*, s32);
 void func_80092D18(PlayerState*, f32*);
 void func_80092D44(PlayerState*, f32[3]);
+void func_80092D9C(PlayerState*, f32[3]);
+void func_80092DC0(PlayerState*, f32[3]);
+void func_80092DE4(PlayerState*, f32[3]);
+void func_80092E08(PlayerState*, f32[3]);
+void func_80092E2C(PlayerState*, f32[3]);
+s32 func_80092E50(PlayerState*);
+void func_80092E5C(PlayerState*, f32[3]);
+void func_80092E80(PlayerState*);
 s32 func_80092EA4(PlayerState*);
 s32 func_80092EB0(PlayerState*);
+void func_80092EBC(PlayerState*, s32);
 void func_80092EC8(PlayerState*, s32);
 void func_8009312C(PlayerState*, s32);
+void func_8009316C(PlayerState*, s32);
 void func_800931AC(PlayerState*, s32);
-void func_80093230(PlayerState*, f32);
-void func_8009328C(PlayerState*, f32);
+void player_setModelScale(PlayerState*, f32);
+void player_setModelYaw(PlayerState*, f32);
+void func_800932BC(PlayerState*, f32);
+void func_800932CC(PlayerState*, s32);
 void func_80093300(PlayerState*, f32);
 void func_8009332C(PlayerState*, f32);
+void func_8009333C(PlayerState*, f32[3]);
 void func_80093360(PlayerState*, f32);
 void func_80093370(PlayerState*, s32);
 void func_8009337C(PlayerState*, s32);
@@ -85,14 +100,14 @@ void func_80093584(PlayerState*);
 void func_800936E8(PlayerState*, s32);
 void func_80093700(PlayerState*, s32);
 s32 func_80093DF4(PlayerState*, s32);
-PlayerState* func_80093F7C(PlayerState*);
+void* func_80093F7C(PlayerState*,s32);
 s32 func_80094348(PlayerState*, s32);
 void func_80094390(PlayerState*);
 s32 func_800944E0(PlayerState *, s32);
 s32 func_800944F8(PlayerState*, s32);
 //Get Current Egg Type
 
-s32 func_80094510(PlayerState *);
+s32 player_getCurrentEggType(PlayerState *);
 void func_80094538(PlayerState*);
 void func_80094644(PlayerState*);
 void func_800946C4(PlayerState*, s32);
@@ -108,10 +123,11 @@ void func_80094AB4(PlayerState*);
 s32 func_80094B14(PlayerState *);
 //Do we have eggs for current type
 s32 func_80094BC0(PlayerState *);
+void func_80094C0C(PlayerState*);
 s32 func_80094C64(PlayerState*, s32);
 void func_80094C88(PlayerState*);
 s32 func_80094DA8(PlayerState*);
-void func_80094E40(s32);
+void egg_playSwapSound(s32);
 // This might return a s32 instead of a PlayerState pointer
 
 void *func_800B27E0(void *);

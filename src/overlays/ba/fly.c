@@ -26,7 +26,7 @@ s32 bafly_entrypoint_2(PlayerState *self)
     if (!player_isStable(self)) {
         return 0;
     }
-    if (func_80096628(self) & 0x100000) {
+    if (player_getFloorProperties(self) & 0x100000) {
         return 0;
     }
     return 1;
@@ -79,7 +79,7 @@ void bafly_entrypoint_8(PlayerState* self, f32 arg1, f32 arg2, f32 arg3, f32 arg
     f32 temp_f20;
     f32 sp3C;
 
-    temp_f20 = func_8009BFCC(self);
+    temp_f20 = bapitch_get(self);
     baphysics_set_gravity(self, arg4);
     bafly_entrypoint_6(self, 0.0f);
     if (baflag_isTrue(self, BA_FLAG_9) != 0) {
@@ -96,8 +96,8 @@ void bafly_entrypoint_8(PlayerState* self, f32 arg1, f32 arg2, f32 arg3, f32 arg
         sp3C = ml_map_f(temp_f20, arg1, arg1 + 40.0f, 0.0f, arg3);
         bafly_entrypoint_6(self, ml_map_f(temp_f20, arg1, arg1 + 40.0f, -0.25f, 0.0f));
     }
-    func_80096394(self, sp44);
-    if ((func_8009650C(self) != 0) && (sp44[1] > -1.0f)) {
+    player_getMovementDelta(self, sp44);
+    if ((player_touchingWall(self)) && (sp44[1] > -1.0f)) {
         sp3C = 0.0f;
     }
     baphysics_set_target_yaw(self, yaw_get(self));
@@ -131,9 +131,9 @@ void bafly_entrypoint_10(PlayerState* self, f32 arg1, f32 arg2) {
 
     temp_f0 = bastick_getY(self);
     if (temp_f0 < 0.0f) {
-        func_8009BF5C(self, ml_map_f(temp_f0, -1.0f, 0.0f, arg1, 360.0f));
+        bapitch_setIdeal(self, ml_map_f(temp_f0, -1.0f, 0.0f, arg1, 360.0f));
     } else {
-        func_8009BF5C(self, ml_map_f(temp_f0, 0.0f, 1.0f, 0.0f, arg2));
+        bapitch_setIdeal(self, ml_map_f(temp_f0, 0.0f, 1.0f, 0.0f, arg2));
     }
 }
 
@@ -149,7 +149,7 @@ void bafly_entrypoint_11(PlayerState* self) {
         sp44 += 0.4f;
     }
     func_80110818(func_800A4CA8(self), &sp38);
-    temp_f0 = func_800F1DCC(sp38.pos.y + 180.0f, yaw_get(self));
+    temp_f0 = ml_balancedNormalizeAngle_diff_f(sp38.pos.y + 180.0f, yaw_get(self));
     temp_f0 = mlAbsF(temp_f0);
     sp44 -= ml_map_f(temp_f0, 0.0f, 50.0f, 0.0f, 0.4f);
     sp44 += self->unk8C->unk0;
@@ -238,7 +238,7 @@ void bafly_entrypoint_14(PlayerState* self, BanjoStateId arg1, BanjoStateId arg2
 }
 
 void bafly_entrypoint_15(PlayerState* self) {
-    func_8009BC34(self);
+    baphysics_reset_terminal_and_grav(self);
     func_8008E95C(self);
     func_8009BD88(self);
     func_800A4E30(self);
@@ -277,7 +277,7 @@ void bafly_entrypoint_17(PlayerState* self, BanjoStateId arg1, BanjoStateId arg2
     if (player_isStable(self) != 0) {
         sp24 = arg2;
     }
-    if ((anctrl_isStopped(sp20) != 0) && ((func_8008DD04(self) != 0) || (func_8009650C(self) != 0))) {
+    if ((anctrl_isStopped(sp20) != 0) && ((func_8008DD04(self) != 0) || (player_touchingWall(self) != 0))) {
         *arg3 = 1;
         sp24 = arg1;
     }
@@ -310,7 +310,7 @@ void bafly_entrypoint_20(PlayerState* self)
 
     temp_f0 = _bafpctrl_entrypoint_3(self);
     temp_f0 = ml_map_f(temp_f0, 0.1f, 1.0f, temp_f0 * temp_f0, 1.0f);
-    func_8009BFE4(self, 500.0f * temp_f0, 1.2f);
+    bapitch_setAngularVelocity(self, 500.0f * temp_f0, 1.2f);
 }
 
 void bafly_entrypoint_21(PlayerState* self) 
@@ -319,5 +319,5 @@ void bafly_entrypoint_21(PlayerState* self)
 
     temp_f0 = _bafpctrl_entrypoint_3(self);
     temp_f0 = ml_map_f(temp_f0, 0.1f, 1.0f, temp_f0 * temp_f0, 1.0f);
-    func_8009BFE4(self, 1000.0f*temp_f0, 2.2f);
+    bapitch_setAngularVelocity(self, 1000.0f*temp_f0, 2.2f);
 }

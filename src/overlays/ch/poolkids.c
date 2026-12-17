@@ -217,7 +217,7 @@ void func_808007F0_chpoolkids(Actor* arg0, s32 arg1, s32 arg2)
         _glcutDll_entrypoint_17();
         return;
     case 0x1022:
-        func_800D0C78(0x22U, 1U, 0U);
+        collectable_setJiggySpawnedAndCollected(0x22U, TYPE_1_JIGGY, 0U);
         arg0->unk58 = 4.5f;
         func_80102424(arg0, 3);
         return;

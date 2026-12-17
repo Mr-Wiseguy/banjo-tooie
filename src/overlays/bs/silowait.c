@@ -11,7 +11,7 @@ void func_80800000_bssilowait(PlayerState* self) {
 
 void func_8080003C_bssilowait(PlayerState* self) {
     baanim_playForDuration_loop(self, 0x6F, 5.5f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_8009BA9C(self, NULL);
     baphysics_set_gravity(self, 0.0f);

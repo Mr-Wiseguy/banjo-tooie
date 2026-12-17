@@ -1,7 +1,8 @@
-#include "common.h"
+#include "core2/1EE5DF0.h"
 
 extern s32 D_80136F60;
 extern s32 D_80136F64;
+extern f32 D_80136F50[3];
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1EE5DF0/func_8010C500.s")
 
@@ -73,7 +74,9 @@ extern s32 D_80136F64;
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1EE5DF0/func_8010D248.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1EE5DF0/func_8010D254.s")
+void func_8010D254(f32* dst) {
+    ml_vec3f_copy(dst, &D_80136F50);
+}
 
 s32 func_8010D278()
 {
@@ -93,7 +96,7 @@ s32 func_8010D284()
 
 s32 func_8010D5DC(s32 arg0,s32 arg1)
 {
-    return func_8010114C(arg0,0x32,arg1);
+    return event_sendToActorByMarker(arg0,0x32,arg1);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1EE5DF0/func_8010D600.s")

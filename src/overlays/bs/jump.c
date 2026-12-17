@@ -22,9 +22,10 @@ void bsjump_entrypoint_0(PlayerState* self)
 	self->unk164.word = (baflag_isTrue(self, BA_FLAG_2_ON_SPRING_PAD) && player_isSplitUp(self) == 0);
 	temp_v0 = bs_getPreviousState(self);
 	sp38 = temp_v0;
-	if (func_8009CBDC(self, temp_v0) == 0xA)
+	if (bs_getStateType(self, temp_v0) == BS_STATETYPE_A_CLIMB)
 	{
-		func_80098840(self);
+		//If we we just jumped off a climbing surface
+		player_exitPoleClimb(self);
 	}
 	if (sp38 == BS_STATE_11_RATATAP)
 	{
@@ -44,7 +45,7 @@ void bsjump_entrypoint_0(PlayerState* self)
 	anctrl_setSubrange(sp3C, 0.0f, 0.5042f);
 	anctrl_setPlaybackType(sp3C, 1);
 	anctrl_start(sp3C);
-	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
 	if (bastick_distance(self) != 0.0f) {
 		yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
 	}
@@ -91,7 +92,7 @@ void bsjump_entrypoint_1(PlayerState* self)
 	{
 		_bswalk_entrypoint_1(self);
 	}
-	func_8009BB24(self, playerVelocity);
+	baphysics_get_velocity_vec3f(self, playerVelocity);
 	if (((bakey_released(self, BUTTON_A) != 0) && (playerVelocity[1] > 0.0f) && (self->unk164.word == 0)) || (player_canFullJump(self) == 0))
 	{
 		baphysics_reset_gravity(self);
@@ -227,7 +228,7 @@ void bsjump_entrypoint_4(PlayerState* self)
 	func_8008B1C8(temp_s0, 0.3f);
 	anctrl_setDuration(temp_s0, 0.38f);
 	anctrl_start(temp_s0);
-	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
 	self->unk15C.word = 0;
 }
 
@@ -247,7 +248,7 @@ void bsjump_entrypoint_5(PlayerState* self)
 	{
 		_bswalk_entrypoint_1(self);
 	}
-	func_8009BB24(self, sp24);
+	baphysics_get_velocity_vec3f(self, sp24);
 	switch (self->unk15C.word)
 	{
 	case 1:
@@ -328,7 +329,7 @@ void bsjump_entrypoint_8(PlayerState* arg0)
 	AnimCtrl* temp_s0;
 
 	temp_s0 = baanim_getAnimCtrlPtr(arg0);
-	func_80098840(arg0);
+	player_exitPoleClimb(arg0);
 	anctrl_reset(temp_s0);
 	anctrl_setIndex(temp_s0, 8);
 	anctrl_setDuration(temp_s0, 1.9f);
@@ -360,7 +361,7 @@ void bsjump_entrypoint_9(PlayerState* self)
 
 	nextState = BS_STATE_0_INVALID;
 	temp_s0 = baanim_getAnimCtrlPtr(self);
-	func_8009BB24(self, sp24);
+	baphysics_get_velocity_vec3f(self, sp24);
 	if (sp24[1] < 0.0f)
 	{
 		func_800961AC(self, 1);
@@ -440,7 +441,7 @@ void bsjump_entrypoint_12(PlayerState* arg0)
 	func_8008CA4C(arg0, BAANIM_UPDATE_1_NORMAL);
 	yaw_setUpdateType(arg0, YAW_TYPE_1_DEFAULT);
 	func_8009D2D8(arg0, 3);
-	baphysics_set_type(arg0, BA_PHYSICS_6_AIRBORN);
+	baphysics_set_type(arg0, BA_PHYSICS_6_AIRBORNE);
 	baphysics_set_target_horizontal_velocity(arg0, 0.0f);
 	func_8009BA9C(arg0, NULL);
 	arg0->unk15C.word = 0;
@@ -455,7 +456,7 @@ void bsjump_entrypoint_13(PlayerState* arg0)
 
 	nextState = BS_STATE_0_INVALID;
 	sp30 = baanim_getAnimCtrlPtr(arg0);
-	func_8009BB24(arg0, sp24);
+	baphysics_get_velocity_vec3f(arg0, sp24);
 	switch (arg0->unk15C.word)
 	{
 	case 1:
@@ -494,7 +495,7 @@ s32 bsjump_entrypoint_16(PlayerState* self)
 void bsjump_entrypoint_17(PlayerState* self)
 {
 	baanim_playForDuration_loop(self, 0x68, 0.35f);
-	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+	func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
 	func_80093360(self, 60.0f);
 	if (func_8009557C(self) == 1)
 	{
@@ -523,7 +524,7 @@ void bsjump_entrypoint_18(PlayerState* self)
 	_bswalk_entrypoint_1(self);
 	if (_batimer_isZero(self, 1) != 0)
 	{
-		func_8009BF5C(self, func_8009BFD8(self) + 20.0f);
+		bapitch_setIdeal(self, bapitch_getIdeal(self) + 20.0f);
 	}
 	if (_batimer_isNonzero(self, 0) != 0)
 	{

@@ -8,7 +8,7 @@ extern f32 D_80124D40;
 
 s32 func_80092010(void)
 {
-	return 0x118;
+	return sizeof(BaUnknown50);
 }
 
 void func_80092018(PlayerState* arg0)
@@ -60,7 +60,7 @@ void func_8009216C(PlayerState* arg0, f32* arg1, f32* arg2)
     BaUnknown50* temp_v0;
     func_800920F0(arg0);
     arg0->unk50->unk24 = baroll_get(arg0);
-    arg0->unk50->unk20 = func_8009BFCC(arg0);
+    arg0->unk50->unk20 = bapitch_get(arg0);
     temp_v0 = arg0->unk50;
     ml_vec3f_assign_value(arg2, temp_v0->unk20, temp_v0->unk28, temp_v0->unk24);
     player_getCoords(arg0, arg1);
@@ -193,7 +193,7 @@ void func_800927C4(s32 arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4)
     {
         temp_s0 = character_getPlayerState(arg4);
         ml_vec3f_assign_value(sp28, arg1, arg2, arg3);
-        temp_s0->unk50->unk84 = func_80108474(arg0, sp28, 0)->unk0;
+        temp_s0->unk50->unk84 = func_80108474(arg0, sp28, 0)->marker;
         func_800A70D0(temp_s0->unk50->unk84, temp_s0->unk184);
         func_800A7108(temp_s0->unk50->unk84, temp_s0->unk50->unk78);
     }
@@ -238,7 +238,7 @@ void func_80092898(PlayerState* arg0)
     arg0->unk50->unk28 = arg0->unk50->unk24 = arg0->unk50->unk20 = 0.0f;
     func_80093370(arg0, 1);
     func_8009337C(arg0, 1);
-    func_80093230(arg0, 1.0f);
+    player_setModelScale(arg0, 1.0f);
     arg0->unk50->unk15 = 0;
     func_800931AC(arg0, 1);
     func_80092778(arg0);
@@ -265,17 +265,17 @@ void* func_80092B04(PlayerState* arg0, s32 arg1)
 
     if (arg0->unk50->unkC == 0x607)
     {
-        return func_80093F7C(arg0);
+        return func_80093F7C(arg0,arg1);
     }
     temp_v0 = asset_load(arg0->unk50->unkC);
     if (arg1 == 0)
     {
-        func_800D62E4(arg0->unk50->unkC, arg1, arg0);
+        func_800D62E4(arg0->unk50->unkC);
     }
     return temp_v0;
 }
 
-s32 func_80092B80(PlayerState* arg0)
+s32 player_getCurrentModel(PlayerState* arg0)
 {
     return arg0->unk50->unkC;
 }
@@ -296,12 +296,12 @@ f32 func_80092BD0(PlayerState* arg0)
     return arg0->unk50->unkC8;
 }
 
-f32 func_80092BDC(PlayerState* arg0)
+f32 player_getModelScale(PlayerState* arg0)
 {
     return arg0->unk50->unk1C;
 }
 
-f32 func_80092BE8(PlayerState* arg0)
+f32 player_getModelYaw(PlayerState* arg0)
 {
     return arg0->unk50->unk28;
 }
@@ -326,7 +326,7 @@ void func_80092C48(PlayerState* arg0,f32* arg1)
     func_800921E0(arg0,0x7,arg1);
 }
 
-void func_80092C6C(s32 arg0,s32 arg1)
+void func_80092C6C(PlayerState* arg0, f32* arg1)
 {
     func_800921E0(arg0,0x6,arg1);
 }
@@ -351,7 +351,7 @@ void func_80092D18(PlayerState* arg0, f32* arg1)
     ml_vec3f_copy(arg1, arg0->unk50->unk44);
 }
 
-void func_80092D44(PlayerState* arg0, f32* arg1)
+void func_80092D44(PlayerState* arg0, f32 arg1[3])
 {
     f32 sp24[3];
     f32 sp18[3];
@@ -362,27 +362,27 @@ void func_80092D44(PlayerState* arg0, f32* arg1)
     ml_vec3f_apply_scale(arg1, 0.5f);
 }
 
-void func_80092D9C(PlayerState* arg0,s32 arg1)
+void func_80092D9C(PlayerState* arg0,f32 arg1[3])
 {
     func_800921E0(arg0,0x3,arg1);
 }
 
-void func_80092DC0(PlayerState* arg0,s32 arg1)
+void func_80092DC0(PlayerState* arg0,f32 arg1[3])
 {
     func_800921E0(arg0,0x4,arg1);
 }
 
-void func_80092DE4(PlayerState* arg0,s32 arg1)
+void func_80092DE4(PlayerState* arg0,f32 arg1[3])
 {
     func_800921E0(arg0,0x8,arg1);
 }
 
-void func_80092E08(PlayerState* arg0,s32 arg1)
+void func_80092E08(PlayerState* arg0,f32 arg1[3])
 {
     func_800921E0(arg0,0x9,arg1);
 }
 
-void func_80092E2C(PlayerState* arg0,s32 arg1)
+void func_80092E2C(PlayerState* arg0,f32 arg1[3])
 {
     func_800921E0(arg0,0xA,arg1);
 }
@@ -392,7 +392,7 @@ s32 func_80092E50(PlayerState* arg0)
     return arg0->unk50->unk15;
 }
 
-void func_80092E5C(PlayerState* arg0,s32 arg1)
+void func_80092E5C(PlayerState* arg0,f32 arg1[3])
 {
     func_800921E0(arg0,0x5,arg1);
 }
@@ -421,9 +421,9 @@ void func_80092EBC(PlayerState* arg0, s32 arg1)
 
 void func_80093070(PlayerState* arg0, s32 arg1, s32 arg2, u8* arg3)
 {
-    ImageStruct* sp34;
-    ImageStruct* sp30;
-    s32 sp2C;
+    void* sp34;
+	void* sp30;
+	VertexStore* sp2C;
     s32 sp20;
     u8 temp_v1;
     s32 temp_v0;
@@ -475,7 +475,7 @@ void func_800931AC(PlayerState* arg0, s32 arg1)
     arg0->unk50->unk15 = (u8)arg1;
 }
 
-void func_80093230(PlayerState* arg0, f32 arg1)
+void player_setModelScale(PlayerState* arg0, f32 arg1)
 {
     arg0->unk50->unk1C = arg1;
     arg0->unk50->unk70 = arg0->unk50->unk5C * arg0->unk50->unk1C;
@@ -483,7 +483,7 @@ void func_80093230(PlayerState* arg0, f32 arg1)
     ml_vec3f_apply_scale((f32*)arg0->unk50->unk64, arg0->unk50->unk1C);
 }
 
-void func_8009328C(PlayerState* arg0, f32 arg1)
+void player_setModelYaw(PlayerState* arg0, f32 arg1)
 {
     arg0->unk50->unk28 = ml_normalizeAngle_f(arg1);
 }
@@ -516,7 +516,7 @@ void func_8009332C(PlayerState* arg0, f32 arg1)
     arg0->unk50->unk3C = arg1;
 }
 
-void func_8009333C(PlayerState* arg0, f32* arg1)
+void func_8009333C(PlayerState* arg0, f32 arg1[3])
 {
     ml_vec3f_copy(arg0->unk50->unk44, arg1);
 }
@@ -662,7 +662,17 @@ s32 func_80093DF4(PlayerState* arg0, s32 arg1)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1E6B900/func_80093F30.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E6B900/func_80093F7C.s")
+void* func_80093F7C(PlayerState* arg0, s32 arg1)
+{
+	void* sp1C;
+
+	sp1C = asset_load(arg0->unk50->unk10C);
+	if (arg1 == 0)
+	{
+		func_800D62E4(arg0->unk50->unk10C);
+	}
+	return sp1C;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1E6B900/func_80093FD4.s")
 
@@ -701,7 +711,7 @@ s32 func_800944F8(PlayerState* arg0, s32 arg1)
 }
 
 //Return current egg type
-s32 func_80094510(PlayerState* arg0)
+s32 player_getCurrentEggType(PlayerState* arg0)
 {
     //arg0->unk64[0] is the index of the egg cycle pointer to reference. arg0->unk64[1] is the current egg cycle index
     return *(arg0->unk64[1] + D_80117E30[arg0->unk64[0]]);
@@ -766,7 +776,7 @@ void func_80094864(PlayerState* arg0)
 		}
 		if (func_80094348(arg0, 8) != 0)
 		{
-			sp24 = _gcegg_entrypoint_5(func_80094510(arg0));
+			sp24 = _egg_getInventoryId(player_getCurrentEggType(arg0));
 			if (func_80094348(arg0, 4) == 0)
 			{
 				inventory_showValue(sp24);
@@ -780,7 +790,7 @@ void func_80094864(PlayerState* arg0)
 				if (bainput_func_80097C7C(arg0) != 0)
 				{
 					arg0->unk64[3] = 1U;
-					func_80094E40(func_80094510(arg0));
+					egg_playSwapSound(player_getCurrentEggType(arg0));
 					func_80094C88(arg0);
 					return;
 				}
@@ -816,7 +826,7 @@ s32 func_80094A10(PlayerState* arg0)
 	s32 nextEggType;
 	s32 startEggType;
 
-	startEggType = func_80094510(arg0);
+	startEggType = player_getCurrentEggType(arg0);
 	if (func_800949BC(arg0) != 0)
 	{
 		return startEggType;
@@ -825,18 +835,18 @@ s32 func_80094A10(PlayerState* arg0)
 	{
 		//arg0->unk64[1] points to the index in the egg cycle
 		arg0->unk64[1]++;
-		nextEggType = func_80094510(arg0);
+		nextEggType = player_getCurrentEggType(arg0);
 		if (nextEggType == 0)
 		{
 			arg0->unk64[1] = 0U;
-			nextEggType = func_80094510(arg0);
+			nextEggType = player_getCurrentEggType(arg0);
 		}
 	} //Returns true if we have the ability for the associated egg type
-	while (_gcegg_entrypoint_6(nextEggType) == 0);
+	while (_egg_hasAbility(nextEggType) == 0);
 
 	if (nextEggType != startEggType)
 	{
-		func_80094E40(nextEggType);
+		egg_playSwapSound(nextEggType);
 	}
 	return nextEggType;
 }
@@ -850,10 +860,10 @@ void func_80094AB4(PlayerState* arg0)
 		if (eggType != 0)
 		{
 			//If egg type is unlocked
-			if (_gcegg_entrypoint_6(eggType) != 0)
+			if (_egg_hasAbility(eggType) != 0)
 			{
 				//Show amount of eggs we have of the given type
-				inventory_showValue(_gcegg_entrypoint_5(eggType));
+				inventory_showValue(_egg_getInventoryId(eggType));
 			}
 		}
 	}
@@ -885,7 +895,7 @@ s32 func_80094DA8(PlayerState* arg0)
 	while (eggType != 0)
 	{
 		//If we have the egg type unlocked and the ui is being shown
-		if ((_gcegg_entrypoint_6(eggType) != 0) && (func_800D27F4(func_800D1C5C(_gcegg_entrypoint_5(eggType))) == 0))
+		if ((_egg_hasAbility(eggType) != 0) && (func_800D27F4(func_800D1C5C(_egg_getInventoryId(eggType))) == 0))
 		{
 			return 0;
 		}
@@ -895,7 +905,7 @@ s32 func_80094DA8(PlayerState* arg0)
 	return 1;
 }
 
-void func_80094E40(s32 arg0)
+void egg_playSwapSound(s32 eggType)
 {
-    func_800FC660(_gcegg_entrypoint_2(arg0));
+    soundEffect_play(_egg_getSwapSound(eggType));
 }

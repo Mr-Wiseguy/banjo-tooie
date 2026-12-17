@@ -58,7 +58,54 @@ void func_8009FE58(PlayerState* arg0)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1E78BF0/func_800A01F8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1E78BF0/func_800A02DC.s")
+BanjoStateId func_800A02DC(PlayerState* arg0, BanjoStateId arg1)
+{
+	TransformationId sp24;
+
+	sp24 = player_getTransformation(arg0);
+	if (!player_isStable(arg0))
+	{
+		return arg1;
+	}
+	if (baflag_isTrue(arg0, BA_FLAG_19) != 0)
+	{
+		arg1 = _badrone_entrypoint_28(arg0);
+	}
+	if (baflag_isTrue(arg0, BA_FLAG_1A) != 0)
+	{
+		arg1 = 0x34;
+	}
+	if (baflag_isTrue(arg0, BA_FLAG_E_TOUCHING_WADING_BOOTS) != 0)
+	{
+
+		if (sp24 == TRANSFORM_B_KAZOOIE)
+		{
+			arg1 = BS_STATE_47_KAZ_WADING_BOOTS_START;
+		}
+		else
+		{
+			arg1 = BS_STATE_25_WADING_BOOTS_START;
+		}
+	}
+	if (((baflag_isTrue(arg0, BA_FLAG_10_TOUCHING_TURBO_TRAINERS) != 0) || (baflag_isTrue(arg0, 0x37) != 0) || (baflag_isTrue(arg0, 0x38) != 0)) && (sp24 != TRANSFORM_B_KAZOOIE) && (func_8009E674(arg0, 0x40) == 0)) {
+		arg1 = BS_STATE_14_TTROT_ENTER;
+	}
+	if (baflag_isTrue(arg0, BA_FLAG_6) != 0)
+	{
+		arg1 = 0x53;
+	}
+	if (baflag_isTrue(arg0, BA_FLAG_7) != 0)
+	{
+		arg1 = 0x44;
+	}
+	if (baflag_isTrue(arg0, BA_FLAG_14_LOSE_BOGGY_RACE) != 0)
+	{
+		arg1 = 0x53;
+	}
+	baflag_clear(arg0, BA_FLAG_F);
+
+	return arg1;
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1E78BF0/func_800A042C.s")
 

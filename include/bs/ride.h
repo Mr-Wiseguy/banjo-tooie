@@ -4,6 +4,32 @@
 
 #include <ultra64.h>
 #include "common.h"
+#include "bs.h"
+#include "ba/anim.h"
+#include "ba/flag.h"
+#include "ba/fpctrl.h"
+#include "ba/physics.h"
+#include "ba/roll.h"
+#include "bs/ride.h"
+#include "bs/state.h"
+#include "ch/handcart.h"
+#include "ch/flysaucer.h"
+#include "core2/1E6B900.h"
+#include "core2/1E6F080.h"
+#include "core2/1E72EA0.h"
+#include "core2/1E75710.h"
+#include "core2/1E75920.h"
+#include "core2/1E76CC0.h"
+#include "core2/1E77A20.h"
+#include "core2/1E78170.h"
+#include "core2/1E78BF0.h"
+#include "core2/1EA3AA0.h"
+#include "core2/1EB2840.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECD170.h"
+#include "core2/anctrl.h"
+#include "su/baddiefind.h"
 
 // func_80800000_bsride
 // func_8080008C_bsride
@@ -17,15 +43,15 @@ void func_8080016C_bsride();
 // func_808004AC_bsride
 // func_808004D8_bsride
 // func_80800524_bsride
-// bsride_entrypoint_1
-void func_808005B8_bsride();
+BsScript _bsride_entrypoint_1(BsScriptType);
+void func_808005B8_bsride(PlayerState*);
 // func_808005D8_bsride
 // func_8080060C_bsride
 // func_8080066C_bsride
 // bsride_entrypoint_2
 // func_808006D0_bsride
 // func_80800798_bsride
-void func_8080084C_bsride(s32 arg0);
+void func_8080084C_bsride(PlayerState*);
 // func_80800878_bsride
 // func_80800904_bsride
 // bsride_entrypoint_3

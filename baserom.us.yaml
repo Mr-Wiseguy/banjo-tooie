@@ -400,6 +400,7 @@ segments:
       - [0x1E6EC70, c, 1E6EC70]
       - [0x1E6EFD0, c, baflag]
       - [0x1E6F080, c, 1E6F080]
+      - [0x1E700B0, c, 1E700B0]
       - [0x1E71260, c, bainput]
       - [0x1E71B00, c, 1E71B00]
       - [0x1E72180, c, 1E72180]
@@ -586,12 +587,15 @@ segments:
       - [0x1EF1550, .data, overlays]
       - [0x1EF1560, .data, baanim]
       - [0x1EF1590, data]
+      - [0x1EF1820, .data, 1E76360]
+      - [0x1EF2AF0, data]
       - [0x1EF5280, .data, 1EB3750]
       - [0x1EF5290, data]
       - [0x1EFE380, rodata]
       - [0x1EFE3A0, .rodata, baanim]
       - [0x1EFE3C0, rodata]
-      - [0x1EFE6F0, .rodata, 1E6F080]
+      - [0x1EFE6B0, .rodata, 1E6F080]
+      - [0x1EFE6E0, .rodata, 1E700B0]
       - [0x1EFE710, rodata]
       - [0x1EFE720, .rodata, 1E72180]
       - [0x1EFE760, rodata]
@@ -1279,15 +1283,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x01F1AED0
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F1AED0, c, crouch]
-      - [0x01F1B840, .rodata, crouch]
-      - [0x01F1B860, data, crouch]
-      - [0x01F1B870, bss, crouch]
+      - [auto, c, crouch]
   - name: bsdie_header
     dir: overlays/bsdie
     type: bin
@@ -1621,15 +1619,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x01F22040
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F22040, c, crouch]
-      - [0x01F227E0, .rodata, crouch]
-      - [0x01F22800, data, crouch]
-      - [0x01F22810, bss, crouch]
+      - [auto, c, crouch]
   - name: bskazeggass_header
     dir: overlays/bskazeggass
     type: bin
@@ -1640,15 +1632,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x01F22870
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F22870, c, eggass]
-      - [0x01F22B20, .rodata, eggass]
-      - [0x01F22B30, data, eggass]
-      - [0x01F22B40, bss, eggass]
+      - [auto, c, eggass]
   - name: bskazflamethrower_header
     dir: overlays/bskazflamethrower
     type: bin
@@ -1754,15 +1740,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x01F26410
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F26410, c, egghead]
-      - [0x01F266F0, .rodata, egghead]
-      - [0x01F26700, data, egghead]
-      - [0x01F26710, bss, egghead]
+      - [auto, c, egghead]
   - name: bskazjump_header
     dir: overlays/bskazjump
     type: bin
@@ -2622,15 +2602,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x01F4A110
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01F4A110, c, walk]
-      - [0x01F4B5F0, .rodata, walk]
-      - [0x01F4B630, data, walk]
-      - [0x01F4B680, bss, walk]
+      - [auto, c, walk]
   - name: bsfirstp_header
     dir: overlays/bsfirstp
     type: bin
@@ -4735,15 +4709,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x01FA16C0
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x01FA16C0, c, kids]
-      - [0x01FA17A0, .rodata, kids]
-      - [0x01FA17A0, data, kids]
-      - [0x01FA17B0, bss, kids]
+      - [auto, c, kids]
   - name: chmrsboggy_header
     dir: overlays/chmrsboggy
     type: bin
@@ -7389,15 +7357,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x02014F80
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x02014F80, c, billdrillcover]
-      - [0x02015290, .rodata, billdrillcover]
-      - [0x020152B0, data, billdrillcover]
-      - [0x02015350, bss, billdrillcover]
+      - [auto, c, billdrillcover]
   - name: chgobicommon_header
     dir: overlays/chgobicommon
     type: bin
@@ -8346,15 +8308,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x0204CB80
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x0204CB80, c, ticker]
-      - [0x0204D270, .rodata, ticker]
-      - [0x0204D3B0, data, ticker]
-      - [0x0204D500, bss, ticker]
+      - [auto, c, ticker]
   - name: chstadiumdoors_header
     dir: overlays/chstadiumdoors
     type: bin
@@ -9455,10 +9411,10 @@ segments:
     symbol_name_format: $VRAM_$SEG
     symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x020926C0, c, crackarwall]
-      - [0x020927B0, .rodata, crackarwall]
-      - [0x020927B0, data, crackarwall]
-      - [0x02092850, bss, crackarwall]
+      - [0x020926C0, c, crackarchwall]
+      - [0x020927B0, .rodata, crackarchwall]
+      - [0x020927B0, data, crackarchwall]
+      - [0x02092850, bss, crackarchwall]
   - name: chtntbox_header
     dir: overlays/chtntbox
     type: bin
@@ -9963,15 +9919,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x0209A230
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x0209A230, c, entrygrille]
-      - [0x0209A370, .rodata, entrygrille]
-      - [0x0209A370, data, entrygrille]
-      - [0x0209A410, bss, entrygrille]
+      - [auto, c, entrygrille]
   - name: chlavaentrydoor_header
     dir: overlays/chlavaentrydoor
     type: bin
@@ -13551,15 +13501,9 @@ segments:
     type: code
     vram: 0x80800000
     start: 0x02121E00
-    bss_size: 0x00000000
     exclusive_ram_id: overlay
-    symbol_name_format: $VRAM_$SEG
-    symbol_name_format_no_rom: $VRAM_$SEG
     subsegments: 
-      - [0x02121E00, c, dbstring]
-      - [0x02121F90, .rodata, dbstring]
-      - [0x02121F90, data, dbstring]
-      - [0x02121F90, bss, dbstring]
+      - [auto, c, dbstring]
   - name: gldialog_header
     dir: overlays/gldialog
     type: bin

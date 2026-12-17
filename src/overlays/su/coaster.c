@@ -4,7 +4,7 @@
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/su/coaster/sucoaster_entrypoint_1.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/su/coaster/sucoaster_entrypoint_2.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/overlays/su/coaster/sucoaster_update.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/su/coaster/func_8080027C_sucoaster.s")
 
@@ -49,12 +49,12 @@ void sucoaster_entrypoint_18(s32 arg0)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/su/coaster/sucoaster_entrypoint_19.s")
 
-void sucoaster_entrypoint_20()
+void sucoaster_entrypoint_20(Actor* actor, GraphicsBuffers* buf)
 {
-    func_80101870();
+	func_80101870(actor, buf);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/su/coaster/sucoaster_entrypoint_21.s")
+#pragma GLOBAL_ASM("asm/nonmatchings/overlays/su/coaster/sucoaster_eventHandler.s")
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/su/coaster/sucoaster_entrypoint_22.s")
 

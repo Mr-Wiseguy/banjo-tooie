@@ -49,7 +49,7 @@ void func_80800198_bsmumswim(PlayerState *self) {
 }
 
 void bsmumswim_entrypoint_0(PlayerState *self) {
-    func_8009BC34(self);
+    baphysics_reset_terminal_and_grav(self);
     func_800961AC(self, 1);
     _bsmum_entrypoint_1(self);
 }
@@ -74,7 +74,7 @@ void bsmumswim_entrypoint_1(PlayerState *self) {
     anctrl_start(anim_ctrl);
     self->unk16C = ml_map_f(sp28, 40.0f, 1000.0f, -300.0f, -1200.0f);
     baphysics_set_vertical_velocity(self, self->unk16C);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORNE);
 }
 
 void bsmumswim_entrypoint_2(PlayerState *self) {

@@ -48,7 +48,7 @@ typedef struct {
 extern unkD_80807DFC_GAMESELECT D_80807DFC_chgameselect[];
 
 void func_80801658_chgameselect(s32, s32);
-s32 func_80800D3C_chgameselect(Unk80132ED0*);
+s32 func_80800D3C_chgameselect(ActorMarker*);
 s32 func_80801338_chgameselect(Actor*, s32);
 s32 func_808013C8_chgameselect(Actor*, s32);
 s32 func_808014F0_chgameselect(Actor*, u8*);
@@ -69,7 +69,7 @@ void func_8080000C_chgameselect(Actor* arg0) {
     u32 var_s0;
 
     func_80016BDC(4);
-    temp_s0 = func_800D395C();
+    temp_s0 = game_isReplayMinigame();
     _gcfrontend_entrypoint_0();
     if (func_800AA0B8() != 0)
     {
@@ -154,24 +154,24 @@ s32 func_80800228_chgameselect(Actor* arg0, s32 arg1, s32 arg2)
             switch (arg2)
             {
             default:
-                arg0->unk3C = temp_v0->unk0;
+                arg0->unk3C = temp_v0->marker;
                 break;
             case 0x4AB:
-                arg0->actorData[4] = (u32)temp_v0->unk0;
+                arg0->actorData[4] = (u32)temp_v0->marker;
                 temp_v0->scale = arg0->scale;
                 break;
             case 0x4AA:
-                arg0->actorData[5] = (u32)temp_v0->unk0;
+                arg0->actorData[5] = (u32)temp_v0->marker;
                 break;
             case 0x4A9:
-                arg0->actorData[3] = (u32)temp_v0->unk0;
+                arg0->actorData[3] = (u32)temp_v0->marker;
                 temp_v0->unk64_20 = 1;
                 break;
             case 0x4AC:
-                arg0->actorData[6] = (u32)temp_v0->unk0;
+                arg0->actorData[6] = (u32)temp_v0->marker;
                 break;
             case 0x1E8:
-                arg0->actorData[7] = (u32)temp_v0->unk0;
+                arg0->actorData[7] = (u32)temp_v0->marker;
                 break;
             }
         }
@@ -181,7 +181,7 @@ s32 func_80800228_chgameselect(Actor* arg0, s32 arg1, s32 arg2)
             temp_v0->unk79_4 = arg2;
             func_808020CC_chgameselect(temp_v0, func_80803D60_chgameselect(arg2));
         }
-        temp_v0->unk3C = arg0->unk0;
+        temp_v0->unk3C = arg0->marker;
         break;
     }
     case 0xA:
@@ -311,11 +311,11 @@ void func_80800E24_chgameselect(Actor* arg0)
         {
             if (func_80016B30(0U, 1U) == 1)
             {
-                func_8010114C(arg0->unk3C, 8, arg0->unk79_4);
+                event_sendToActorByMarker(arg0->unk3C, 8, arg0->unk79_4);
             }
             else if (func_80016B30(0U, 0U) == 1)
             {
-                func_8010114C(arg0->unk3C, 7, arg0->unk79_4);
+                event_sendToActorByMarker(arg0->unk3C, 7, arg0->unk79_4);
             }
         }
         if (((arg0->unk6C_0) == 1) && (arg0->unk7C_12))
@@ -446,9 +446,9 @@ void func_808027D4_chgameselect(s32 arg0)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/gameselect/func_80802AD4_chgameselect.s")
 
-void func_80802BE8_chgameselect(Unk80132ED0* arg0)
+void func_80802BE8_chgameselect(ActorMarker* arg0)
 {
-    func_808029D8_chgameselect(func_80106790(arg0));
+    func_808029D8_chgameselect(actorList_getFromMarker(arg0));
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/gameselect/func_80802C10_chgameselect.s")
@@ -557,27 +557,27 @@ void func_80803718_chgameselect()
 
 void func_80803C60_chgameselect()
 {
-    func_800FC660(0xF);
+    soundEffect_play(0xF);
 }
 
 void func_80803C80_chgameselect()
 {
-    func_800FC660(0xE);
+    soundEffect_play(0xE);
 }
 
 void func_80803CA0_chgameselect()
 {
-    func_800FC660(0x10);
+    soundEffect_play(0x10);
 }
 
 void func_80803CC0_chgameselect()
 {
-    func_800FC660(0x96);
+    soundEffect_play(0x96);
 }
 
 void func_80803CE0_chgameselect()
 {
-    func_800FC660(0x97);
+    soundEffect_play(0x97);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/gameselect/func_80803D00_chgameselect.s")

@@ -20,10 +20,10 @@
 #include "core2/1E79FD0.h"
 #include "core2/1EA0690.h"
 #include "core2/1ECA640.h"
-
-extern void _bskazeggass_entrypoint_0(PlayerState *self);
-extern void _bskazeggass_entrypoint_1(PlayerState *self);
-extern void _bskazeggass_entrypoint_2(PlayerState *self);
-extern s32 _bskazeggass_entrypoint_3(s32 idx);
+#include "bs.h"
+extern void _bskazeggass_init(PlayerState *self);
+extern void _bskazeggass_update(PlayerState *self);
+extern void _bskazeggass_end(PlayerState *self);
+BsScript _bskazeggass_entrypoint_3(BsScriptType);
 
 #endif // __BS_KAZ_EGGASS_H__

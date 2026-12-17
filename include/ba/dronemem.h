@@ -5,6 +5,7 @@
 #include <ultra64.h>
 #include "common.h"
 #include "ba/playerstate.h"
+#include "core1/heap.h"
 
 // badronemem_entrypoint_0
 // badronemem_entrypoint_1

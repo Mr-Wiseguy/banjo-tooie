@@ -464,7 +464,10 @@ dlabel D_80135450
     /* 80135450 */ .space 0x1C
 
 dlabel D_8013546C
-    /* 8013546C */ .space 0x17
+    /* 8013546C */ .space 0x4
+
+dlabel D_80135470
+    /* 80135470 */ .space 0x13
 
 dlabel D_80135483
     /* 80135483 */ .space 0x0D
@@ -508,16 +511,16 @@ dlabel D_801354FC
 dlabel D_801354FD
     /* 801354FD */ .space 0x03
 
-dlabel D_80135500
+dlabel soloBanjoSpawn
     /* 80135500 */ .space 0x0C
 
 dlabel D_8013550C
     /* 8013550C */ .space 0x04
 
-dlabel D_80135510
+dlabel soloKazooieSpawn
     /* 80135510 */ .space 0x0C
 
-dlabel D_8013551C
+dlabel splitUpMap
     /* 8013551C */ .space 0x04
 
 dlabel D_80135520

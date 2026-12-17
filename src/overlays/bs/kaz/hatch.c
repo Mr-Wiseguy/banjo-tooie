@@ -44,9 +44,9 @@ void func_80800108_bskazhatch(PlayerState* self)
             if (self->unk160.object == 0)
             {
                 self->unk160.object = func_80099A4C(self);
-                if (func_8010114C(self->unk160.object, 0xA0, 0) <= 0)
+                if (event_sendToActorByMarker(self->unk160.object, 0xA0, 0) <= 0)
                 {
-                    func_800FC660(0xE);
+                    soundEffect_play(0xE);
                 }
                 baphysics_set_type(self, BA_PHYSICS_7_FREEZE);
             }
@@ -58,7 +58,7 @@ void func_80800108_bskazhatch(PlayerState* self)
     }
 }
 BanjoStateId func_808001E4_bskazhatch(PlayerState *self) {
-    if (func_8008E124(self) != 0) {
+    if (bs_isUncontrolled(self) != 0) {
         return _badata_entrypoint_32(self);
     }
     return BS_STATE_BB;
@@ -84,7 +84,7 @@ void func_80800220_bskazhatch(PlayerState *self) {
             }
 
             if (baanim_isAt(self, 0.46) != 0) {
-                if ((self->unk160.object != 0) && (func_8010114C(self->unk160.object, 0xA0, 1) <= 0)) {
+                if ((self->unk160.object != 0) && (event_sendToActorByMarker(self->unk160.object, 0xA0, 1) <= 0)) {
                     func_80800000_bskazhatch(self, 2);
                 } else {
                     func_80800000_bskazhatch(self, 3);
@@ -98,7 +98,7 @@ void func_80800220_bskazhatch(PlayerState *self) {
             }
             if (baanim_isStopped(self) != 0) {
                 baphysics_set_type(self, BA_PHYSICS_2_NORMAL);
-                if (func_8010114C(self->unk160.object, 0x18, self->unk184) > 0) {
+                if (event_sendToActorByMarker(self->unk160.object, 0x18, self->unk184) > 0) {
                     return;
                 }
                 next_state = func_808001E4_bskazhatch(self);

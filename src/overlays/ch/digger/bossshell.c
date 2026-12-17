@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ch/digger/bossshell.h"
 
 extern ActorData D_80800560_chdiggerbossshell;
 ActorData* chdiggerbossshell_entrypoint_0()

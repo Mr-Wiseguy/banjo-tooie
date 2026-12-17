@@ -16,7 +16,7 @@ typedef struct {
     u8 unk39_0 : 1;
     s16 unk3A;
 } EggNormalData;
-void func_80800164_chegggrenade(Actor* arg0);
+void cheggGrenade_update(Actor* arg0);
 ActorData D_80800450_chegggrenade =
 {
     /*0x0*/ 0x26F,
@@ -24,7 +24,7 @@ ActorData D_80800450_chegggrenade =
     /*0x4*/ 0x9C2,
     /*0x6*/ 0x1,
     /*0x8*/ 0,
-    /*0xC*/ func_80800164_chegggrenade,
+    /*0xC*/ cheggGrenade_update,
     /*0x10*/ func_80105834,
     /*0x14*/ _subaddiedraw25d_entrypoint_2,
     /*0x18*/ 0x0000,
@@ -67,18 +67,18 @@ void func_80800000_chegggrenade(Actor* arg0)
     }
 }
 
-void chegggrenade_entrypoint_0(Unk80132ED0* arg0)
+void chegggrenade_entrypoint_0(ActorMarker* arg0)
 {
     Actor* temp_v0;
     s32 pad;
     s32 sp1C;
-    temp_v0 = func_80106790(arg0);
+    temp_v0 = actorList_getFromMarker(arg0);
     sp1C = ((EggNormalData*)actor_getAdditionalMem(temp_v0, 0U))->unk3A;
     _cheggsplode_entrypoint_1(&temp_v0, sp1C, _gcegg_entrypoint_0((u32)arg0->unk24_22));
     _suegg_entrypoint_4(temp_v0, 0);
 }
 
-void func_80800164_chegggrenade(Actor* arg0)
+void cheggGrenade_update(Actor* arg0)
 {
     EggNormalData* sp2C;
 
@@ -132,7 +132,7 @@ void func_80800164_chegggrenade(Actor* arg0)
     }
     if (sp2C->unk39_7 && !sp2C->unk39_6)
     {
-        _chbaddiesetup_entrypoint_1(&_chegggrenade_entrypoint_0, arg0->unk0);
+        _chbaddiesetup_entrypoint_1(&_chegggrenade_entrypoint_0, arg0->marker);
     }
 }
 

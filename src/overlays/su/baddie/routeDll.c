@@ -1,4 +1,4 @@
-#include "common.h"
+#include "su/baddierouteDll.h"
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/su/baddie/routeDll/func_80800000_subaddierouteDll.s")
 

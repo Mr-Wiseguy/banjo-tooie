@@ -16,5 +16,7 @@
 #include "core2/1ED8C80.h"
 #include "core2/1EDED00.h"
 #include "core2/1EE1510.h"
+void _cheggice_entrypoint_1(f32*, f32*, f32*, s32);
+void _cheggice_entrypoint_2(f32*, f32*, f32*, s32);
 
 #endif

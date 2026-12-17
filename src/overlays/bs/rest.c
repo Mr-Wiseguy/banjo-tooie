@@ -22,7 +22,7 @@ static void func_80800080_bsrest(PlayerState *self) {
     PlayerState *sp18;
 
     sp18 = func_800A4CA8(self);
-    if (func_8009CC68(self) == 4) {
+    if (bs_getControlState(self) == 4) {
         baflag_set(self, BA_FLAG_18);
         func_80110BF0(sp18);
         func_800F3BD0(self, 5, sp1C);
@@ -38,7 +38,7 @@ static void func_808000E4_bsrest(PlayerState *self) {
     f32 sp24[3];
 
     sp54 = func_800A4CA8(self);
-    if ((func_8009CC68(self) == 4) && (baflag_isFalse(self, BA_FLAG_18) == 0)) {
+    if ((bs_getControlState(self) == 4) && (baflag_isFalse(self, BA_FLAG_18) == 0)) {
         func_800F3BD0(self, 5, sp24);
         _ncba1p_entrypoint_6(sp54, sp24);
         func_800F3BD0(self, 5, sp3C);
@@ -53,7 +53,7 @@ void bsrest_entrypoint_0(PlayerState *self) {
     f32 sp30[3];
     f32 sp24[3];
 
-    if (func_8009CC68(self) != 0) {
+    if (bs_getControlState(self) != 0) {
         player_getCoords(self, sp30);
         if (func_8009CC18(self, sp24) == 0) {
             func_801160DC(func_800A4CA8(self), 0);
@@ -110,18 +110,18 @@ static s32 func_8080032C_bsrest(PlayerState *self) {
             if (baanim_isStopped(self) != 0) {
                 if (func_8008B28C(animCtrl) != 0) {
                     baanim_playForDuration_loopSmooth(self, ASSET_50_ANIM_BSREST_UNKNOWN, 11.4f);
-                } else if (func_8009CC68(self) == 0) {
+                } else if (bs_getControlState(self) == 0) {
                     sp20 = 1;
                 }
             }
             break;
         case ASSET_50_ANIM_BSREST_UNKNOWN:
-            if (func_8009CC68(self) == 0) {
+            if (bs_getControlState(self) == 0) {
                 sp20 = 1;
             }
             break;
         default:
-            if (func_8009CC68(self) == 0) {
+            if (bs_getControlState(self) == 0) {
                 sp20 = 1;
             }
             break;
@@ -241,7 +241,7 @@ BanjoStateId bsrest_entrypoint_13(PlayerState *self) {
 }
 
 void bsrest_entrypoint_14(PlayerState *self) {
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
     func_8080003C_bsrest(self);
 }
@@ -250,7 +250,7 @@ void bsrest_entrypoint_15(PlayerState *self, s32 arg1) {
     f32 duration;
     enum asset_e assetId;
 
-    switch (func_8009CC68(self)) {
+    switch (bs_getControlState(self)) {
         case 1:
             _badata_entrypoint_9(self, &assetId, &duration);
             break;
@@ -296,7 +296,7 @@ s32 bsrest_entrypoint_19(PlayerState *self, s32 arg1) {
     }
 
     func_808000E4_bsrest(self);
-    if (func_8009CC68(self) == 0) {
+    if (bs_getControlState(self) == 0) {
         return 1;
     }
 

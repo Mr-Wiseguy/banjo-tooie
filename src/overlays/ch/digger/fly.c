@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ch/digger/fly.h"
 
 extern ActorData D_808000F8_chdiggerfly;
 ActorData* chdiggerfly_entrypoint_0()

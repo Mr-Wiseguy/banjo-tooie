@@ -21,10 +21,10 @@
 #include "core2/1E8F430.h"
 #include "core2/1ECA640.h"
 #include "core2/1ECB0F0.h"
+#include "core2/1ECD070.h"
 #include "core2/1ECD170.h"
 #include "player.h"
-
-extern s32 _bskazwingwhack_entrypoint_0(s32 idx);
-extern s32 _bskazwingwhack_entrypoint_1(s32 idx);
+extern BsScript _bskazwingwhack_entrypoint_0(BsScriptType);
+extern BsScript _bskazwingwhack_entrypoint_1(BsScriptType);
 
 #endif // __BS_KAZ_WINGWHACK__

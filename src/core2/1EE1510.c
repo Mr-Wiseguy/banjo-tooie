@@ -19,7 +19,7 @@ Actor* func_80107C2C(s32 coords[3], s32 arg1, ActorData* actorData, s32 arg3, Pr
     actor->scale = 1.0f;
     actor->unk54 = arg1;
     actor->unk6C_9 = actorData->unk2;
-    ((f32*)actor->actorData)[7] = 0/*.0f*/;
+    (actor->actorDataf)[7] = 0/*.0f*/;
     actor->unk74_0 = 0;
     actor->unk7A_14 = 1;
     actor->unk64_18 = 1;
@@ -37,24 +37,24 @@ Actor* func_80107C2C(s32 coords[3], s32 arg1, ActorData* actorData, s32 arg3, Pr
     func_80100074(actor, 1U, actorData->unk32);
     if (actorData->Model == 0xFFFF)
     {
-        actor->unk0 = func_800EBED4(coords, 1, actorData->unk0, (actorData->unk24w & 0x400) ? 1 : 0);
+        actor->marker = func_800EBED4(coords, 1, actorData->unk0, (actorData->unk24w & 0x400) ? 1 : 0);
     }
     else
     {
-        actor->unk0 = func_800EBED4(coords, func_800D738C(actorData->Model) == 7 ? 0 : 1, actorData->unk0, (actorData->unk24w & 0x400) ? 1 : 0);
+        actor->marker = func_800EBED4(coords, func_800D738C(actorData->Model) == 7 ? 0 : 1, actorData->unk0, (actorData->unk24w & 0x400) ? 1 : 0);
     }
-    actor->unk0->unk18_16 = 1;
+    actor->marker->unk18_16 = 1;
     if (actorData->unk2C_func != NULL)
     {
-        actor->unk0->unk8 = actorData->unk2C_func;
+        actor->marker->unk8 = actorData->unk2C_func;
     }
     else
     {
-        actor->unk0->unk8 = func_80107C20;
+        actor->marker->unk8 = func_80107C20;
     }
-    func_800EC340(actor->unk0, sp38);
-    func_800EC360(actor->unk0, actorData->Model);
-    func_800EC368(actor->unk0, actorData->unk22);
+    func_800EC340(actor->marker, sp38);
+    func_800EC360(actor->marker, actorData->Model);
+    func_800EC368(actor->marker, actorData->unk22);
     actor->unk74_16 = 1;
     actor->unk74_19 = ((u16*)actor)[0x74 / 2];
     if (func_80102FA0(actorData, 1) != 0) {
@@ -85,7 +85,7 @@ Actor* func_80107C2C(s32 coords[3], s32 arg1, ActorData* actorData, s32 arg3, Pr
         actor->unk70_18 = 1;
     }
     if (func_80102FA0(actorData, 0x80000002) != 0) {
-        actor->unk0->unk28_9 = 0;
+        actor->marker->unk28_9 = 0;
     }
     if (func_80102FA0(actorData, 0x80000004) != 0) {
         actor->unk64_31 = 1;

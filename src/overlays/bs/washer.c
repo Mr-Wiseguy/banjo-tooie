@@ -46,11 +46,11 @@ void func_808000BC_bswasher(PlayerState* self) {
 }
 
 void func_808000F0_bswasher(PlayerState* self) {
-    if (func_8009E74C(self, 0x15) == 0) {
+    if (bs_matchesNextStateType(self, BS_STATETYPE_15_WASHER) == 0) {
         func_800947EC(self, 1, 0);
-        func_8009BF5C(self, 0.0f);
+        bapitch_setIdeal(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
-        func_8009C000(self);
+        bapitch_resetAngularVelocity(self);
         baroll_resetAngularVelocity(self);
         bastick_popZone(self);
         func_80095A40(self);
@@ -64,9 +64,9 @@ void func_808000F0_bswasher(PlayerState* self) {
 }
 
 void func_808001A8_bswasher(PlayerState* self) {
-    if (func_8009E77C(self, 0x15) == 0) {
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_15_WASHER) == 0) {
         _bawasher_entrypoint_2(self);
-        func_8009BFE4(self, 1000.0f, 12.0f);
+        bapitch_setAngularVelocity(self, 1000.0f, 12.0f);
         baroll_setAngularVelocity(self, 1000.0f, 12.0f);
         bastick_pushZone(self);
         bastick_setZoneMax(self, 0, 0.12f);
@@ -99,7 +99,7 @@ void func_80800300_bswasher(PlayerState* self) {
     f32 temp_f0;
 
     sp2C = yaw_getIdeal(self);
-    _bawasher_entrypoint_4(self, func_800F1DCC(sp2C, yaw_get(self)));
+    _bawasher_entrypoint_4(self, ml_balancedNormalizeAngle_diff_f(sp2C, yaw_get(self)));
     temp_f0 = baphysics_get_horizontal_velocity(self);
     if (temp_f0 > 1.0f)
     {
@@ -251,7 +251,7 @@ s32 bswasher_entrypoint_2(s32 arg0)
 
 void func_808008BC_bswasher(PlayerState* self)
 {
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
     func_808000F0_bswasher(self);
 }
@@ -268,7 +268,7 @@ void func_808008F4_bswasher(PlayerState* self)
     anctrl_setDuration(temp_v0, 0.7f);
     anctrl_setPlaybackType(temp_v0, 3);
     anctrl_start(temp_v0);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORNE);
     func_808000BC_bswasher(self);
     self->unk15C.word = 0;
 }
@@ -283,7 +283,7 @@ void func_8080099C_bswasher(PlayerState* self)
     sp30 = baanim_getAnimCtrlPtr(self);
     func_8009D3A8(self, 0);
     func_80800000_bswasher(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     switch (self->unk15C.word)
     {
     case 2:
@@ -339,7 +339,7 @@ void func_80800B08_bswasher(PlayerState* self) {
     anctrl_setStart(temp_v0, 0.15f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORNE);
     func_808000BC_bswasher(self);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
@@ -362,7 +362,7 @@ void func_80800C70_bswasher(PlayerState* self) {
     nextState = BS_STATE_0_INVALID;
     sp30 = baanim_getAnimCtrlPtr(self);
     func_80800000_bswasher(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f)) {
         baphysics_reset_gravity(self);
     }
@@ -416,7 +416,7 @@ void func_80800C70_bswasher(PlayerState* self) {
 
 void func_80800E74_bswasher(PlayerState* self) {
     baphysics_reset_gravity(self);
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
     func_808000F0_bswasher(self);
 }
@@ -469,7 +469,7 @@ void func_8080100C_bswasher(PlayerState* self)
 void func_80801034_bswasher(PlayerState* self) {
     func_808001A8_bswasher(self);
     baanim_playForDuration_loopSmooth(self, 0x359, 1.0f);
-    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_WIDETURN);
     baanim_setDurationRange(self, 0.3f, 1.5f);
     func_8008C9F0(self, 30.0f, 900.0f, 0.7f, 0.3f);
     func_8008CA30(self, 1.0f);
@@ -496,7 +496,7 @@ void func_808010DC_bswasher(PlayerState* self) {
     if (bakey_pressed(self, BUTTON_Z) != 0) {
         nextState = 0x38;
     }
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         nextState = _badrone_entrypoint_25(self);
     }
     func_80800300_bswasher(self);
@@ -616,7 +616,7 @@ void func_808014C8_bswasher(PlayerState* self) {
     if ((baanim_isAt(self, 0.1487f) != 0) || (baanim_isAt(self, 0.2737f) != 0)) {
         func_8009DEC0(self, 0x4A1, 0.9f, 1.1f, 0xBB8, 0xFA0);
     }
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         nextState = _badrone_entrypoint_25(self);
     }
     if (func_8008DD04(self) != 0) {

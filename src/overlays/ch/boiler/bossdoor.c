@@ -6,7 +6,7 @@ ActorData* chboilerbossdoor_entrypoint_0()
     return &D_808000F0_chboilerbossdoor;
 }
 
-void func_8080000C_chboilerbossdoor(Actor* arg0)
+void chboilerbossdoor_init(Actor* arg0)
 {
     s32 pad;
     s32 var_v1;

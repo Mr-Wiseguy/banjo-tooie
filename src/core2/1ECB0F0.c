@@ -109,7 +109,7 @@ s32 func_800F1B78(f32* arg0, f32* arg1, f32 arg2, f32 arg3) {
     if (sp2C != 0)
     {
 
-        sp30 = func_800F1DCC(arg2, sp38);
+        sp30 = ml_balancedNormalizeAngle_diff_f(arg2, sp38);
         sp34 = mlAbsF(sp30);
         arg0[0] = ml_map_f(sp34, 0.0f, 180.0f, sp3C, -sp3C);
         if (sp34 < 90.0f)
@@ -128,7 +128,7 @@ s32 func_800F1B78(f32* arg0, f32* arg1, f32 arg2, f32 arg3) {
     return sp2C;
 }
 
-f32 func_800F1C98(f32* arg0, f32* arg1) {
+f32 func_800F1C98(f32 arg0[3], f32 arg1[3]) {
     f32 sp2C;
     f32 sp28;
     f32 sp1C[3];
@@ -160,9 +160,9 @@ f32 func_800F1CF0(f32* arg0, f32* arg1) {
     return 0.0f;
 }
 
-f32 func_800F1DCC(f32 arg0, f32 arg1)
+f32 ml_balancedNormalizeAngle_diff_f(f32 arg0, f32 arg1)
 {
-    return ml_absNormalizeAngle_f(arg0 - arg1);
+    return ml_balancedNormalizeAngle_f(arg0 - arg1);
 }
 
 f32 func_800F1DF4(f32* arg0, f32* arg1)
@@ -199,7 +199,7 @@ s32 func_800F1EA4(f32* arg0, f32* arg1)
 
 f32 func_800F1F0C(f32* arg0, f32* arg1, f32 arg2)
 {
-    return func_800F1DCC(func_800F1DF4(arg0, arg1), arg2);
+    return ml_balancedNormalizeAngle_diff_f(func_800F1DF4(arg0, arg1), arg2);
 }
 
 f32 func_800F1F38(f32 arg0, f32 arg1, f32 arg2)
@@ -212,7 +212,7 @@ f32 func_800F1F38(f32 arg0, f32 arg1, f32 arg2)
     {
         return arg1;
     }
-    var_f0 = func_800F1DCC(arg1, arg0);
+    var_f0 = ml_balancedNormalizeAngle_diff_f(arg1, arg0);
     if (var_f0 > 0.0f)
     {
         var_f2 = MIN(var_f0, arg2);
@@ -231,7 +231,7 @@ f32 func_800F1FF0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
     f32 sp1C;
     f32 temp_f0;
 
-    sp1C = func_800F1DCC(arg1, arg0) * arg2;
+    sp1C = ml_balancedNormalizeAngle_diff_f(arg1, arg0) * arg2;
     temp_f0 = mlAbsF(sp1C);
     if (temp_f0 < arg3)
     {
@@ -251,12 +251,12 @@ f32 func_800F1FF0(f32 arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4)
     return ml_normalizeAngle_f(arg0 + sp1C);
 }
 
-f32 func_800F2094(f32 arg0, f32 arg1)
+f32 ml_absBalancedNormalizeAngle_diff_f(f32 arg0, f32 arg1)
 {
-    return mlAbsF(func_800F1DCC(arg0, arg1));
+    return mlAbsF(ml_balancedNormalizeAngle_diff_f(arg0, arg1));
 }
 
 s32 func_800F20BC(f32 arg0, f32 arg1, f32 arg2)
 {
-    return func_800F2094(arg0, arg1) < arg2;
+    return ml_absBalancedNormalizeAngle_diff_f(arg0, arg1) < arg2;
 }

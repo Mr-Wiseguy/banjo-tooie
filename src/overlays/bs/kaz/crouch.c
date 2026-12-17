@@ -2,7 +2,7 @@
 
 #include "bs/kaz/crouch.h"
 
-extern s32 D_808007C0_bskazcrouch[];
+BsScript D_808007C0_bskazcrouch[] = { _bskazcrouch_end,_bskazcrouch_init,_bskazcrouch_update,func_80099B94 };
 
 void func_80800000_bskazcrouch(PlayerState *self) {
     baanim_playForDuration_loopSmooth(self, ASSET_28F_ANIM_BSKAZCROUCH_UNKNOWN, 0.5f);
@@ -53,7 +53,7 @@ BanjoStateId bskazcrouch_entrypoint_0(PlayerState* self, BanjoStateId arg1) {
     return arg1;
 }
 
-void bskazcrouch_entrypoint_1(PlayerState *self) {
+void bskazcrouch_init(PlayerState *self) {
     AnimCtrl* animCtrl;
     f32 unk0;
     f32 pad0;
@@ -85,7 +85,7 @@ void bskazcrouch_entrypoint_1(PlayerState *self) {
     baphysics_set_type(self, 3);
     _batimer_set(self, 0, 0.7f);
     _batimer_set(self, 1, 0.2f);
-    func_8009BB24(self, &unk1);
+    baphysics_get_velocity_vec3f(self, &unk1);
     unk3 = sqrtf((unk0 * unk0) + (unk1 * unk1));
     self->unk16C = unk3;
     if (unk3 > 140.0f) {
@@ -98,7 +98,7 @@ void bskazcrouch_entrypoint_1(PlayerState *self) {
 }
 
 
-void bskazcrouch_entrypoint_2(PlayerState* self)
+void bskazcrouch_update(PlayerState* self)
 {
 	BanjoStateId nextState;
 	f32 sp38;
@@ -125,7 +125,7 @@ void bskazcrouch_entrypoint_2(PlayerState* self)
 		yaw_setIdeal(self, yaw_get(self));
 	}
 	sp28 = yaw_getIdeal(self);
-	temp_f0 = mlAbsF(func_800F1DCC(sp28, yaw_get(self)));
+	temp_f0 = mlAbsF(ml_balancedNormalizeAngle_diff_f(sp28, yaw_get(self)));
 	switch (self->unk15C.word)
 	{
 	case 0:
@@ -192,7 +192,7 @@ void bskazcrouch_entrypoint_2(PlayerState* self)
 		}
 		break;
 	}
-	if (func_8008DF18(self) != 0)
+	if (bs_trotSlideTimerActive(self))
 	{
 		nextState = _badrone_entrypoint_25(self);
 	}
@@ -208,11 +208,11 @@ void bskazcrouch_entrypoint_2(PlayerState* self)
 	bs_setState(self, nextState);
 }
 
-void bskazcrouch_entrypoint_3(PlayerState *self) {
+void bskazcrouch_end(PlayerState *self) {
     _bskaz_entrypoint_2(self);
 }
 
 
-s32 bskazcrouch_entrypoint_4(s32 idx) {
+BsScript bskazcrouch_entrypoint_4(s32 idx) {
     return D_808007C0_bskazcrouch[idx];
 }

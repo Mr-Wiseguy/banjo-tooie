@@ -11,7 +11,7 @@
 #include "ba/shake.h"
 #include "ba/shoes.h"
 #include "ba/snowball.h"
-#include "ba/snowll.h"
+#include "ba/snowball.h"
 #include "ba/statetimer.h"
 #include "core2/1E66990.h"
 #include "core2/1E691A0.h"
@@ -52,18 +52,23 @@ f32 player_getSpeedModifier(PlayerState*);
 void func_800A3148(PlayerState*, f32*, f32*, f32*);
 TransformationId player_getTransformation(PlayerState *);
 s32 func_800A3280();
+f32 func_800A328C(PlayerState*);
 f32 func_800A3298(PlayerState *);
 void func_800A32C4(PlayerState *, f32[3]);
-Unk80132ED0* func_800A32F8(PlayerState*);
+s32 func_800A32EC(PlayerState*);
+ActorMarker* func_800A32F8(PlayerState*);
 s32 bs_isBKTogether(PlayerState*);
-f32 func_800A3378(PlayerState*);
+f32 bs_get_slope_tolerance(PlayerState*);
 f32 func_800A3394(PlayerState *);
 void func_800A33A0(PlayerState*, f32*);
 void func_800A33CC(PlayerState*, f32*);
 void player_setTransformation(PlayerState *, TransformationId);
 void func_800A34AC(PlayerState *, f32[3]);
 void func_800A34D8(PlayerState*, s32);
+void func_800A34E4(PlayerState*, s32);
 void func_800A3538(PlayerState*,s32);
+void func_800A3544(PlayerState*, s32);
+void func_800A380C(PlayerState*);
 void func_800A3820(PlayerState*);
 void func_800A38F0(PlayerState *, s32, s32);
 void func_800A3904(PlayerState *, s32);

@@ -11,7 +11,7 @@ typedef struct
 void func_808005EC_chdinofamilymother(Actor*, s32);
 void func_808008E4_chdinofamilymother(Actor*);
 void func_8080096C_chdinofamilymother(Actor*);
-void func_80801118_chdinofamilymother(Actor*, Unk80132ED0*, s32, s32);
+void func_80801118_chdinofamilymother(Actor*, ActorMarker*, s32, s32);
 void func_8080119C_chdinofamilymother(Actor*, s32, s32, s32);
 void func_80801228_chdinofamilymother(Actor*);
 extern unkDinoFamilyMother D_80801344_chdinofamilymother[];
@@ -39,7 +39,7 @@ void func_80800000_chdinofamilymother(Actor* arg0)
     }
     ml_vec3f_copy(arg0->actorData, arg0->position);
     arg0->actorData[7] = 0;
-    ((f32*)&arg0->actorData)[1] = 0.0f;
+    arg0->actorDataf[1] = 0.0f;
 }
 
 void func_808000A0_chdinofamilymother(Actor* arg0)
@@ -83,9 +83,9 @@ void func_808000A0_chdinofamilymother(Actor* arg0)
         }
         break;
     case 9:
-        if (_subaddiedialog_entrypoint_4((f32*)arg0->actorData, 0x4B0, 0) != 0)
+        if (_subaddiedialog_entrypoint_4(arg0->actorDataf, 0x4B0, 0) != 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17C6U, 0xCU, (f32*)arg0->actorData, 0x65U);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x17C6U, 0xCU, arg0->actorDataf, 0x65U);
         }
         break;
     }
@@ -107,14 +107,14 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
     case 2:
         if ((_subaddiefind_entrypoint_2(0x52D, 0) != NULL) || (_subaddiefind_entrypoint_2(0x291, 0) != NULL))
         {
-            func_80801118_chdinofamilymother(arg0, arg0->unk0, 0, 0x10);
+            func_80801118_chdinofamilymother(arg0, arg0->marker, 0, 0x10);
             if (character_getTransform(character_getActiveIndex()) == TRANSFORM_A_BANJO)
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x1815U, 0xCU, (f32*)arg0->actorData, 0x65U);
+                _subaddiedialog_entrypoint_11(arg0->marker, 0x1815U, 0xCU, arg0->actorDataf, 0x65U);
             }
             else
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0x17BCU, 0xCU, (f32*)arg0->actorData, 0x65U);
+                _subaddiedialog_entrypoint_11(arg0->marker, 0x17BCU, 0xCU, arg0->actorDataf, 0x65U);
             }
             event_sendToActorsOfType(0x291, 0x37, 0);
             break;
@@ -123,8 +123,8 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
         arg1 = 3;
         if (flag_getValue(FLAG_15F_UNK) == 0)
         {
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17BDU, 0xCU, (f32*)arg0->actorData, 0x65U);
-            func_80801118_chdinofamilymother(arg0, arg0->unk0, 2, 0x10);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x17BDU, 0xCU, arg0->actorDataf, 0x65U);
+            func_80801118_chdinofamilymother(arg0, arg0->marker, 2, 0x10);
             break;
         }
 
@@ -144,28 +144,28 @@ void func_808005EC_chdinofamilymother(Actor* arg0, s32 arg1)
                 sp2C = 0x1817;
                 break;
             }
-            _subaddiedialog_entrypoint_11(arg0->unk0, sp2C, 0xCU, (f32*)arg0->actorData, 0x65U);
-            func_80801118_chdinofamilymother(arg0, arg0->unk0, 4, 0x10);
+            _subaddiedialog_entrypoint_11(arg0->marker, sp2C, 0xCU, arg0->actorDataf, 0x65U);
+            func_80801118_chdinofamilymother(arg0, arg0->marker, 4, 0x10);
             break;
         }
     case 5:
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x17BFU, 0xCU, (f32*)arg0->actorData, 0x65U);
+        _subaddiedialog_entrypoint_11(arg0->marker, 0x17BFU, 0xCU, arg0->actorDataf, 0x65U);
         break;
     case 6:
-        _subaddiedialog_entrypoint_11(arg0->unk0, 0x17C1U, 0xCU, (f32*)arg0->actorData, 0x65U);
-        func_80801118_chdinofamilymother(arg0, arg0->unk0, 0x1D, 0x30);
+        _subaddiedialog_entrypoint_11(arg0->marker, 0x17C1U, 0xCU, arg0->actorDataf, 0x65U);
+        func_80801118_chdinofamilymother(arg0, arg0->marker, 0x1D, 0x30);
         break;
     case 7:
-        if (character_includedInTransformMask(character_getActiveIndex(), 0x1000) != 0)
+        if (character_includedInTransformMask(character_getActiveIndex(), ALLOW_MUMBO) != 0)
         {
-            collectable_spawnItem(TDL_SCROTTY, 1U, NULL, 1U, NULL);
-            func_80801118_chdinofamilymother(arg0, arg0->unk0, 9, 0x10);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x1818U, 0xCU, (f32*)arg0->actorData, 0x65U);
+            collectable_spawnItem(TDL_SCROTTY, TYPE_1_JIGGY, NULL, 1U, NULL);
+            func_80801118_chdinofamilymother(arg0, arg0->marker, 9, 0x10);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x1818U, 0xCU, arg0->actorDataf, 0x65U);
         }
         else
         {
-            func_800D0C78(0x2BU, 1U, 0U);
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x17C2U, 0xCU, (f32*)arg0->actorData, 0x65U);
+            collectable_setJiggySpawnedAndCollected(TDL_SCROTTY, TYPE_1_JIGGY, 0U);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x17C2U, 0xCU, arg0->actorDataf, 0x65U);
         }
         break;
     case 9:
@@ -282,12 +282,12 @@ void func_8080096C_chdinofamilymother(Actor* arg0)
     }
 }
 
-void func_80801118_chdinofamilymother(Actor* arg0, Unk80132ED0* arg1, s32 arg2, s32 arg3)
+void func_80801118_chdinofamilymother(Actor* arg0, ActorMarker* arg1, s32 arg2, s32 arg3)
 {
     switch (arg0->actorData[7])
     {
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 0x27U, arg3 | 0x10);
+        _capod_entrypoint_2(arg0->marker, 0x27U, arg3 | 0x10);
     case 1:
         arg0->actorData[7] = 2;
     case 2:
@@ -301,11 +301,11 @@ void func_8080119C_chdinofamilymother(Actor* arg0, s32 arg1, s32 arg2, s32 arg3)
     switch (arg0->actorData[7])
     {
     case 0:
-        _capod_entrypoint_2(arg0->unk0, 0x27U, arg3 | 0x10);
+        _capod_entrypoint_2(arg0->marker, 0x27U, arg3 | 0x10);
     case 2:
         _capod_entrypoint_8(1);
         arg0->actorData[7] = 1;
-        _gcdialogcamera_entrypoint_6(arg0->unk0);
+        _gcdialogcamera_entrypoint_6(arg0->marker);
         _gcdialogcamera_entrypoint_8();
     case 1:
         _capod_entrypoint_7(arg1, arg2);

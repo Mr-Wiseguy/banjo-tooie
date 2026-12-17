@@ -29,7 +29,7 @@ void func_80801F74_chhumba(Actor*);
 
 void func_80800000_chhumba(Actor* arg0, s32 arg1)
 {
-    _capod_entrypoint_2(arg0->unk0, 9U, arg1);
+    _capod_entrypoint_2(arg0->marker, 9U, arg1);
 }
 
 void func_80800028_chhumba(Actor* arg0, s32 arg1, s32 arg2)
@@ -41,7 +41,7 @@ void func_80800028_chhumba(Actor* arg0, s32 arg1, s32 arg2)
     case 3:
         _capod_entrypoint_8(1);
         arg0->unk74_7 = 2;
-        _gcdialogcamera_entrypoint_6(arg0->unk0);
+        _gcdialogcamera_entrypoint_6(arg0->marker);
         _gcdialogcamera_entrypoint_8();
         _capod_entrypoint_12(0);
     case 2:
@@ -50,7 +50,7 @@ void func_80800028_chhumba(Actor* arg0, s32 arg1, s32 arg2)
     }
 }
 
-void func_808000D4_chhumba(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0* arg3)
+void func_808000D4_chhumba(Actor* arg0, s32 arg1, s32 arg2, ActorMarker* arg3)
 {
     switch (arg0->unk74_7)
     {
@@ -65,7 +65,7 @@ void func_808000D4_chhumba(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0* arg3)
     }
 }
 
-void func_8080015C_chhumba(Actor* arg0, s32 arg1, s32 arg2, Unk80132ED0* arg3)
+void func_8080015C_chhumba(Actor* arg0, s32 arg1, s32 arg2, ActorMarker* arg3)
 {
     switch (arg0->unk74_7)
     {
@@ -121,7 +121,7 @@ void func_80800294_chhumba(Actor* arg0, s32 arg1)
 void func_80800338_chhumba(Actor* arg0, u32 arg1, u32 arg2)
 {
     arg2 |= 4;
-    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x40U);
+    _subaddiedialog_entrypoint_11(arg0->marker, arg1, arg2, arg0->position, 0x40U);
     arg0->unk74_30 = 1;
 }
 
@@ -183,7 +183,7 @@ s32 func_80800450_chhumba(Actor* arg0, s32 arg1, s32 arg2)
         ml_vec3f_copy(temp_v0->actorData, &sp20);
         func_8010D254(temp_v0->position);
         temp_v0->unk74_30 = 1;
-        arg0->unk3C = temp_v0->unk0;
+        arg0->unk3C = temp_v0->marker;
         func_80800E44_chhumba(arg0, 6);
         break;
     case EVENT_2E_ACTOR_DIALOG_ENDED:
@@ -232,7 +232,7 @@ s32 func_80800450_chhumba(Actor* arg0, s32 arg1, s32 arg2)
         break;
     case EVENT_1F_ACTOR_ONSCREEN:
         func_801015D0(arg0);
-        temp_v0_2 = func_80103CB8(arg0, func_801039E4(arg0->unk0));
+        temp_v0_2 = func_80103CB8(arg0, func_801039E4(arg0->marker));
         temp_v0_2->unk0 = 1;
         func_800DF744(3, 0);
         func_800DF744(5, 0);
@@ -299,9 +299,9 @@ s32 func_808008A0_chhumba(Actor* arg0)
 {
     f32 sp24[3];
     Actor* sp20;
-    sp20 = func_80106790(arg0->unk3C);
+    sp20 = actorList_getFromMarker(arg0->unk3C);
     func_80800238_chhumba(arg0, sp24);
-    if ((sp20->position[1] < (-202.5f * arg0->scale)) && (func_800F0064(sp20->position, (arg0->scale * 1550.0f), sp24) != 0)) {
+    if ((sp20->position[1] < (-202.5f * arg0->scale)) && (ml_vec3f_within_horizontal_distance(sp20->position, (arg0->scale * 1550.0f), sp24) != 0)) {
         return 1;
     }
     return 0;
@@ -372,7 +372,7 @@ void func_80800B40_chhumba(Actor* arg0)
     func_8008F8B0();
     func_8008F8D8(1);
     func_8008F938(1);
-    func_8008F904(func_8010D5DC, arg0->unk0);
+    func_8008F904(func_8010D5DC, arg0->marker);
     func_8008F9F8(&arg0->actorData[4], 200.0f);
 }
 
@@ -403,13 +403,13 @@ s32 func_80800C20_chhumba(s32 arg0)
 
 void func_80800C6C_chhumba(Actor* arg0) 
 {
-    s32 sp1C[3];
+    f32 sp1C[3];
     func_80800BA8_chhumba(arg0, sp1C);
     func_8008F8B0();
     func_8008F8D8(1);
     func_8008F938(1);
-    func_8008F904(func_8010D5DC, arg0->unk0);
-    func_8008F990((s32)&sp1C, 300.0f);
+    func_8008F904(func_8010D5DC, arg0->marker);
+    func_8008F990(sp1C, 300.0f);
 }
 
 void func_80800CC8_chhumba(Actor* arg0)
@@ -419,7 +419,7 @@ void func_80800CC8_chhumba(Actor* arg0)
 
 s32 func_80800D2C_chhumba(Actor* arg0)
 {
-    if (func_800DA9E4(FLAG_0E2_UNK, 1) == 0)
+    if (flag_getAndSetValue(FLAG_0E2_UNK, 1) == 0)
     {
         func_80800338_chhumba(arg0, 0x11B5, 0xF);
         return 1;
@@ -465,7 +465,7 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
         _fxsplash25d_entrypoint_0(sp34);
         _subaddieaudioquick_entrypoint_2(arg0, arg0->position, &D_80802590_chhumba);
         func_808007F8_chhumba(arg0);
-        func_800FC660(0xE);
+        soundEffect_play(0xE);
         func_80800338_chhumba(arg0, 0x11B4, 0xF);
         break;
     }
@@ -493,8 +493,8 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
     case 5:
         func_80800238_chhumba(arg0, sp24);
         func_80090768(sp24);
-        arg0->unk3C = func_8008FDEC();
-        temp = func_80106790(arg0->unk3C);
+        arg0->unk3C = activePlayer_getHeldMarker();
+        temp = actorList_getFromMarker(arg0->unk3C);
         ml_vec3f_copy((f32*)((Actor*)temp)->actorData, sp24);
         ((Actor*)temp)->unk74_30 = 1;
         func_808000D4_chhumba(arg0, 0xE, 9, arg0->unk3C);
@@ -519,7 +519,7 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
         return;
     case 11:
         func_80090658(0);
-        if (func_800DA9E4(func_80800414_chhumba(arg0), 1) == 0)
+        if (flag_getAndSetValue(func_80800414_chhumba(arg0), 1) == 0)
         {
             if (arg0->unk74_29) {
                 func_80090708(2);
@@ -556,7 +556,7 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
         return;
     case 16:
         func_80090658(0);
-        if (func_800DA9E4(FLAG_1D1_UNK, 1) == 0)
+        if (flag_getAndSetValue(FLAG_1D1_UNK, 1) == 0)
         {
             func_80800338_chhumba(arg0, 0x11B6, 0xF);
             return;
@@ -565,7 +565,7 @@ void func_80800E44_chhumba(Actor* arg0, u32 arg1)
         func_80800E44_chhumba(arg0, 7U);
         return;
     case 17:
-        if (func_800DA9E4(FLAG_505_UNK, 1) == 0)
+        if (flag_getAndSetValue(FLAG_505_UNK, 1) == 0)
         {
             func_80800B40_chhumba(arg0);
         }
@@ -586,11 +586,11 @@ void func_80801260_chhumba(Actor* arg0)
         sp34[index] = ((sp44[index] - sp34[index]) * 0.05f) + sp34[index];
     }
     func_800907C0(sp34);
-    func_8008FF40(sp34);
-    sp34[1] += func_800F1DCC(180.0f, sp34[1]) * 0.05f;
-    sp34[0] += func_800F1DCC(0.0f, sp34[0]) * 0.05f;
-    sp34[2] += func_800F1DCC(0.0f, sp34[2]) * 0.05f;
-    func_800906DC(sp34);
+    activePlayer_getRotation(sp34);
+    sp34[1] += ml_balancedNormalizeAngle_diff_f(180.0f, sp34[1]) * 0.05f;
+    sp34[0] += ml_balancedNormalizeAngle_diff_f(0.0f, sp34[0]) * 0.05f;
+    sp34[2] += ml_balancedNormalizeAngle_diff_f(0.0f, sp34[2]) * 0.05f;
+    activePlayer_setRotation(sp34);
 }
 
 void func_8080138C_chhumba(Actor* arg0)
@@ -639,7 +639,7 @@ void func_8080144C_chhumba(f32 arg0)
         ml_getdiff_vec3f(sp70, sp98, sp8C);
         if ((((sp70[0] * sp70[0]) + (sp70[2] * sp70[2])) < ((var_f20 + 25.0f) * (var_f20 + 25.0f))) && (sp98[1] < sp8C[1]) && (sp8C[1] <= sp80[1]))
         {
-            func_800F7F50(character_getActiveIndex(), sp98, sp80, var_f20, 2, 1);
+            character_startPoleClimb(character_getActiveIndex(), sp98, sp80, var_f20, 2, 1);
         }
     }
 }
@@ -651,7 +651,7 @@ void func_808015DC_chhumba(Actor* arg0)
     s32 var_a2;
     s32 var_a1;
 
-    _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->unk0, 0U);
+    _suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->marker, 0U);
     func_8080144C_chhumba(arg0->scale * 5.0f);
     if (func_800C0638() != 0)
     {
@@ -744,7 +744,7 @@ void func_808015DC_chhumba(Actor* arg0)
             }
             if (func_800902E4(arg0->position, 2500.0f, var_a2, &arg0) != 0)
             {
-                if ((func_8008FE14() == var_a2) && (func_80090818() != 0)) {
+                if ((activePlayer_getHeldProp() == var_a2) && (func_80090818() != 0)) {
                     func_80800E44_chhumba(arg0, 5);
                     return;
                 }
@@ -777,7 +777,7 @@ void func_808015DC_chhumba(Actor* arg0)
             }
             else if (func_800903D0(&HUMBA_DATA(arg0)->unk10) != 0)
             {
-                func_800904F4(0x89, arg0->unk0);
+                func_800904F4(0x89, arg0->marker);
                 func_80800E44_chhumba(arg0, 0xA);
             }
             func_80801260_chhumba(arg0);
@@ -798,7 +798,7 @@ void func_808015DC_chhumba(Actor* arg0)
             }
             else if (func_800903D0(&HUMBA_DATA(arg0)->unk10) != 0)
             {
-                func_800904F4(0x89, arg0->unk0);
+                func_800904F4(0x89, arg0->marker);
                 func_80800E44_chhumba(arg0, 0xF);
             }
             func_80801260_chhumba(arg0);
@@ -881,7 +881,7 @@ void func_80801DB0_chhumba(Actor* arg0, s32 arg1, s32 arg2)
             return;
         case 0x11B2:
             func_808001E4_chhumba(arg0);
-            ml_vec3f_copy((f32*)arg0->actorData, arg0->position);
+            ml_vec3f_copy(arg0->actorDataf, arg0->position);
             func_80800E44_chhumba(arg0, 1);
             return;
         case 0x11B1:
@@ -923,7 +923,7 @@ void func_80801F74_chhumba(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    _gspropctrl_entrypoint_11(sp24, (f32*)&arg0->actorData[4]);
+    _gspropctrl_entrypoint_11(sp24, &arg0->actorDataf[4]);
     arg0->unk6C_0 = func_8080071C_chhumba(arg0);
     _suexpression_entrypoint_7(arg0, 1U, 0x40U);
     _suexpression_entrypoint_12(actor_getAdditionalMem(arg0, 1U), 0.0f, 0.0f);
@@ -957,12 +957,12 @@ void func_80801F74_chhumba(Actor* arg0)
         func_80800E44_chhumba(arg0, 0x13);
         return;
     default:
-        if ((arg0->unk74_29) && (func_800DA9E4(FLAG_055_FTT_IoH_WumbasWigwam, 1) == 0))
+        if ((arg0->unk74_29) && (flag_getAndSetValue(FLAG_055_FTT_IoH_WumbasWigwam, 1) == 0))
         {
             func_80800E44_chhumba(arg0, 2);
             return;
         }
-        if (!(arg0->unk74_29) && (func_800DA9E4(FLAG_08F_FTT_WUMBA, 1) == 0))
+        if (!(arg0->unk74_29) && (flag_getAndSetValue(FLAG_08F_FTT_WUMBA, 1) == 0))
         {
             func_80800E44_chhumba(arg0, 2);
             return;

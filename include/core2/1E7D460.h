@@ -30,6 +30,7 @@ void func_800A3D78(PlayerState*, s32, s32);
 void func_800A3DB8(PlayerState*, s32, s32, s32, s32);
 void func_800A3EC8(PlayerState*, s32);
 void func_800A3F14(PlayerState*, s32);
+void func_800A4030(PlayerState*);
 void func_800A4074(PlayerState*, s32);
 void func_800A4160(PlayerState*);
 void func_800A4168(PlayerState*);
@@ -50,5 +51,12 @@ void func_800A4D6C(PlayerState*, f32, f32);
 void func_800A4DA4(PlayerState *, s32);
 void func_800A4DFC(PlayerState *, s32);
 void func_800A4E30(PlayerState *);
-
+void func_800A4E74(PlayerState*);
+void func_800A4E94(PlayerState*);
+void func_800A4EC8(PlayerState*);
+void func_800A4EFC(PlayerState*, f32);
+void func_800A5004(PlayerState*);
+void func_800A5044(PlayerState*);
+s32 func_800A5090(PlayerState*);
+void func_800A509C(PlayerState*);
 #endif // __CORE2_1E7D460_H__

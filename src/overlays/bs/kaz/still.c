@@ -109,7 +109,7 @@ BanjoStateId func_808001A4_bskazstill(PlayerState *self, BanjoStateId nextState)
     if (bainput_should_enter_first_person(self) != 0) {
         nextState = _badrone_entrypoint_24(self);
     }
-    if (func_8008DF18(self) != 0) {
+    if (bs_trotSlideTimerActive(self)) {
         nextState = _badrone_entrypoint_25(self);
     }
     if (player_inWater(self) != 0) {

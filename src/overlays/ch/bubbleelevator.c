@@ -114,7 +114,7 @@ void func_80800124_chbubbleelevator(Actor* arg0)
                 {
                     //Set the listened to flag and talk to player
                     flag_setValueTrue(FLAG2_6EA_BUBBLE_AS_BK_WARNING);
-                    _subaddiedialog_entrypoint_11(arg0->unk0, 0x1229, 3, arg0->position, 0x6F);
+                    _subaddiedialog_entrypoint_11(arg0->marker, 0x1229, 3, arg0->position, 0x6F);
                 }
                 sp44 = 1;
             }
@@ -185,9 +185,9 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
         func_800F7B9C(character_getActiveIndex(), 0x7C);
         func_800F8294(character_getActiveIndex(), arg0->position);
         ml_vec3f_assign_value(&sp2C, 0.0f, func_800F1DF4(arg0->position, ELEVATOR_DATA(arg0)->unk0), 0.0f);
-        func_800F832C(character_getActiveIndex(), &sp2C);
+        character_setRotation(character_getActiveIndex(), &sp2C);
         func_800F80E4(character_getActiveIndex(), 0);
-        _capod_entrypoint_13(arg0->unk0, arg0->unk0, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].unk0, 0x2001);
+        _capod_entrypoint_13(arg0->marker, arg0->marker, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].unk0, 0x2001);
         arg0->unk6C_0 = func_80015184();
         func_80015178(3);
         new_var2 = 0;
@@ -243,7 +243,7 @@ void func_808004DC_chbubbleelevator(Actor* arg0, s32 arg1)
         //Move Player to bubble position
         func_800F8294(character_getActiveIndex(), arg0->position);
         //Set Cutscene camera
-        _capod_entrypoint_13(arg0->unk0, arg0->unk0, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].unk1, 0x4001);
+        _capod_entrypoint_13(arg0->marker, arg0->marker, D_80800C20_chbubbleelevator[(u32) arg0->unk79_4].unk1, 0x4001);
         arg0->unk6C_0 = func_80015184();
         func_80015178(3);
         arg0->unk50 = 3.0f;
@@ -328,7 +328,7 @@ void func_80800A10_chbubbleelevator(Actor* arg0, s32 arg1) {
         sp58 = ml_map_f(arg0->unk50, 0.0f, 3.0f, 0.075f, 0.200000003f);
         ml_vec3f_copy(sp4C, arg0->position);
         sp4C[1] += 75.0f;
-        func_800E3980(sp40);
+        camera_getCoords(sp40);
         func_800F18FC(sp4C, sp40, sp38);
         func_800EEBF0(sp40, sp38, 75.0f);
         ml_vec3f_add(sp4C, sp40);

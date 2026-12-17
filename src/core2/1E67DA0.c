@@ -16,13 +16,13 @@ s32 *func_8008E4B8(PlayerState *self) {
     return self->unkC->unkC;
 }
 
-void func_8008E530(PlayerState* self, Unk80132ED0* arg1)
+void func_8008E530(PlayerState* self, ActorMarker* arg1)
 {
 	Actor* temp_v0;
 	s32 sp18;
 
 	if ((!(arg1->unk18_16) ||
-		((temp_v0 = func_80106790(arg1), !(temp_v0->unk64_17)) && (!(temp_v0->unk7A_3) ||
+		((temp_v0 = actorList_getFromMarker(arg1), !(temp_v0->unk64_17)) && (!(temp_v0->unk7A_3) ||
 			(_chbounce_entrypoint_10(temp_v0) == 0))))
 		&& ((sp18 = _glhittableDll_entrypoint_4(self->unkC->unk0, arg1), (func_800F424C(self) != 0)) ||
 			(_glhittableDll_entrypoint_2(sp18) == 0) ||
@@ -140,7 +140,7 @@ void func_8008E6F0(PlayerState* self)
 s32 func_8008E92C(PlayerState* arg0) {
 	return arg0->unkC->unk18;
 }
-Unk80132ED0* func_8008E938(PlayerState* arg0)
+ActorMarker* func_8008E938(PlayerState* arg0)
 {
 	return arg0->unkC->unk0;
 }

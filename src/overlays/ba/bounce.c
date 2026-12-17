@@ -51,7 +51,7 @@ void babounce_entrypoint_3(PlayerState *self) {
     baphysics_set_terminal_velocity(self, self->bounce->unk18);
     func_8008E95C(self);
     if (self->bounce->unk10 != 0) {
-        func_8010114C(self->bounce->unk10, 0xA1, 0);
+        event_sendToActorByMarker(self->bounce->unk10, 0xA1, 0);
         self->bounce->unk10 = 0;
     }
 }
@@ -64,8 +64,8 @@ void babounce_entrypoint_4(PlayerState *self, s32 arg1) {
     f32 sp38;
     s32 sp34;
 
-    self->bounce->unk14 = func_8009BADC(self);
-    self->bounce->unk18 = func_8009BAE8(self);
+    self->bounce->unk14 = baphysics_get_gravity(self);
+    self->bounce->unk18 = baphysics_get_terminal_velocity(self);
     self->bounce->unk10 = 0;
     self->bounce->unkD = arg1;
     switch (arg1) {
@@ -110,7 +110,7 @@ void babounce_entrypoint_4(PlayerState *self, s32 arg1) {
         self->bounce->unk1C = _bareact_entrypoint_5(self);
         func_8009FFD8(self, 1, 1, 2, 3);
         if (_bareact_entrypoint_2(self) == 2) {
-            baphysics_set_type(self, BA_PHYSICS_6_AIRBORN);
+            baphysics_set_type(self, BA_PHYSICS_6_AIRBORNE);
         }
     }
     baphysics_set_gravity(self, self->bounce->unk1C);
@@ -139,7 +139,7 @@ void babounce_entrypoint_6(PlayerState *self, AssetId asset_id, f32 arg2, f32 ar
     babounce_entrypoint_5(self, asset_id, arg2);
 }
 
-void babounce_entrypoint_7(PlayerState *self, Unk80132ED0* arg1) {
+void babounce_entrypoint_7(PlayerState *self, ActorMarker* arg1) {
     self->bounce->unk10 =  arg1;
 }
 
@@ -149,7 +149,7 @@ s32 babounce_entrypoint_8(PlayerState *self) {
     switch (self->bounce->unkC) {
         case 3:
             if (_batimer_decrement(self, 6)){
-                func_8009BB24(self, sp24);
+                baphysics_get_velocity_vec3f(self, sp24);
                 sp24[0] = 0.0f;
                 sp24[2] = 0.0f;
                 func_8009BA9C(self, sp24);

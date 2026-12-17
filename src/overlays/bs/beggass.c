@@ -1,19 +1,19 @@
 #include "bs/beggass.h"
 
 // bseggass_init
-void bsbeggass_entrypoint_0(PlayerState* arg0){
+void bsbeggass_init(PlayerState* arg0){
     baanim_playForDuration_once(arg0, ASSET_2B_ANIM_BSEGGASS, 1.0f);
     func_8009FFD8(arg0, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_3_LOCKED_ROTATION);
     yaw_setVelocityBounded(arg0, 350.0f, 14.0f);
     baphysics_set_target_horizontal_velocity(arg0, 0.0f);
     func_800A0CDC(arg0, 1);
     arg0->unk15C.word = arg0->unk160.word = 1;
-    arg0->unk164.word = func_80094510(arg0);
+    arg0->unk164.word = player_getCurrentEggType(arg0);
     bainput_enable(arg0, 5, 0);
 }
 
 // bseggass_update
-void bsbeggass_entrypoint_1(PlayerState* arg0) {
+void bsbeggass_update(PlayerState* arg0) {
     BanjoStateId next_state;
     AnimCtrl* plyr_mvmt;
     s32 has_eggs;
@@ -53,19 +53,19 @@ void bsbeggass_entrypoint_1(PlayerState* arg0) {
 }
 
 // bseggass_end
-void bsbeggass_entrypoint_2(PlayerState* arg0){
+void bsbeggass_end(PlayerState* arg0){
     bainput_enable(arg0, 5, 1);
     baphysics_reset_gravity(arg0);
     func_800A0CDC(arg0, 0);
 }
 
-void* D_808002A0_bsbeggass[4] = {
-    _bsbeggass_entrypoint_2,
-    _bsbeggass_entrypoint_0,
-    _bsbeggass_entrypoint_1,
+BsScript D_808002A0_bsbeggass[4] = {
+    _bsbeggass_end,
+    _bsbeggass_init,
+    _bsbeggass_update,
     func_8009AB78
 };
 
-void* bsbeggass_entrypoint_3(s32 arg0) {
+BsScript bsbeggass_entrypoint_3(s32 arg0) {
     return D_808002A0_bsbeggass[arg0];
 }

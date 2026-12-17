@@ -37,11 +37,11 @@ void func_80800000_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 	switch (temp_v0->unk24)
 	{
 	case 0:
-		_capod_entrypoint_2(arg0->unk0, 0xAU, 0);
+		_capod_entrypoint_2(arg0->marker, 0xAU, 0);
 	case 1:
 		_capod_entrypoint_8(1);
 		temp_v0->unk24 = 2;
-		_gcdialogcamera_entrypoint_6(arg0->unk0);
+		_gcdialogcamera_entrypoint_6(arg0->marker);
 		_gcdialogcamera_entrypoint_8();
 	case 2:
 		_capod_entrypoint_7(arg1, arg2);
@@ -62,7 +62,7 @@ void func_8080009C_chnewmumbo(Actor* arg0) {
 void func_808000DC_chnewmumbo(Actor* arg0, u32 arg1, u32 arg2)
 {
 	arg0->unk74_30 = 1;
-	_subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x10U);
+	_subaddiedialog_entrypoint_11(arg0->marker, arg1, arg2, arg0->position, 0x10U);
 }
 
 GameFlag func_8080011C_chnewmumbo(void) {
@@ -127,7 +127,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			func_80800210_chnewmumbo((s32*)arg0);
 			return;
 		case 5:
-			func_8080073C_chnewmumbo(arg0, activePlayer_includedInTransformMask(1));
+			func_8080073C_chnewmumbo(arg0, activePlayer_includedInTransformMask(ALLOW_BK));
 			func_80800000_chnewmumbo(arg0, 2, 1);
 			return;
 		case 6:
@@ -139,7 +139,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			return;
 		case 7:
 			arg0->unk74_0 = 1;
-			if (func_800DA9E4(FLAG_07D_FTT_MUMBO, 1) == 0)
+			if (flag_getAndSetValue(FLAG_07D_FTT_MUMBO, 1) == 0)
 			{
 				func_808000DC_chnewmumbo(arg0, 0x11D6U, 7U);
 			}
@@ -170,7 +170,7 @@ void func_80800264_chnewmumbo(Actor* arg0, s32 arg1) {
 			func_800904C8(0x8D);
 			func_80090590(0x3C, arg0->position);
 			temp_v1->unk0 = 1;
-			if (func_800DA9E4(FLAG_429_FTT_MUMBO_USED, 1) == 0)
+			if (flag_getAndSetValue(FLAG_429_FTT_MUMBO_USED, 1) == 0)
 			{
 				func_80800000_chnewmumbo(arg0, 5, 1);
 				func_808000DC_chnewmumbo(arg0, 0x11E6U, 0xFU);
@@ -297,7 +297,7 @@ void func_808007FC_chnewmumbo(Actor* arg0, s32 arg1)
 	{
 		func_80101808(arg0, func_801017D0);
 		if ((temp_v0->unk1 != 0) && (arg0->unk7C_12)) {
-			func_800DBEFC(arg0->unk0->unk4, 0xB, temp_v0->unk4);
+			func_800DBEFC(arg0->marker->unk4, 0xB, temp_v0->unk4);
 		}
 	}
 }
@@ -370,7 +370,7 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 		func_8008FB10(arg0->position, arg0->scale * 150.0f, arg0->scale * -75.0f, arg0->scale * 100.0f);
 	}
 	func_8010D254(sp60);
-	_suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->unk0, 0U);
+	_suexpression_entrypoint_10(actor_getAdditionalMem(arg0, 1U), arg0->marker, 0U);
 	switch (arg0->unk70_10)
 	{
 	case 19:
@@ -502,16 +502,16 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 				sp5C->unk3 = 2U;
 				return;
 			case 2:
-				if ((arg0->unk7C_12) && (func_800902E4(arg0->position, 750.0f, 0x29F, &arg0) != 0) && (func_8008FE14() == 0x29F) && (func_80090818() != 0))
+				if ((arg0->unk7C_12) && (func_800902E4(arg0->position, 750.0f, 0x29F, &arg0) != 0) && (activePlayer_getHeldProp() == 0x29F) && (func_80090818() != 0))
 				{
-					arg0->unk3C = func_8008FDEC();
+					arg0->unk3C = activePlayer_getHeldMarker();
 					func_80090768(sp5C->unk4);
 					sp5C->unk3 = 3U;
 					return;
 				}
 				break;
 			case 3:
-				temp_v0_5 = func_80106790(arg0->unk3C);
+				temp_v0_5 = actorList_getFromMarker(arg0->unk3C);
 				ml_vec3f_copy((f32*)&temp_v0_5->actorData[0], sp5C->unk4);
 				temp_v0_5->unk74_30 = 1;
 				temp_v0_5->unk64_19 = 1;
@@ -586,7 +586,7 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 		}
 		break;
 	case 15:
-		if ((func_800EFED0(D_80801AFC_chnewmumbo, D_80801B08_chnewmumbo, sp60) != 0) && (func_80090248() != 0))
+		if ((ml_vec3f_within_bounds(D_80801AFC_chnewmumbo, D_80801B08_chnewmumbo, sp60) != 0) && (activePlayer_isStable() != 0))
 		{
 			func_8010D254(sp38);
 			func_800F7B9C(_character_findCharOfTransform(TRANSFORM_1_BK), 0x3DU);
@@ -598,7 +598,7 @@ void func_8080092C_chnewmumbo(Actor* arg0)
 		}
 		break;
 	case 16:
-		arg0->rotation[1] = ml_absNormalizeAngle_f(func_80090010());
+		arg0->rotation[1] = ml_balancedNormalizeAngle_f(activePlayer_getYaw());
 		arg0->rotation[0] = func_8008FEF0();
 		func_80800264_chnewmumbo(arg0, 9);
 		return;
@@ -667,12 +667,12 @@ void func_808014FC_chnewmumbo(Actor* arg0, s32 arg1, s32 arg2)
 		func_808000DC_chnewmumbo(arg0, 0x11D9U, 7U);
 		return;
 	case 0x11D9:                                    /* switch 1 */
-		ml_vec3f_copy((f32*)arg0->actorData, arg0->position);
+		ml_vec3f_copy(arg0->actorDataf, arg0->position);
 		func_808007B0_chnewmumbo(arg0);
 		func_80800264_chnewmumbo(arg0, 0xA);
 		return;
 	case 0x11DA:                                    /* switch 1 */
-		ml_vec3f_copy((f32*)arg0->actorData, arg0->position);
+		ml_vec3f_copy(arg0->actorDataf, arg0->position);
 		func_808007B0_chnewmumbo(arg0);
 		func_80800264_chnewmumbo(arg0, 0xA);
 		return;

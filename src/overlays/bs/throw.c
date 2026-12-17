@@ -26,7 +26,7 @@ void bsthrow_entrypoint_1(PlayerState* self) {
     f32 sp3C[3];
     f32 sp30[3];
     f32 sp2C;
-    s32 temp_v0;
+    ActorMarker* temp_v0;
     Actor* temp_v0_2;
 
     nextState = BS_STATE_0_INVALID;
@@ -43,7 +43,7 @@ void bsthrow_entrypoint_1(PlayerState* self) {
     if ((anctrl_isAt(sp48, 0.35f) != 0) && (temp_v0 != 0))
     {
         self->unk15C.word = 1;
-        temp_v0_2 = func_80106790((Unk80132ED0*)temp_v0);
+        temp_v0_2 = actorList_getFromMarker((ActorMarker*)temp_v0);
         temp_v0_2->unk64_22 = 1;
     }
     if (anctrl_isStopped(sp48) != 0)

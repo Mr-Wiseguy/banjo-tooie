@@ -2,9 +2,7 @@
 
 #include "bs/kaz/egghead.h"
 
-s32 D_808002F0_bskazegghead[];
-
-void bskazegghead_entrypoint_0(PlayerState *self) {
+void bskazegghead_init(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     baanim_playForDuration_once(self, 0x28D, 0.75f);
     func_8009FFD8(self, 1, 3, 1, 3);
@@ -13,12 +11,12 @@ void bskazegghead_entrypoint_0(PlayerState *self) {
     func_800A0CF4(self, 1);
     self->unk160.word = 1;
     self->unk15C.word = 1;
-    self->unk164.word = func_80094510(self);
+    self->unk164.word = player_getCurrentEggType(self);
     bainput_enable(self, 2, 0);
 }
 
 
-void bskazegghead_entrypoint_1(PlayerState *self) {
+void bskazegghead_update(PlayerState *self) {
     BanjoStateId next_state;
     AnimCtrl* sp28;
     s32 sp24;
@@ -62,13 +60,21 @@ void bskazegghead_entrypoint_1(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-void bskazegghead_entrypoint_2(PlayerState *self) {
-    bainput_enable(self, 2, 1);
+void bskazegghead_end(PlayerState *self) {
+    bainput_enable(self, BA_INPUT_2_ENTER_FIRST_PERSON, 1);
     baphysics_reset_gravity(self);
     func_800A0CF4(self, 0);
     _bskaz_entrypoint_2(self);
 }
 
-s32 bskazegghead_entrypoint_3(s32 idx) {
+BsScript D_808002F0_bskazegghead[] = 
+{
+    _bskazegghead_end,
+    _bskazegghead_init,
+    _bskazegghead_update,
+    func_80099B94
+};
+
+BsScript bskazegghead_entrypoint_3(s32 idx) {
     return D_808002F0_bskazegghead[idx];
 }

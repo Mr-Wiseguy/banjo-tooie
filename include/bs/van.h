@@ -51,5 +51,8 @@
 #include "core2/anctrl.h"
 #include "player.h"
 
+void _bsvan_entrypoint_0(PlayerState*);
+void _bsvan_entrypoint_1(PlayerState*);
+void _bsvan_entrypoint_3(PlayerState*);
 
 #endif // __BS_VAN__

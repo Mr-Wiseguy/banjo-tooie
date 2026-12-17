@@ -45,6 +45,7 @@ extern void _baduo_entrypoint_7(PlayerState *self, s32);
 void _baduo_entrypoint_8(PlayerState* self, f32* arg1);
 extern void _baduo_entrypoint_12(PlayerState *self);
 void _baduo_entrypoint_13(PlayerState*);
+void _baduo_entrypoint_16(PlayerState*);
 void _baduo_entrypoint_21(PlayerState*);
 
 #endif // __BA_DUO_H__

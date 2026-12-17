@@ -128,13 +128,13 @@ void ml_vec3f_getVecFromYaw(f32* dst, f32 yaw, f32 dist)
     dst[2] = ml_cos2f() * dist;
 }
 
-void func_800EEBF0(f32* dst, f32* arg1, f32 dist)
+void func_800EEBF0(f32 dst[3], f32 arg1[2], f32 dist)
 {
     ml_vec3f_clear(dst);
     ml_translateAngleDist_3D(dst, arg1[0], arg1[1], dist);
 }
 
-void func_800EEC30(f32* dst, f32 pitch, f32 yaw, f32 dist)
+void func_800EEC30(f32 dst[3], f32 pitch, f32 yaw, f32 dist)
 {
     ml_vec3f_clear(dst);
     ml_translateAngleDist_3D(dst, pitch, yaw, dist);
@@ -297,7 +297,7 @@ void ml_vec3f_subtract(f32 dst[3], f32 src[3]) {
     dst[2] -= src[2];
 }
 
-void ml_vec3f_getNormalized(f32* dst, f32* src)
+void ml_vec3f_getNormalized(f32 dst[3], f32 src[3])
 {
     f32 temp_f14;
 
@@ -318,7 +318,7 @@ void ml_vec3f_normalizeAngles_f(f32* arg0)
 }
 
 
-void func_800EF4E4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
+void func_800EF4E4(f32 arg0[3], f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
 {
     f32 cosf;
     f32 sinf;
@@ -334,7 +334,7 @@ void func_800EF4E4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5)
     arg0[2] = (sp24 * cosf) - (arg3 * sinf);
 }
 
-void func_800EF5A0(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
+void func_800EF5A0(f32 arg0[3], f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
 {
     f32 cosf;
     f32 pad;
@@ -358,7 +358,7 @@ void func_800EF5A0(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
     arg0[0] = temp_f14;
 }
 
-void func_800EF6A8(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
+void func_800EF6A8(f32 arg0[3], f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
 {
     f32 cosf;
     f32 sinf;
@@ -382,7 +382,7 @@ void func_800EF6A8(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
     arg0[0] = (f32)((temp_f2_2 * cosf) + (sp2C * sinf));
 }
 
-void func_800EF7B0(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
+void func_800EF7B0(f32 arg0[3], f32 arg1[3], f32 arg2, f32 arg3, f32 arg4)
 {
     f32 sinf;
     f32 cosf;
@@ -406,7 +406,7 @@ void func_800EF7B0(f32* arg0, f32* arg1, f32 arg2, f32 arg3, f32 arg4)
     arg0[0] = temp_fv1;
 }
 
-void func_800EF8BC(f32* arg0, f32* arg1, f32 arg2)
+void func_800EF8BC(f32 arg0[3], f32 arg1[3], f32 arg2)
 {
     f32 cosf;
     f32 sinf;
@@ -450,7 +450,7 @@ void func_800EF9A8(f32* arg0, f32* arg1, f32 arg2)
 
 
 //ml_getScaledVec3f
-void ml_getScaledVec3f(f32* dst, f32* src, f32 arg2)
+void ml_getScaledVec3f(f32 dst[3], f32 src[3], f32 arg2)
 {
     dst[0] = src[0] * arg2;
 	dst[1] = src[1] * arg2;
@@ -458,42 +458,43 @@ void ml_getScaledVec3f(f32* dst, f32* src, f32 arg2)
 }
 
 //ml_vec3f_assign_value
-void ml_vec3f_assign_value(f32* dst, f32 arg1, f32 arg2, f32 arg3)
+void ml_vec3f_assign_value(f32 dst[3], f32 arg1, f32 arg2, f32 arg3)
 {
 	dst[0] = arg1;
 	dst[1] = arg2;
 	dst[2] = arg3;
 }
 //ml_vec3s_assign_value
-void ml_vec3s_assign_value(s16* dst, s16 arg1, s16 arg2, s16 arg3)
+void ml_vec3s_assign_value(s16 dst[3], s16 arg1, s16 arg2, s16 arg3)
 {
 	dst[0] = arg1;
 	dst[1] = arg2;
 	dst[2] = arg3;
 }
 //ml_vec3i_assign_value
-void ml_vec3i_assign_value(s32* dst, s32 arg1, s32 arg2, s32 arg3)
+void ml_vec3i_assign_value(s32 dst[3], s32 arg1, s32 arg2, s32 arg3)
 {
 	dst[0] = arg1;
 	dst[1] = arg2;
 	dst[2] = arg3;
 }
 
-void func_800EFA98(f32* arg0, f32* arg1, f32 arg2)
+//ml_vec3f_getVectorOfMagnitude
+void ml_vec3f_getVectorOfMagnitude(f32 dst[3], f32 src[3], f32 newlength)
 {
-    f32 temp_f14;
+    f32 length_sq;
 
-    temp_f14 = arg1[0] * arg1[0] + arg1[1] * arg1[1] + arg1[2] * arg1[2];
-    if (temp_f14 != 0.0f)
+	length_sq = SQ(src[0])+ SQ(src[1]) + SQ(src[2]);
+    if (length_sq != 0.0f)
     {
-        ml_getScaledVec3f(arg0, arg1, arg2 / sqrtf(temp_f14));
+        ml_getScaledVec3f(dst, src, newlength / sqrtf(length_sq));
         return;
     }
-    ml_vec3f_copy(arg0, arg1);
+    ml_vec3f_copy(dst, src);
 }
 
 //ml_getdiff_vec3f
-void ml_getdiff_vec3f(f32* arg0, f32* arg1, f32* arg2)
+void ml_getdiff_vec3f(f32 arg0[3], f32 arg1[3], f32 arg2[3])
 {
     arg0[0] = arg1[0] - arg2[0];
     arg0[1] = arg1[1] - arg2[1];
@@ -501,14 +502,14 @@ void ml_getdiff_vec3f(f32* arg0, f32* arg1, f32* arg2)
 }
 
 //ml_getdiff_vec3i
-void ml_getdiff_vec3i(s32* arg0, s32* arg1, s32* arg2)
+void ml_getdiff_vec3i(s32 arg0[3], s32 arg1[3], s32 arg2[3])
 {
     arg0[0] = (arg1[0] - arg2[0]);
     arg0[1] = (arg1[1] - arg2[1]);
     arg0[2] = (arg1[2] - arg2[2]);
 }
 
-f32 func_800EFB8C(f32* arg0, f32* arg1)
+f32 ml_get_dist_horiz_vec3f(f32* arg0, f32* arg1)
 {
     f32 temp_f0;
     f32 temp_f2;
@@ -517,12 +518,12 @@ f32 func_800EFB8C(f32* arg0, f32* arg1)
     temp_f2 = arg0[2] - arg1[2];
     if ((temp_f0 != 0.0f) || (temp_f2 != 0.0f))
     {
-        return sqrtf((temp_f0 * temp_f0) + (temp_f2 * temp_f2));
+        return sqrtf(SQ(temp_f0) + SQ(temp_f2));
     }
     return 0.0f;
 }
 
-f32 func_800EFBFC(f32* arg0, f32* arg1) {
+f32 func_800EFBFC(f32 arg0[3], f32 arg1[3]) {
     f32 sp1C;
     f32 temp_f0;
     f32 var_f12;
@@ -540,7 +541,7 @@ f32 func_800EFBFC(f32* arg0, f32* arg1) {
     return (sp1C + temp_f0) - (var_f12 * 0.414213568f);
 }
 
-f32 func_800EFC7C(f32* arg0, f32* arg1)
+f32 ml_get_dist_sq_horiz_vec3f(f32* arg0, f32* arg1)
 {
     f32 temp_f12;
     f32 temp_f2;
@@ -549,12 +550,12 @@ f32 func_800EFC7C(f32* arg0, f32* arg1)
     temp_f12 = arg0[2] - arg1[2];
     if ((temp_f2 != 0.0f) || (temp_f12 != 0.0f))
     {
-        return (temp_f2 * temp_f2) + (temp_f12 * temp_f12);
+        return SQ(temp_f2) + SQ(temp_f12);
     }
     return 0;
 }
 
-void func_800EFCD8(f32* arg0, f32 arg1, f32 arg2)
+void func_800EFCD8(f32 arg0[3], f32 arg1, f32 arg2)
 {
     arg0[0] = ml_sin2f(arg1) * arg2;
     arg0[2] = ml_cos2f() * arg2;
@@ -575,7 +576,7 @@ void ml_vec3s_clear(s16 vec[3]) {
     vec[0] = vec[1] = vec[2] = 0;
 }
 
-void func_800EFD60(f32* arg0, f32* arg1, f32 arg2)
+void func_800EFD60(f32 arg0[3], f32 arg1[3], f32 arg2)
 {
     f32 sp1C;
     f32 temp_f0;
@@ -591,7 +592,7 @@ void func_800EFD60(f32* arg0, f32* arg1, f32 arg2)
     arg0[2] = (f32)((temp_f12 * sp1C) + (temp_f2 * temp_f0));
 }
 
-void func_800EFDE8(f32* arg0, f32* arg1, f32* arg2)
+void func_800EFDE8(f32 arg0[3], f32 arg1[3], f32 arg2[3])
 {
     f32 sp1C[3];
 

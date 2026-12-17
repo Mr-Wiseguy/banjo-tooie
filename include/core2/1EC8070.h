@@ -23,7 +23,7 @@ f32 ml_vec3f_dot_product(f32 a[3], f32 b[3]); // ml_vec3f_dot_product
 f32 ml_vec3f_distance(f32 a[3], f32 b[3]); // ml_vec3f_distance
 f32 ml_vec3f_distance_sq(f32 a[3], f32 b[3]); // ml_vec3f_distance_sq
 void ml_vec3f_getVecFromYaw(f32[3], f32, f32);
-void func_800EEBF0(f32*, f32*, f32);
+void func_800EEBF0(f32[3], f32[2], f32);
 void func_800EEC30(f32[3], f32, f32, f32);
 void func_800EEC70(f32*, f32, f32, f32);
 int ml_vec3f_is_equal(f32*, f32*);
@@ -40,21 +40,26 @@ void ml_vec3f_normalizeMagnitude(f32[3]);
 void ml_vec3f_apply_scale(f32 vec[3], f32 scale); // ml_vec3f_apply_scale
 void ml_vec3f_set_length(f32 vec[3], f32 target_length); // ml_vec3f_set_length
 void ml_vec3f_subtract(f32 dst[3], f32 src[3]); // ml_vec3f_subtract
-void ml_vec3f_getNormalized(f32*, f32*);
+void ml_vec3f_getNormalized(f32[3], f32[3]);
 void func_800EF4E4(f32[3], f32, f32, f32, f32, f32);
-void func_800EF5A0(f32*, f32*, f32, f32, f32);
-void func_800EF8BC(f32*, f32*, f32);
+void func_800EF5A0(f32[3], f32[3], f32, f32, f32);
+void func_800EF6A8(f32[3], f32[3], f32, f32, f32);
+void func_800EF8BC(f32[3], f32[3], f32);
 void func_800EF934(f32[3], f32[3], f32);
-void ml_getScaledVec3f(f32*, f32*, f32);
+void ml_getScaledVec3f(f32[3], f32[3], f32);
 void ml_vec3f_assign_value(f32[3], f32, f32, f32);
-void ml_vec3i_assign_value(s32*, s32, s32, s32);
-void func_800EFA98(f32[3], f32[3], f32);
-void ml_getdiff_vec3f(f32*, f32*, f32*);
-void ml_getdiff_vec3i(s32*, s32*, s32*);
-f32 func_800EFB8C(f32*, f32*);
-f32 func_800EFC7C(f32*, f32*);
+void ml_vec3s_assign_value(s16[3], s16, s16, s16);
+void ml_vec3i_assign_value(s32[3], s32, s32, s32);
+void ml_vec3f_getVectorOfMagnitude(f32[3], f32[3], f32);
+void ml_getdiff_vec3f(f32[3], f32[3], f32[3]);
+void ml_getdiff_vec3i(s32[3], s32[3], s32[3]);
+f32 ml_get_dist_horiz_vec3f(f32*, f32*);
+f32 func_800EFBFC(f32[3], f32[3]);
+f32 ml_get_dist_sq_horiz_vec3f(f32*, f32*);
 void func_800EFCD8(f32[3], f32, f32);
 void ml_vec3f_clear(f32 vec[3]); // ml_vec3f_clear
 void ml_vec3i_clear(s32 vec[3]); // ml_vec3i_clear
 void ml_vec3s_clear(s16 vec[3]); // ml_vec3s_clear
+void func_800EFD60(f32[3], f32[3], f32);
+void func_800EFDE8(f32[3], f32[3], f32[3]);
 #endif // __CORE2_1EC8070_H__

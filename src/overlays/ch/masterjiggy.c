@@ -15,14 +15,14 @@ ActorData* chmasterjiggy_entrypoint_0()
 void func_808001A8_chmasterjiggy(s32 arg0) 
 {
 }
-void func_808001B0_chmasterjiggy(s32 arg0)
+void func_808001B0_chmasterjiggy(Actor* arg0)
 {
     _sujiggy_entrypoint_8();
 }
 
 s32 func_808001D0_chmasterjiggy(Actor* arg0, s32 arg1)
 {
-   return _subaddiedialog_entrypoint_11(arg0->unk0, D_80801620_chmasterjiggy[arg1][0], D_80801620_chmasterjiggy[arg1][1], arg0->position, 0x97U);
+   return _subaddiedialog_entrypoint_11(arg0->marker, D_80801620_chmasterjiggy[arg1][0], D_80801620_chmasterjiggy[arg1][1], arg0->position, 0x97U);
 }
 
 void func_80800220_chmasterjiggy(Actor* arg0, s32 arg1)
@@ -35,16 +35,16 @@ void func_80800220_chmasterjiggy(Actor* arg0, s32 arg1)
     case 2:
         func_8008F8B0();
         func_8008F8D8(1);
-        func_8008F904(func_8010D5DC, (s32)arg0->unk0);
+        func_8008F904(func_8010D5DC, arg0->marker);
         func_8008F938(1);
-        func_8008F990((s32)&arg0->actorData[4], 500.0f);
-        _capod_entrypoint_13(arg0->unk0, NULL, 0x11U, 0x60U);
+        func_8008F990(&arg0->actorDataf[4], 500.0f);
+        _capod_entrypoint_13(arg0->marker, NULL, 0x11U, 0x60U);
         return;
     case 3:
         func_800C0658();
         func_8008F8B0();
-        func_8008F904(func_8010D5DC, (s32)arg0->unk0);
-        func_8008F9F8((f32*)arg0->actorData, 300.0f);
+        func_8008F904(func_8010D5DC, arg0->marker);
+        func_8008F9F8(arg0->actorDataf, 300.0f);
         func_8008F938(0);
         func_80090658(1);
         return;
@@ -55,7 +55,7 @@ void func_80800220_chmasterjiggy(Actor* arg0, s32 arg1)
         return;
     case 5:
         func_80108A30(0x4B1, &B_808017F0_chmasterjiggy, 0.0f, 0x32);
-        ((f32*)&arg0->actorData)[7] = 1.0f;
+        (arg0->actorDataf)[7] = 1.0f;
         return;
     case 9:
         func_80101EE4(arg0, 0.8f);
@@ -72,7 +72,7 @@ int func_80800374_chmasterjiggy(Actor* arg0)
     return sp1C[0] >= 1576.0f && activePlayer_getTransformation() == TRANSFORM_1_BK;
 }
 
-int func_808003D4_chmasterjiggy(s32 arg0)
+int func_808003D4_chmasterjiggy(Actor* arg0)
 {
     return func_80090080() && func_80016B30(0U, 1U) == 1;
 }
@@ -92,12 +92,12 @@ void func_80800414_chmasterjiggy(Actor* arg0)
     }
 }
 
-void func_8080047C_chmasterjiggy(s32 arg0)
+void func_8080047C_chmasterjiggy(Actor* arg0)
 {
     if ((func_800C0638() == 0) && (flag_getValue(FLAG5_D4E_UNK) == 0) && (_glcutDll_entrypoint_20() == 0))
     {
-        func_800D2498(0x10EU, func_800D035C(1), 0U);
-        func_800D2498(0x106U, _sujiggy_entrypoint_2(_sujiggy_entrypoint_0()), 0U);
+        func_800D2498(0x10EU, collectable_getCollected(TYPE_1_JIGGY), 0U);
+        func_800D2498(0x106U, _world_getJiggyRequirement(_sujiggy_entrypoint_0()), 0U);
     }
 }
 
@@ -121,23 +121,23 @@ void func_808004FC_chmasterjiggy(Actor* actor)
         }
         else
         {
-            func_80800414_chmasterjiggy((s32)actor);
+            func_80800414_chmasterjiggy(actor);
         }
-        func_8080047C_chmasterjiggy((s32)actor);
+        func_8080047C_chmasterjiggy(actor);
         return;
     case 2:
     case 3:
-        func_8080047C_chmasterjiggy((s32)actor);
+        func_8080047C_chmasterjiggy(actor);
         return;
     case 4:
         if ((func_800C0638() == 0) && (timer_reachedZero(&actor->unk58) != 0))
         {
-            func_808001B0_chmasterjiggy((s32)actor);
+            func_808001B0_chmasterjiggy(actor);
         }
-        func_8080047C_chmasterjiggy((s32)actor);
+        func_8080047C_chmasterjiggy(actor);
         return;
     case 5:
-        if (timer_reachedZero_dupe((f32*)&actor->actorData[7]) != 0)
+        if (timer_reachedZero_dupe(&actor->actorDataf[7]) != 0)
         {
             func_80800220_chmasterjiggy(actor, 6);
             return;
@@ -152,7 +152,7 @@ void func_808004FC_chmasterjiggy(Actor* actor)
         }
         break;
     case 8:
-        if ((func_80800374_chmasterjiggy((s32)actor) != 0) && (func_808003D4_chmasterjiggy((s32)actor) != 0))
+        if ((func_80800374_chmasterjiggy(actor) != 0) && (func_808003D4_chmasterjiggy(actor) != 0))
         {
             func_808001D0_chmasterjiggy(actor, 5);
         }
@@ -160,7 +160,7 @@ void func_808004FC_chmasterjiggy(Actor* actor)
         {
             func_808001D0_chmasterjiggy(actor, 2);
         }
-        func_8080047C_chmasterjiggy((s32)actor);
+        func_8080047C_chmasterjiggy(actor);
         return;
     case 9:
     case 10:
@@ -175,7 +175,7 @@ void func_808004FC_chmasterjiggy(Actor* actor)
 void func_80800704_chmasterjiggy(Actor* arg0, s32 arg1, s32 arg2)
 {
     _capod_entrypoint_14();
-    _capod_entrypoint_13(arg0->unk0, 0, arg2, 0x2030);
+    _capod_entrypoint_13(arg0->marker, 0, arg2, 0x2030);
 }
 
 void func_80800744_chmasterjiggy(Actor* arg0, s32 arg1, s32 arg2)
@@ -231,7 +231,7 @@ void func_8080095C_chmasterjiggy(Actor* actor)
 
 void func_80801448_chmasterjiggy(Actor* arg0)
 {
-    _glid_entrypoint_0(func_800BEA88(0), 1, &_chmasterjiggy_entrypoint_2, arg0->unk0);
+    _glid_entrypoint_0(func_800BEA88(0), 1, &_chmasterjiggy_entrypoint_2, arg0->marker);
 }
 
 #pragma GLOBAL_ASM("asm/nonmatchings/overlays/ch/masterjiggy/func_80801488_chmasterjiggy.s")

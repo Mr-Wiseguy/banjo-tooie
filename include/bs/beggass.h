@@ -22,9 +22,10 @@
 #include "core2/1EA0690.h"
 #include "core2/1ECA640.h"
 
-void bsbeggass_entrypoint_0(PlayerState* arg0);
-void bsbeggass_entrypoint_1(PlayerState* arg0);
-void bsbeggass_entrypoint_2(PlayerState* arg0);
-void* bsbeggass_entrypoint_3(s32 arg0);
+void bsbeggass_init(PlayerState* arg0);
+void bsbeggass_update(PlayerState* arg0);
+void bsbeggass_end(PlayerState* arg0);
+BsScript bsbeggass_entrypoint_3(s32 arg0);
+BsScript _bsbeggass_entrypoint_3(BsScriptType);
 
 #endif // __BS_BEGGASS__

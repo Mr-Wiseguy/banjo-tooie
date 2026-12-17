@@ -4,7 +4,7 @@
 #include "ba/playerstate.h"
 
 typedef enum {
-    BS_SCRIPT_TYPE_0,
+    BS_SCRIPT_TYPE_0_END,
     BS_SCRIPT_TYPE_1_INIT,
     BS_SCRIPT_TYPE_2_UPDATE,
     BS_SCRIPT_TYPE_3

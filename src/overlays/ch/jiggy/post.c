@@ -25,11 +25,11 @@ void func_80800014_chjiggypost(Actor* arg0, s32 arg1)
     {
         var_a2 = 0xF;
     }
-    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, var_a2, arg0->position, 0x97);
+    _subaddiedialog_entrypoint_11(arg0->marker, arg1, var_a2, arg0->position, 0x97);
     func_80101FDC(arg0, 2);
 }
 
-void func_80800068_chjiggypost(Actor* arg0)
+void chjiggypost_update(Actor* arg0)
 {
 
     s32 temp_a0;
@@ -37,12 +37,12 @@ void func_80800068_chjiggypost(Actor* arg0)
 
     if (func_800C0638() == 0)
     {
-        func_800D2498(0x10EU, func_800D035C(1), 0U);
+        func_800D2498(0x10EU, collectable_getCollected(TYPE_1_JIGGY), 0U);
         temp = _sujiggy_entrypoint_0();
         temp_a0 = (arg0->unk74_7) - 0x33;
         if (temp <= temp_a0)
         {
-            temp = _sujiggy_entrypoint_2(temp_a0) - func_800D035C(1);
+            temp = _world_getJiggyRequirement(temp_a0) - collectable_getCollected(TYPE_1_JIGGY);
             if (temp > 0)
             {
                 func_800D2498(0x106U, temp, 0U);
@@ -69,7 +69,7 @@ void func_80800068_chjiggypost(Actor* arg0)
             else
             {
 
-                if (_sujiggy_entrypoint_2(arg0->unk74_7 - 0x33) == 1)
+                if (_world_getJiggyRequirement(arg0->unk74_7 - 0x33) == 1)
                 {
                     temp = 0x1513;
                 }
@@ -93,7 +93,7 @@ void func_808001C4_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
     case 0x1514:
         if (flag_getValue(FLAG_35B_FTT_CS_JIGGYWIGGY) != 0)
         {
-            if (func_800D035C(1) >= _sujiggy_entrypoint_2(arg0->unk74_7 - 0x33))
+            if (collectable_getCollected(TYPE_1_JIGGY) >= _world_getJiggyRequirement(arg0->unk74_7 - 0x33))
             {
                 if (activePlayer_getTransformation() == TRANSFORM_1_BK)
                 {
@@ -130,7 +130,7 @@ void func_808001C4_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
 
 }
 
-s32 func_808002DC_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
+s32 chjiggypost_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     splitS32* split = (splitS32*)&arg2;
     switch (arg1)
@@ -141,7 +141,7 @@ s32 func_808002DC_chjiggypost(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_95_ACTOR_SPAWNED:
             break;
         case 0x30:
-            return _sujiggy_entrypoint_2(arg0->unk74_7 - 0x33);
+            return _world_getJiggyRequirement(arg0->unk74_7 - 0x33);
         case 0x52:
             _gcdialogcamera_entrypoint_3(D_808003C8_chjiggypost, arg0->scale);
             break;

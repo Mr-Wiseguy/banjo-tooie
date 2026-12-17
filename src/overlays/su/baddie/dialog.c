@@ -158,7 +158,7 @@ u32 subaddiedialog_entrypoint_7(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
             {
                 var_a2 |= 2;
             }
-            if (subaddiedialog_entrypoint_11(arg0->unk0, (u32)arg2->unkC, (u32)var_a2, arg1, (s16)((s32)arg2->unk10)) != 0)
+            if (subaddiedialog_entrypoint_11(arg0->marker, (u32)arg2->unkC, (u32)var_a2, arg1, (s16)((s32)arg2->unk10)) != 0)
             {
                 flag_setValueTrue(arg2->unkE);
                 if (arg0)
@@ -188,7 +188,7 @@ u32 subaddiedialog_entrypoint_7(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
                 {
                     var_a2 |= 3;
                 }
-                if (subaddiedialog_entrypoint_11(arg0->unk0, (u32)arg2->unkC, var_a2, arg1, (s16)((s32)arg2->unk10)) != 0)
+                if (subaddiedialog_entrypoint_11(arg0->marker, (u32)arg2->unkC, var_a2, arg1, (s16)((s32)arg2->unk10)) != 0)
                 {
                     var_a2 = arg2->unk18;
                     if (var_a2 != 0)
@@ -232,7 +232,7 @@ u32 subaddiedialog_entrypoint_7(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
         {
             var_a2 |= 2;
         }
-        if (subaddiedialog_entrypoint_11(arg0->unk0, (u32)arg2->unk4, var_a2, arg1, (s16)((s32)arg2->unk10)) != 0)
+        if (subaddiedialog_entrypoint_11(arg0->marker, (u32)arg2->unk4, var_a2, arg1, (s16)((s32)arg2->unk10)) != 0)
         {
             func_808013E4_subaddiedialog(arg0, sp34, (u32)arg2->unk0);
             var_a2 = arg2->unk18;
@@ -263,7 +263,7 @@ u32 subaddiedialog_entrypoint_7(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
         {
             var_a2 |= 3;
         }
-        if (subaddiedialog_entrypoint_11(arg0->unk0, (u32)arg2->unk6, (u32)var_a2, arg1, (s16)((s32)arg2->unk10)) != 0)
+        if (subaddiedialog_entrypoint_11(arg0->marker, (u32)arg2->unk6, (u32)var_a2, arg1, (s16)((s32)arg2->unk10)) != 0)
         {
             if (arg2->unk18)
             {
@@ -347,7 +347,7 @@ s32 subaddiedialog_entrypoint_8(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
             }
             temp_v0 = func_808010C8_subaddiedialog(arg0, sp48, 1);
             sp48 = temp_v0;
-            if (subaddiedialog_entrypoint_11(arg0->unk0, temp_v0, var_s0, arg1, arg2->unk6) != 0)
+            if (subaddiedialog_entrypoint_11(arg0->marker, temp_v0, var_s0, arg1, arg2->unk6) != 0)
             {
                 func_808013E4_subaddiedialog(arg0, sp3C, arg2->DialogFlag);
                 temp_v0 = arg2->unkE;
@@ -378,7 +378,7 @@ s32 subaddiedialog_entrypoint_8(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
                 var_s0 |= 3;
             }
             sp44 = func_808010C8_subaddiedialog(arg0, sp44, 2);
-            if (subaddiedialog_entrypoint_11(arg0->unk0, sp44, var_s0, arg1, (s16)(arg2->unk6)) != 0)
+            if (subaddiedialog_entrypoint_11(arg0->marker, sp44, var_s0, arg1, (s16)(arg2->unk6)) != 0)
             {
                 var_s0 = arg2->unkE;
                 if (arg2->unkE != 0)
@@ -423,7 +423,7 @@ s32 subaddiedialog_entrypoint_8(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
                 var_s0 |= 2;
             }
             sp40 = func_808010C8_subaddiedialog(arg0, sp40, 3);
-            if (subaddiedialog_entrypoint_11(arg0->unk0, sp40, var_s0, arg1, arg2->unk6) != 0)
+            if (subaddiedialog_entrypoint_11(arg0->marker, sp40, var_s0, arg1, arg2->unk6) != 0)
             {
                 flag_setValueTrue(arg2->unk2);
                 var_s0 = arg2->unkE;
@@ -451,7 +451,7 @@ s32 subaddiedialog_entrypoint_8(Actor* arg0, f32* arg1, subaddiedialog_UnkStruct
                     var_s0 |= 3;
                 }
                 sp40 = func_808010C8_subaddiedialog(arg0, sp40, 3);
-                if (subaddiedialog_entrypoint_11(arg0->unk0, sp40, var_s0, arg1, arg2->unk6) != 0)
+                if (subaddiedialog_entrypoint_11(arg0->marker, sp40, var_s0, arg1, arg2->unk6) != 0)
                 {
                     var_s0 = arg2->unkE;
                     if (arg2->unkE != 0)
@@ -516,7 +516,7 @@ s32 func_8080110C_subaddiedialog(f32* arg0, s32 arg1, s32 arg2)
     f32 sp24;
     func_8010D254(sp2C);
     sp24 = func_800F1DF4(sp2C, arg0);
-    return mlAbsF(func_800F1DCC(func_800F5F24(character_getActiveIndex()), sp24)) < (f32)arg2;
+    return mlAbsF(ml_balancedNormalizeAngle_diff_f(character_getYaw(character_getActiveIndex()), sp24)) < (f32)arg2;
 }
 
 s32 func_8080118C_subaddiedialog(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -526,7 +526,7 @@ s32 func_8080118C_subaddiedialog(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
 
     func_8010D254(sp24);
     var_v0 = 0;
-    return mlAbsF(func_800F1DCC((f32)arg1, func_800F1DF4(arg0, sp24))) < (f32)arg3;
+    return mlAbsF(ml_balancedNormalizeAngle_diff_f((f32)arg1, func_800F1DF4(arg0, sp24))) < (f32)arg3;
 }
 
 s32 func_80801208_subaddiedialog(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -550,7 +550,7 @@ s32 func_80801208_subaddiedialog(f32* arg0, s32 arg1, s32 arg2, s32 arg3)
     return func_800F4BB8(character_getActiveIndex(), -1U, arg2);
 }
 
-u32 subaddiedialog_entrypoint_11(Unk80132ED0* arg0, u32 DialogId, u32 arg2, f32* CameraTarget, s16 arg4)
+u32 subaddiedialog_entrypoint_11(ActorMarker* arg0, u32 DialogId, u32 arg2, f32* CameraTarget, s16 arg4)
 {
     return func_800C0534(DialogId, arg2, CameraTarget, arg0, 0, 0, 0, arg4);
 }
@@ -560,7 +560,7 @@ void subaddiedialog_entrypoint_12(s32 arg1, s32 arg2, s32 arg3)
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    func_8010114C(arg1, EVENT_2E_ACTOR_DIALOG_ENDED, ((s32*)combined)[0]);
+    event_sendToActorByMarker(arg1, EVENT_2E_ACTOR_DIALOG_ENDED, ((s32*)combined)[0]);
 }
 
 void subaddiedialog_entrypoint_13(s32 arg1, s32 arg2, s32 arg3)
@@ -568,7 +568,7 @@ void subaddiedialog_entrypoint_13(s32 arg1, s32 arg2, s32 arg3)
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    func_8010114C(arg1, 0x2F, ((s32*)combined)[0]);
+    event_sendToActorByMarker(arg1, 0x2F, ((s32*)combined)[0]);
 }
 
 void subaddiedialog_entrypoint_14(s32 arg1, s32 arg2, s32 arg3)
@@ -576,7 +576,7 @@ void subaddiedialog_entrypoint_14(s32 arg1, s32 arg2, s32 arg3)
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    func_8010114C(arg1, 0x30, ((s32*)combined)[0]);
+    event_sendToActorByMarker(arg1, 0x30, ((s32*)combined)[0]);
 }
 
 void subaddiedialog_entrypoint_15(s32 arg1, s32 arg2, s32 arg3)
@@ -584,7 +584,7 @@ void subaddiedialog_entrypoint_15(s32 arg1, s32 arg2, s32 arg3)
     s16 combined[2];
     combined[0] = arg2;
     combined[1] = arg3;
-    func_8010114C(arg1, 0x3a, ((s32*)combined)[0]);
+    event_sendToActorByMarker(arg1, 0x3a, ((s32*)combined)[0]);
 }
 
 /// Get the value of dialog flag

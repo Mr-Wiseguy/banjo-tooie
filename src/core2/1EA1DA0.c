@@ -17,7 +17,7 @@ extern f32 D_8012AB64;
 extern s32 D_8011A930;
 extern s32 D_8011A934;
 
-extern s32 (*D_8011A9C0[])(unkStruct800C85A0*, s32);
+extern s32 (*D_8011A9C0[])(lightStruct*, s32);
 extern unkStruct8012AB40 D_8012AB40;
 extern unkStruct800C84B0 D_8011A938[];
 extern unkStruct800C84B0 D_8011A9B8;
@@ -58,7 +58,7 @@ s32 func_800C84B0(s32 arg0) {
     }
 }
 
-s32 func_800C8560(unkStruct800C85A0* arg0, s32 arg1) {
+s32 func_800C8560(lightStruct* arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = arg0->unk16 != 0;
@@ -67,18 +67,18 @@ s32 func_800C8560(unkStruct800C85A0* arg0, s32 arg1) {
     }
 }
 
-u8 func_800C8588(unkStruct800C85A0* arg0, s32 arg1) {
+u8 func_800C8588(lightStruct* arg0, s32 arg1) {
     return arg0->unk14;
 }
 
-s32 func_800C8594(unkStruct800C85A0* arg0, s32 arg1) {
+s32 func_800C8594(lightStruct* arg0, s32 arg1) {
     return arg0->unk15 & arg1;
 }
 
-s32 func_800C85A0(s32 (*arg0)(unkStruct800C85A0*, s32), s32 arg1) {
-    unkStruct800C85A0* sp2C;
-    unkStruct800C85A0* temp_v0;
-    unkStruct800C85A0* var_s0;
+s32 func_800C85A0(s32 (*arg0)(lightStruct*, s32), s32 arg1) {
+    lightStruct* sp2C;
+    lightStruct* temp_v0;
+    lightStruct* var_s0;
 
     sp2C = vector_begin(D_8012AB00);
     temp_v0 = vector_end(D_8012AB00);
@@ -90,17 +90,19 @@ s32 func_800C85A0(s32 (*arg0)(unkStruct800C85A0*, s32), s32 arg1) {
     return 0;
 }
 
-s32 func_800C8678(s32 arg0, s32 (*arg1)(unkStruct800C85A0*, s32), s32 arg2) {
-    unkStruct800C85A0* sp2C;
-    unkStruct800C85A0* temp_v0;
-    unkStruct800C85A0* var_s0;
+s32 func_800C8678(s32 arg0, s32 (*arg1)(lightStruct*, s32), s32 arg2) {
+    lightStruct* sp2C;
+    lightStruct* temp_v0;
+    lightStruct* var_s0;
 
     sp2C = vector_begin(D_8012AB00);
     var_s0 = vector_at(D_8012AB00, arg0 - 1);
     temp_v0 = vector_end(D_8012AB00);
     var_s0++;
-    for (; var_s0 < temp_v0; var_s0++) {
-        if ((var_s0->unk15 != 0) && (arg1(var_s0, arg2) != 0) && ((var_s0->unk17 != 0) || (var_s0->unk18 != 0))) {
+    for (; var_s0 < temp_v0; var_s0++) 
+    {
+        if ((var_s0->unk15 != 0) && (arg1(var_s0, arg2) != 0) && ((var_s0->unk17 != 0) || (var_s0->unk18 != 0))) 
+        {
             return (var_s0 - sp2C) + 1;
         }
     }
@@ -124,20 +126,19 @@ void func_800C87DC(s32* arg0) {
     ml_vec3i_copy(arg0, &D_8012AB10);
 }
 
-
 void func_800C8800(s32 arg0, f32* arg1) {
-    ml_vec3s_to_vec3f(arg1, vector_at(D_8012AB00, arg0 - 1));
+    ml_vec3s_to_vec3f(arg1, ((lightStruct*)vector_at(D_8012AB00, arg0 - 1))->pos);
 }
 
 void func_800C883C(s32 arg0, f32* arg1) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
 
     arg1[0] = temp_v0->unk6;
     arg1[1] = temp_v0->unk8;
 }
 
 void func_800C8898(s32 arg0, f32* arg1) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
 
     arg1[0] = temp_v0->unk6;
     arg1[1] = temp_v0->unk8;
@@ -145,13 +146,13 @@ void func_800C8898(s32 arg0, f32* arg1) {
 }
 
 void func_800C8900(s32 arg0, s32* arg1) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
 
     if (temp_v0->unk17 == 0) {
         ml_vec3i_assign_value(arg1, 0, 0, 0);
         return;
     }
-    func_800F2EE0(arg1, &temp_v0->unkA);
+    func_800F2EE0(arg1, &temp_v0->red);
 }
 
 void func_800C8960(s32* arg0, f32* arg1) {
@@ -164,19 +165,19 @@ void func_800C8960(s32* arg0, f32* arg1) {
 }
 
 u8 func_800C89A8(s32 arg0) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
     return temp_v0->unk15;
 }
 
 u8 func_800C89D8(s32 arg0) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
     return temp_v0->unk19;
 }
 
 void func_800C8A08(void) {
-    unkStruct800C85A0* sp1C;
-    unkStruct800C85A0* temp_v0;
-    unkStruct800C85A0* var_v1;
+    lightStruct* sp1C;
+    lightStruct* temp_v0;
+    lightStruct* var_v1;
 
     sp1C = vector_begin(D_8012AB00);
     temp_v0 = vector_end(D_8012AB00);
@@ -195,10 +196,10 @@ void func_800C8A08(void) {
     }
 }
 
-s32 func_800C8A98(void) {
-    unkStruct800C85A0* sp24;
-    unkStruct800C85A0* temp_v0;
-    unkStruct800C85A0* var_a2;
+s32 light_createNew(void) {
+    lightStruct* sp24;
+    lightStruct* temp_v0;
+    lightStruct* var_a2;
     s32 sp18;
 
     sp24 = vector_begin(D_8012AB00);
@@ -217,18 +218,18 @@ s32 func_800C8A98(void) {
     var_a2->unk14 = 0;
     var_a2->unk18 = 0;
     var_a2->unk19 = 0;
-    func_800C8CB8(sp18, D_8011A9CC);
+    light_setPosition(sp18, D_8011A9CC);
     func_800C8D4C(sp18, D_8011A9D8);
-    func_800C8E84(sp18, D_8011A9E0);
+    light_setColors(sp18, D_8011A9E0);
     return sp18;
 }
 
 void func_800C8B84(s32 arg0) {
-    unkStruct800C85A0* sp1C = vector_at(D_8012AB00, arg0 - 1);
+    lightStruct* sp1C = vector_at(D_8012AB00, arg0 - 1);
 
-    func_800C8CB8(arg0, D_8011A9EC);
+    light_setPosition(arg0, D_8011A9EC);
     func_800C8D4C(arg0, D_8011A9F8);
-    func_800C8E84(arg0, D_8011AA00);
+    light_setColors(arg0, D_8011AA00);
     sp1C->unk16 = 2;
 }
 
@@ -237,15 +238,17 @@ void func_800C8BF4(void) {
 }
 
 s32 func_800C8C18(void) {
-    unkStruct800C85A0* sp24;
+    lightStruct* sp24;
     s32 sp20;
     s32 sp1C;
-    unkStruct800C85A0* var_v1;
+    lightStruct* var_v1;
 
     sp24 = vector_end(D_8012AB00);
     sp1C = 0;
-    for (var_v1 = vector_begin(D_8012AB00); var_v1 < sp24; var_v1++) {
-        if ((var_v1->unk15 != 0) && (var_v1->unk14 != 0)) {
+    for (var_v1 = vector_begin(D_8012AB00); var_v1 < sp24; var_v1++) 
+    {
+        if ((var_v1->unk15 != 0) && (var_v1->unk14 != 0)) 
+        {
             sp1C++;
         }
     }
@@ -257,14 +260,14 @@ void func_800C8C90(s32* arg0) {
 }
 
 
-void func_800C8CB8(s32 arg0, f32* arg1) {
-    unkStruct800C85A0* sp24;
+void light_setPosition(s32 arg0, f32* arg1) {
+    lightStruct* sp24;
     s16 sp1C[3];
 
     sp24 = vector_at(D_8012AB00, arg0 - 1);
     ml_vec3f_to_vec3s(sp1C, arg1);
-    if ((sp24->unk0 != sp1C[0]) || (sp24->unk2 != sp1C[1]) || (sp24->unk4 != sp1C[2])) {
-        ml_vec3s_copy(&sp24->unk0, sp1C);
+    if ((sp24->pos[0] != sp1C[0]) || (sp24->pos[1] != sp1C[1]) || (sp24->pos[2] != sp1C[2])) {
+        ml_vec3s_copy(sp24->pos, sp1C);
         sp24->unk16 = sp24->unk19 = 1;
     }
 }
@@ -273,18 +276,21 @@ void func_800C8CB8(s32 arg0, f32* arg1) {
 void func_800C8D4C(s32 arg0, f32* arg1) {
     s32 pad;
     s16 sp18[2];
-    unkStruct800C85A0* temp_v0;
+    lightStruct* temp_v0;
 
     temp_v0 = vector_at(D_8012AB00, arg0 - 1);
     sp18[0] = arg1[0];
     sp18[1] = arg1[1];
-    if (sp18[1] < sp18[0]) {
+    if (sp18[1] < sp18[0]) 
+    {
         sp18[1] = sp18[0];
     }
-    if (sp18[1] < sp18[0]) {
+    if (sp18[1] < sp18[0]) 
+    {
         sp18[0] = sp18[1];
     }
-    if (sp18[0] == sp18[1]) {
+    if (sp18[0] == sp18[1]) 
+    {
         sp18[1] += 1;
     }
     if ((temp_v0->unk6 != sp18[0]) || (temp_v0->unk8 != sp18[1])) {
@@ -303,13 +309,15 @@ void func_800C8E54(s32 arg0, f32 arg1, f32 arg2) {
     func_800C8D4C(arg0, sp18);
 }
 
-void func_800C8E84(s32 arg0, u32* arg1) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+void light_setColors(s32 arg0, u32* arg1) 
+{
+    lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
 
-    if ((temp_v0->unkA != arg1[0]) || (temp_v0->unkB != arg1[1]) || (temp_v0->unkC != arg1[2])) {
-        temp_v0->unkA = arg1[0];
-        temp_v0->unkB = arg1[1];
-        temp_v0->unkC = arg1[2];
+    if ((temp_v0->red != arg1[0]) || (temp_v0->green != arg1[1]) || (temp_v0->blue != arg1[2])) 
+    {
+        temp_v0->red = arg1[0];
+        temp_v0->green = arg1[1];
+        temp_v0->blue = arg1[2];
         temp_v0->unk16 = 1;
     }
 }
@@ -325,7 +333,7 @@ void func_800C8F08(s32* arg0, f32* arg1) {
 }
 
 void func_800C8F64(s32 arg0, s32 arg1) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
 
     if (arg1 != temp_v0->unk15) {
         temp_v0->unk15 = arg1;
@@ -339,11 +347,11 @@ void func_800C8FB0(s32 arg0, u32 arg1, u32 arg2, u32 arg3) {
     sp1C[0] = arg1;
     sp1C[1] = arg2;
     sp1C[2] = arg3;
-    func_800C8E84(arg0, sp1C);
+    light_setColors(arg0, sp1C);
 }
 
 void func_800C8FE0(s32 arg0, s32 arg1) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
 
     if (temp_v0->unk16 == 0) {
         temp_v0->unk16 = arg1 != temp_v0->unk17;
@@ -355,7 +363,7 @@ void func_800C8FE0(s32 arg0, s32 arg1) {
 }
 
 s32 func_800C9044(s32 arg0) {
-    unkStruct800C85A0* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
+    lightStruct* temp_v0 = vector_at(D_8012AB00, arg0 - 1);
     return temp_v0->unk17;
 }
 
@@ -703,9 +711,9 @@ void func_800C9AB0(s32 arg0) {
     }
 }
 
-void func_800C9B30(Unk80132ED0* arg0, s32 arg1, s32 arg2)
+void func_800C9B30(ActorMarker* arg0, s32 arg1, s32 arg2)
 {
-    Unk80132ED0* sp1C = arg0;
+    ActorMarker* sp1C = arg0;
     s32* p2 = &arg2;
     s32* p1 = &arg1;
     s32* p0 = (s32*)&arg0;
@@ -714,7 +722,7 @@ void func_800C9B30(Unk80132ED0* arg0, s32 arg1, s32 arg2)
     }
     if ((func_801069A4(sp1C) != 0) && (arg1 == ((u32)sp1C->unk12_1)))
     {
-        func_8010114C(sp1C, 0x22, arg2);
+        event_sendToActorByMarker(sp1C, 0x22, arg2);
     }
 }
 
@@ -749,7 +757,7 @@ void func_800C9C70(f32 arg0, u32 arg1, f32 arg2, u32 arg3, f32* arg4, f32 arg5, 
     func_800C9EF8(arg0, (u32*)func_800C99F0, &sp18);
 }
 
-void func_800C9CD0(f32 arg0, Unk80132ED0* arg1, u32 arg2, u32 arg3, f32* arg4, s16 arg5) {
+void func_800C9CD0(f32 arg0, ActorMarker* arg1, u32 arg2, u32 arg3, f32* arg4, s16 arg5) {
     unkStruct800C9A38 sp1C;
 
     sp1C.unk0 = arg1;

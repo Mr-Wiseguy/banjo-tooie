@@ -59,7 +59,7 @@ void bskazshock_entrypoint_2(PlayerState *self) {
         bskazshock_entrypoint_0(self);
     }
     _bskazmove_entrypoint_0(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f)) {
         baphysics_reset_gravity(self);
     }
@@ -154,7 +154,7 @@ void bskazshock_entrypoint_6(PlayerState *self) {
     next_state = BS_STATE_0_INVALID;
     animCtrl = baanim_getAnimCtrlPtr(self);
     _bskazmove_entrypoint_0(self);
-    func_8009BB24(self, sp28);
+    baphysics_get_velocity_vec3f(self, sp28);
     if (anctrl_isAt(animCtrl, 0.61) != 0) {
         func_8009DF58(self, 0x4598, 1);
     }

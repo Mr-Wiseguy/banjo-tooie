@@ -37,12 +37,12 @@ s16 func_8009E6EC(PlayerState *);
 BanjoStateId bs_getCurrentState(PlayerState*);
 BanjoStateId bs_getNextState(PlayerState*);
 BanjoStateId bs_getPreviousState(PlayerState*);
-s32 func_8009E71C(PlayerState*, s32);
-s32 func_8009E74C(PlayerState *, s32);
-s32 func_8009E77C(PlayerState *, s32);
+s32 bs_matchesCurrentStateType(PlayerState*, BanjoStateType);
+s32 bs_matchesNextStateType(PlayerState *, BanjoStateType);
+s32 bs_matchesPreviousStateType(PlayerState *, BanjoStateType);
 void func_8009E7AC(PlayerState*);
 s32 func_8009E7C8(PlayerState*, s32);
 void func_8009E830(PlayerState *, s32);
-void func_8009E83C(PlayerState*);
+void bs_stateUpdate(PlayerState*);
 
 #endif // __CORE2_1E77A20_H__

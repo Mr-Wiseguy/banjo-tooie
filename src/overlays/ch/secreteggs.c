@@ -20,7 +20,7 @@ void func_80800000_chsecreteggs(Actor* arg0)
 
     temp_v0 = func_800B53A4(0x14);
     func_800BABB8(temp_v0, arg0->position, arg0->position, 1.0f, &D_808004A8_chsecreteggs);
-    switch (arg0->unk0->unk14)
+    switch (arg0->marker->unk14)
     {
     case 0x974:
         func_800BA3FC(temp_v0, ASSET_9DF_PURPLE_SPARKLE);
@@ -41,7 +41,7 @@ void func_808000C0_chsecreteggs(Actor* arg0)
     {
         if (flag_getValue(FLAG_3E7_SNS_EGG_HATCHED_YELLOW) != 0)
         {
-            func_800FFA88(arg0->unk0);
+            actorMarker_mark_delete(arg0->marker);
             return;
         }
         actor_disableCollision(arg0);
@@ -66,10 +66,10 @@ void func_80800118_chsecreteggs(Actor* arg0)
         }
         if (arg0->unk7A_5)
         {
-            s32 temp_v0 = _plsu_entrypoint_3(arg0->unk0);
+            s32 temp_v0 = _marker_getCharacterOnTop(arg0->marker);
             if (temp_v0 != -1)
             {
-                func_800F7BC8(temp_v0, 0x53, arg0->unk0);
+                func_800F7BC8(temp_v0, 0x53, arg0->marker);
                 return;
             }
         }
@@ -129,9 +129,9 @@ s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2)
             return 1;
         case EVENT_3E_ACTOR_TOUCHED:
             var_a1 = 0;
-            if (arg0->unk0->unk14 != 0x974)
+            if (arg0->marker->unk14 != 0x974)
             {
-                if (arg0->unk0->unk14 == 0x975)
+                if (arg0->marker->unk14 == 0x975)
                 {
                     flag_setValueTrue(FLAG_3E3_SNS_EGG_ACQUIRED_BLUE);
                     var_a1 = 0x1551;
@@ -144,12 +144,12 @@ s32 func_80800328_chsecreteggs(Actor* arg0, s32 arg1, s32 arg2)
             }
             if (var_a1 != 0)
             {
-                _subaddiedialog_entrypoint_11(arg0->unk0, var_a1, 4, arg0->position, 0x6F);
+                _subaddiedialog_entrypoint_11(arg0->marker, var_a1, 4, arg0->position, 0x6F);
             }
             inventory_incrementValue(0x52);
             func_80800000_chsecreteggs(arg0);
-            func_800FC660(0xE);
-            func_800FFA88(arg0->unk0);
+            soundEffect_play(0xE);
+            actorMarker_mark_delete(arg0->marker);
             return 1;
         default:
             return 0;

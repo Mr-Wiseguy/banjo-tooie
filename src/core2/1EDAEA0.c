@@ -19,7 +19,7 @@ s32 func_801017D0(Actor* arg0)
 {
     s32 temp_v0[2];
 
-    temp_v0[0] = func_801039E4(arg0->unk0);
+    temp_v0[0] = func_801039E4(arg0->marker);
     return event_sendToActor(arg0, EVENT_1F_ACTOR_ONSCREEN, temp_v0[0]);
 }
 
@@ -32,10 +32,10 @@ void func_80101808(Actor* arg0, s32 (*arg1)(Actor*)) {
     func_800DF47C(arg1, arg0);
     sp28 = func_801027F4(arg0);
     sp2C = func_801018D8(arg0);
-    func_800DE448(arg0->position, sp28, arg0->scale, sp2C, func_8010347C(arg0->unk0));
+    func_800DE448(arg0->position, sp28, arg0->scale, sp2C, func_8010347C(arg0->marker));
 }
 
-void func_80101870(Actor* arg0, void* arg1) {
+void func_80101870(Actor* arg0, GraphicsBuffers* arg1) {
     func_80101970(arg0);
     func_80101808(arg0, func_801015D0);
 }

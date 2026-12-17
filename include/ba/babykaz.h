@@ -10,8 +10,20 @@ typedef struct ba_babykaz_s {
     f32 unk4;
 } BaBabyKaz;
 
-void _bababykaz_entrypoint_1(PlayerState*);
-void _bababykaz_entrypoint_2(PlayerState*);
-void _bababykaz_entrypoint_8(PlayerState*);
-void _bababykaz_entrypoint_10(PlayerState*, s32);
+extern s32 _bababykaz_entrypoint_0(void);
+extern void _bababykaz_entrypoint_1(PlayerState* self);
+extern void _bababykaz_entrypoint_2(PlayerState* self);
+extern s32 _bababykaz_entrypoint_3(PlayerState* self);
+extern s32 _bababykaz_entrypoint_4(PlayerState* self);
+extern s32 _bababykaz_entrypoint_5(PlayerState* self);
+extern void _bababykaz_entrypoint_6(PlayerState* self);
+extern void _bababykaz_entrypoint_7(PlayerState* self, s32 arg1);
+extern void _bababykaz_entrypoint_8(PlayerState* self);
+extern void _bababykaz_entrypoint_9(PlayerState* self);
+extern void _bababykaz_entrypoint_10(PlayerState* self, s32 arg1);
+extern void _bababykaz_entrypoint_11(PlayerState* self);
+extern s32 _bababykaz_entrypoint_12(PlayerState* self);
+extern void _bababykaz_entrypoint_13(PlayerState* self);
+extern void _bababykaz_entrypoint_14(PlayerState* self);
+
 #endif // __BA_BABYKAZ_H__

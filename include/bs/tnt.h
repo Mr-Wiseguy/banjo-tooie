@@ -56,4 +56,9 @@
 #include "core2/anctrl.h"
 #include "player.h"
 
+void _bstnt_entrypoint_2(PlayerState*);
+void _bstnt_entrypoint_3(PlayerState*);
+void _bstnt_entrypoint_4(PlayerState*);
+s32 _bstnt_entrypoint_8(PlayerState*);
+
 #endif // __BS_TNT__

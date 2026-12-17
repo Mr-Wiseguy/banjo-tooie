@@ -23,7 +23,7 @@ typedef struct {
 }UFOActorData;
 #define UFO_DATA(arg0) ((UFOActorData*)(arg0->actorData))
 void func_808002A4_chlagoonufoext(Actor*);
-s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
+s32 chlagoonufoext_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     u32 temp_v0;
 
@@ -36,7 +36,7 @@ s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
             _susubgame_entrypoint_4(arg0, actor_getAdditionalMem(arg0, 0U));
             if (_gclevel_entrypoint_3(0x17) != 0)
             {
-                _glcutDll_entrypoint_6(0x128, 0x4A);
+                _glcutDll_entrypoint_6(MAP_128_HP_ICY_SIDE, 0x4A);
             }
             return 4;
         }
@@ -50,7 +50,7 @@ s32 func_80800000_chlagoonufoext(Actor* arg0, s32 arg1, s32 arg2)
             temp_v0 = character_getActiveIndex();
             func_800F608C(temp_v0, 1);
             func_800F497C(temp_v0);
-            func_800F49D4(temp_v0, func_8010D5DC, arg0->unk0);
+            func_800F49D4(temp_v0, func_8010D5DC, arg0->marker);
             func_800F4AC0(temp_v0, &arg0->actorData[4], 300.0f);
             _susubgame_entrypoint_6(arg0, actor_getAdditionalMem(arg0, 0U), 0x42, 0x60, 0);
             func_80102424(arg0, 2);
@@ -99,7 +99,7 @@ void func_808001D8_chlagoonufoext(Actor* arg0)
     }
     if (_subaddiemarker_entrypoint_0(arg0, 0x1C0, sp28, 1) != 0)
     {
-        ml_vec3f_copy((f32*)&arg0->actorData[4], sp28);
+        ml_vec3f_copy(&arg0->actorDataf[4], sp28);
     }
     _susubgame_entrypoint_0(arg0, actor_getAdditionalMem(arg0, 0), 0);
 }
@@ -110,10 +110,10 @@ void func_808002A4_chlagoonufoext(Actor* arg0)
     func_80101D4C(arg0);
     collectable_spawnItem(JRL_UFO, 1U, NULL, 3U, NULL);
     _susubgame_entrypoint_6(arg0, actor_getAdditionalMem(arg0, 0U), 0x32, 0x30, 0);
-    _subaddiedialog_entrypoint_11(arg0->unk0, 0x1047U, 0x40U, arg0->position, 0U);
+    _subaddiedialog_entrypoint_11(arg0->marker, 0x1047U, 0x40U, arg0->position, 0U);
 }
 
-void func_8080032C_chlagoonufoext(Actor* arg0)
+void chlagoonufoext_update(Actor* arg0)
 {
     s32 sp34;
 
@@ -162,5 +162,5 @@ void func_8080047C_chlagoonufoext(Actor* arg0, s32 arg1) {
         func_800DF440(0);
     }
     func_80101808(arg0, &func_801015D0);
-    _subaddieskeleton_entrypoint_3(arg0->unk0, 4, &arg0->actorData[0]);
+    _subaddieskeleton_entrypoint_3(arg0->marker, 4, &arg0->actorData[0]);
 }

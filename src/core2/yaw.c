@@ -46,7 +46,7 @@ void __yaw_update_limited(PlayerState *self, f32 limit_degPerSec, f32 step_perce
 
         dt_s = time_getDelta();
         pYaw = self->yaw;
-        dyaw_deg = ml_absNormalizeAngle_f(pYaw->ideal - pYaw->value);
+        dyaw_deg = ml_balancedNormalizeAngle_f(pYaw->ideal - pYaw->value);
 
         val_deg = dyaw_deg * step_percent;
         if (val_deg != 0) {

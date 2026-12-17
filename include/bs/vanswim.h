@@ -4,6 +4,32 @@
 
 #include <ultra64.h>
 #include "common.h"
+#include "ba/anim.h"
+#include "ba/key.h"
+#include "ba/physics.h"
+#include "ba/stick.h"
+#include "ba/yaw.h"
+#include "bs/rest.h"
+#include "bs/state.h"
+#include "bs/van.h"
+#include "core1/1E29B60.h"
+#include "core2/1E66990.h"
+#include "core2/1E6B900.h"
+#include "core2/1E6F080.h"
+#include "core2/1E75920.h"
+#include "core2/1E76360.h"
+#include "core2/1E76880.h"
+#include "core2/1E76CC0.h"
+#include "core2/1E77A20.h"
+#include "core2/1E78BF0.h"
+#include "core2/1E7BFA0.h"
+#include "core2/1E93440.h"
+#include "core2/1EB5980.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB9F0.h"
+#include "core2/1ECD170.h"
+#include "core2/anctrl.h"
+#include "player.h"
 
 // func_80800000_bsvanswim
 // func_808000B0_bsvanswim
@@ -15,19 +41,19 @@
 // bsvanswim_entrypoint_0
 // func_8080042C_bsvanswim
 // func_8080049C_bsvanswim
-void func_808005E8_bsvanswim();
+void func_808005E8_bsvanswim(PlayerState*);
 // bsvanswim_entrypoint_1
 // func_8080061C_bsvanswim
 // func_808006D0_bsvanswim
-void func_80800808_bsvanswim();
+void func_80800808_bsvanswim(PlayerState*);
 // bsvanswim_entrypoint_2
-void func_8080083C_bsvanswim(s32 arg0);
-void func_80800864_bsvanswim(s32 arg0);
+void func_8080083C_bsvanswim(PlayerState*);
+void func_80800864_bsvanswim(PlayerState*);
 // func_8080088C_bsvanswim
 // bsvanswim_entrypoint_3
-void func_808008E4_bsvanswim(s32 arg0);
-void func_8080090C_bsvanswim(s32 arg0);
-void func_80800934_bsvanswim(s32 arg0);
+void func_808008E4_bsvanswim(PlayerState*);
+void func_8080090C_bsvanswim(PlayerState*);
+void func_80800934_bsvanswim(PlayerState*);
 // bsvanswim_entrypoint_4
 
 #endif // __BS_VANSWIM__

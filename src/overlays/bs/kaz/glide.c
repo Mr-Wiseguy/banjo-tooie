@@ -26,7 +26,7 @@ void func_80800090_bskazglide(PlayerState *self) {
         yaw_setUpdateType(self, YAW_TYPE_3_BOUNDED);
         yaw_setVelocityBounded(self, 500, 2);
         baroll_setAngularVelocity(self, 500, 2);
-        func_8009BFE4(self, 500, 1.2);
+        bapitch_setAngularVelocity(self, 500, 1.2);
         baphysics_set_gravity(self, -300);
         baphysics_set_terminal_velocity(self, -50.0f);
         func_800959C8(self, 60, 45);
@@ -129,7 +129,7 @@ s32 bskazglide_entrypoint_0(s32 idx) {
 }
 
 void func_8080050C_bskazglide(PlayerState *self) {
-    func_8009BC34(self);
+    baphysics_reset_terminal_and_grav(self);
     func_8008E95C(self);
     func_8009BD88(self);
     func_80800000_bskazglide(self);
@@ -244,7 +244,7 @@ void func_808009B4_bskazglide(PlayerState *self) {
     BanjoStateId next_state;
 
     next_state = BS_STATE_0_INVALID;
-    if (func_8008E124(self) == 0) {
+    if (bs_isUncontrolled(self) == 0) {
         next_state = BS_STATE_BE;
     }
     bs_setState(self, next_state);

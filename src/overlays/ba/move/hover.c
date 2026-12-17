@@ -5,7 +5,7 @@ void bamovehover_entrypoint_0(s32 arg0) {}
 void bamovehover_entrypoint_1(PlayerState* self) {
     ml_vec3f_clear(self->unkC8->unkAC);
     ml_vec3f_clear(self->unkC8->unkB8);
-    ml_vec3f_assign_value(self->unkC8->unk10, 16.666668f, 33.333336f, 50.0f);
+    ml_vec3f_assign_value(self->unkC8->velocity, 16.666668f, 33.333336f, 50.0f);
 }
 
 void bamovehover_entrypoint_2(PlayerState* self)
@@ -22,7 +22,7 @@ void bamovehover_entrypoint_2(PlayerState* self)
 
     for (var_s1 = 0; var_s1 < 3; var_s1++)
     {
-        temp_f20 = self->unkC8->unkAC[var_s1] - self->unkC8->unk4[var_s1];
+        temp_f20 = self->unkC8->unkAC[var_s1] - self->unkC8->targetPos[var_s1];
         temp_f0_2 = mlAbsF(temp_f20);
         if (temp_f0_2 > 5.0f)
         {
@@ -35,10 +35,10 @@ void bamovehover_entrypoint_2(PlayerState* self)
             {
                 sp80[var_s1] = -temp_f0_2;
             }
-            self->unkC8->unk10[var_s1] = func_800F15F8(self->unkC8->unk10[var_s1], sp80[var_s1], 220.0f * gameSpeed);
+            self->unkC8->velocity[var_s1] = func_800F15F8(self->unkC8->velocity[var_s1], sp80[var_s1], 220.0f * gameSpeed);
         }
     }
-    ml_vec3f_translate_scale(self->unkC8->unk4, self->unkC8->unk10, gameSpeed);
+    ml_vec3f_translate_scale(self->unkC8->targetPos, self->unkC8->velocity, gameSpeed);
 }
 
 void bamovehover_entrypoint_3(PlayerState* self, f32* arg1)

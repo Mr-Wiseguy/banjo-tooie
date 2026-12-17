@@ -1,0 +1,36 @@
+#ifndef __CH_MAYA_FARMER_H__
+#define __CH_MAYA_FARMER_H__
+
+#include "common.h"
+#include "ca/pod.h"
+#include "core2/1E691A0.h"
+#include "core2/1E99980.h"
+#include "core2/1EA3AA0.h"
+#include "core2/1EA5180.h"
+#include "core2/1EA9160.h"
+#include "core2/1EB3750.h"
+#include "core2/1EB5980.h"
+#include "core2/1EC8070.h"
+#include "core2/1EC9740.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ED4E30.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDC070.h"
+#include "core2/1EDFED0.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE27C0.h"
+#include "core2/1EE5DF0.h"
+#include "gc/dialogcamera.h"
+#include "gl/cutDll.h"
+#include "su/baddieaudioloop.h"
+#include "su/baddieaudioquick.h"
+#include "su/baddiedialog.h"
+#include "su/baddiefade.h"
+#include "su/deflect.h"
+#include "su/expression.h"
+#include "ch/bad/shad.h"
+
+
+#endif

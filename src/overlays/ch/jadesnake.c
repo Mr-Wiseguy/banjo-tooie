@@ -25,7 +25,7 @@ void func_80800000_chjadesnake(Actor* arg0)
 
 void func_80800048_chjadesnake(Actor* arg0)
 {
-    collectable_spawnItem(MT_SSSLUMBER, 1U, &arg0->actorData[4], 3U, arg0->unk0);
+    collectable_spawnItem(MT_SSSLUMBER, 1U, &arg0->actorData[4], 3U, arg0->marker);
     _subaddieaudioquick_entrypoint_2(arg0, &arg0->actorData[4], &D_80800938_chjadesnake);
 }
 
@@ -71,7 +71,7 @@ void func_80800150_chjadesnake(Actor* arg0)
     case 1:
         if ((arg0->unk7C_12) && (sp50 == 0) && (sp4C == 0))
         {
-            collectable_spawnItem(0xAU, 1U, &arg0->actorData[0], 3U, arg0->unk0);
+            collectable_spawnItem(0xAU, 1U, &arg0->actorData[0], 3U, arg0->marker);
         }
         temp_v0 = func_80101E4C(arg0, &D_808009C0_chjadesnake);
         if (temp_v0 != 0)
@@ -85,10 +85,10 @@ void func_80800150_chjadesnake(Actor* arg0)
             func_80090734(2, arg0->position);
             func_8010A85C(arg0, 1);
             func_80102424(arg0, 2);
-            if (func_800DA9E4(FLAG2_677_UNK, 1) == 0)
+            if (flag_getAndSetValue(FLAG2_677_UNK, 1) == 0)
             {
                 arg0->unk64_20 = 1;
-                _capod_entrypoint_13(arg0->unk0, NULL, 2U, 0x10U);
+                _capod_entrypoint_13(arg0->marker, NULL, 2U, 0x10U);
             }
             else
             {
@@ -118,7 +118,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             else
             {
                 flag_setValueTrue(FLAG_434_FTT_MT_SSSLUMBER);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xF3CU, 0xCU, arg0->position, 0x46U);
+                _subaddiedialog_entrypoint_11(arg0->marker, 0xF3CU, 0xCU, arg0->position, 0x46U);
                 func_80102424(arg0, 5);
             }
         }
@@ -136,7 +136,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             func_80102424(arg0, 4);
             if (arg0->unk64_20)
             {
-                _capod_entrypoint_13(arg0->unk0, NULL, 0U, 0x10U);
+                _capod_entrypoint_13(arg0->marker, NULL, 0U, 0x10U);
             }
         }
         if ((sp44 > 0.13f) && (sp44 < 0.64f))
@@ -155,7 +155,7 @@ void func_80800150_chjadesnake(Actor* arg0)
             else
             {
                 flag_setValueTrue(FLAG_435_UNK);
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xF3DU, 0xCU, arg0->position, 0x46U);
+                _subaddiedialog_entrypoint_11(arg0->marker, 0xF3DU, 0xCU, arg0->position, 0x46U);
                 func_80102424(arg0, 7);
             }
         }
@@ -203,9 +203,9 @@ void func_80800150_chjadesnake(Actor* arg0)
         }
         break;
     }
-    if ((arg0->unk6C_0) && (func_800D0634(0xAU, 1U) != 0))
+    if ((arg0->unk6C_0) && (collectable_getMarkerForJiggy(0xAU, 1U) != 0))
     {
-        temp_v0_2 = func_80106790(func_800D0634(0xAU, 1U));
+        temp_v0_2 = actorList_getFromMarker(collectable_getMarkerForJiggy(0xAU, 1U));
         ml_vec3f_add(temp_v0_2->position, (f32*)&temp_v0_2->actorData[4]);
         arg0->unk6C_0--;
         if (arg0->unk6C_0 == 2)
@@ -215,7 +215,7 @@ void func_80800150_chjadesnake(Actor* arg0)
         }
         if (arg0->unk6C_0 == 0)
         {
-            ml_vec3f_copy(temp_v0_2->position, (f32*)arg0->actorData);
+            ml_vec3f_copy(temp_v0_2->position, arg0->actorDataf);
             func_80102FE8(temp_v0_2, 1);
             func_80103014(temp_v0_2);
         }
@@ -237,7 +237,7 @@ void func_80800728_chjadesnake(Actor* arg0, s32 arg1, s32 arg2)
     }
 }
 
-void func_80800770_chjadesnake(Actor* arg0, void* arg1)
+void func_80800770_chjadesnake(Actor* arg0, GraphicsBuffers* arg1)
 {
     func_80101870(arg0, arg1);
     if (arg0->unk7C_12)
@@ -258,7 +258,7 @@ s32 func_808007DC_chjadesnake(Actor* arg0, s32 arg1, u32 arg2)
     case 0xD:
         if ((arg0->unk70_10) != 1)
         {
-            temp_v0 = func_80106790(func_80101080());
+            temp_v0 = actorList_getFromMarker(func_80101080());
             ml_getdiff_vec3f(&temp_v0->actorData[4], &arg0->actorData[0], &arg0->actorData[4]);
             //Apply Scale
             ml_vec3f_apply_scale(&temp_v0->actorData[4], 0.14285715f);

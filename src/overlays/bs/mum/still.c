@@ -17,7 +17,7 @@ BanjoStateId func_80800000_bsmumstill(PlayerState *self, BanjoStateId next_state
     if (bainput_should_enter_first_person(self) != 0) {
         next_state = _badrone_entrypoint_24(self);
     }
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         next_state = _badrone_entrypoint_25(self);
     }
     if (bakey_pressed(self, BUTTON_B) != 0) {

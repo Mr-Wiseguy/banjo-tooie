@@ -47,13 +47,13 @@ void func_808000BC_bsvan(PlayerState* self) {
 }
 
 void bsvan_entrypoint_0(PlayerState* self) {
-    if (func_8009E74C(self, 0xD) == 0) {
+    if (bs_matchesNextStateType(self, BS_STATETYPE_D_VAN) == 0) {
         _bastatemem_entrypoint_1(self);
         func_80092864(self, 1.0f);
         func_800947EC(self, 1, 0);
-        func_8009BF5C(self, 0.0f);
+        bapitch_setIdeal(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
-        func_8009C000(self);
+        bapitch_resetAngularVelocity(self);
         baroll_resetAngularVelocity(self);
         bastick_popZone(self);
         func_80095A40(self);
@@ -65,7 +65,7 @@ void bsvan_entrypoint_0(PlayerState* self) {
 }
 
 void bsvan_entrypoint_1(PlayerState* self) {
-    if (func_8009E77C(self, 0xD) == 0) {
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_D_VAN) == 0) {
         _bastatemem_entrypoint_0(self, 0x14);
         _bavan_entrypoint_3(self);
         //I think this is an error
@@ -73,7 +73,7 @@ void bsvan_entrypoint_1(PlayerState* self) {
         self->unk174 = 1.0f;
         _batimer_set(self, 2, 0.0f);
         func_80092864(self, 2.2999878f);
-        func_8009BFE4(self, 1000.0f, 12.0f);
+        bapitch_setAngularVelocity(self, 1000.0f, 12.0f);
         baroll_setAngularVelocity(self, 1000.0f, 12.0f);
         bastick_pushZone(self);
         bastick_setZoneMax(self, 0, 0.12f);
@@ -119,7 +119,7 @@ void bsvan_entrypoint_3(PlayerState* self)
 
 
     sp2C = yaw_getIdeal(self);
-    _bavan_entrypoint_5(self, func_800F1DCC(sp2C, yaw_get(self)));
+    _bavan_entrypoint_5(self, ml_balancedNormalizeAngle_diff_f(sp2C, yaw_get(self)));
     var_f12 = baphysics_get_horizontal_velocity(self);
     var_f12 = var_f12 > 1.0f ? ml_map_f(var_f12, 30.0f, 900.0f, 45.0f, 1350.0f) : 0.0f;
     _bavan_entrypoint_6(self, var_f12);
@@ -232,7 +232,7 @@ s32 bsvan_entrypoint_5(s32 arg0) {
 }
 
 void func_808007EC_bsvan(PlayerState* self) {
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
     bsvan_entrypoint_0(self);
 }
@@ -248,7 +248,7 @@ void func_80800824_bsvan(PlayerState* self) {
     anctrl_setDuration(temp_v0, 0.7f);
     anctrl_setPlaybackType(temp_v0, 3);
     anctrl_start(temp_v0);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 3, BA_PHYSICS_6_AIRBORNE);
     yaw_setVelocityBounded(self, 300.0f, 6.5f);
     self->unk15C.word = 0;
 }
@@ -262,7 +262,7 @@ void func_808008D4_bsvan(PlayerState* self) {
     sp30 = baanim_getAnimCtrlPtr(self);
     func_8009D3A8(self, 0);
     func_80800000_bsvan(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     switch (self->unk15C.word)
     {
     case 2:
@@ -324,7 +324,7 @@ void func_80800A5C_bsvan(PlayerState* self)
     anctrl_setStart(temp_v0, 0.15f);
     anctrl_setPlaybackType(temp_v0, 1);
     anctrl_start(temp_v0);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORNE);
     yaw_setVelocityBounded(self, 300.0f, 6.5f);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
@@ -349,7 +349,7 @@ void func_80800BDC_bsvan(PlayerState* self) {
     sp30 = baanim_getAnimCtrlPtr(self);
     func_8080032C_bsvan(self);
     func_80800000_bsvan(self);
-    func_8009BB24(self, sp24);
+    baphysics_get_velocity_vec3f(self, sp24);
     if ((bakey_released(self, BUTTON_A) != 0) && (sp24[1] > 0.0f))
     {
         baphysics_reset_gravity(self);
@@ -404,7 +404,7 @@ void func_80800BDC_bsvan(PlayerState* self) {
 
 void func_80800E0C_bsvan(PlayerState* self) {
     baphysics_reset_gravity(self);
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baroll_setIdeal(self, 0.0f);
     bsvan_entrypoint_0(self);
 }
@@ -455,12 +455,12 @@ void func_80800F50_bsvan(PlayerState* self)
 void func_80800F70_bsvan(PlayerState* self) {
     bsvan_entrypoint_1(self);
     baanim_playForDuration_loopSmooth(self, 0xEC, 1.0f);
-    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_UNKNOWN);
+    func_8009FFD8(self, BAANIM_UPDATE_2_SCALE_HORZ, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_E_WIDETURN);
     baanim_setDurationRange(self, 0.3f, 1.5f);
     func_8008C9F0(self, 30.0f, 900.0f, 1.0f, 0.4f);
     func_8008CA30(self, 1.0f);
     yaw_setVelocityBounded(self, 300.0f, 6.5f);
-    func_8009BFE4(self, 1000.0f, 12.0f);
+    bapitch_setAngularVelocity(self, 1000.0f, 12.0f);
     baroll_setAngularVelocity(self, 1000.0f, 12.0f);
 }
 
@@ -474,7 +474,7 @@ void func_80801034_bsvan(PlayerState* self) {
     if (bastick_getZone(self) == BS_STICK_ZONE_ID_0) {
         nextState = 0x11A;
     }
-    if (func_8008E148(self) != 0) {
+    if (bs_slideTimerActive(self)) {
         nextState = _badrone_entrypoint_25(self);
     }
     if (func_8008DD04(self) != 0) {
@@ -629,7 +629,7 @@ void func_8080145C_bsvan(PlayerState* self) {
     {
         nextState = 0x116;
     }
-    if (func_8008E148(self) != 0)
+    if (bs_slideTimerActive(self))
     {
         nextState = _badrone_entrypoint_25(self);
     }
@@ -757,7 +757,7 @@ void func_80801890_bsvan(PlayerState* self)
         sp20 = yaw_get(self);
         if (yaw_getIdeal(self) == sp20)
         {
-            if (func_8008E124(self) != 0)
+            if (bs_isUncontrolled(self) != 0)
             {
                 nextState = 0x119;
             }

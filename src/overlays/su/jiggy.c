@@ -51,7 +51,7 @@ s32 sujiggy_entrypoint_1()
     return 0xB;
 }
 
-u8 sujiggy_entrypoint_2(s32 arg0)
+u8 world_getJiggyRequirement(s32 arg0)
 {
     return D_808008E0_sujiggy[arg0].WorldCost;
 }
@@ -112,7 +112,7 @@ void sujiggy_entrypoint_8(void)
     func_800A9B84();
     func_800A9B8C(0x151, 3);
     sp1C = sujiggy_entrypoint_4(sp24);
-    func_800A9BA0(1, sp1C, sujiggy_entrypoint_5(sp24));
+    demo_playDemo(DEMO_1_JIGGYWIGGY, sp1C, sujiggy_entrypoint_5(sp24));
 }
 
 void sujiggy_entrypoint_9()
@@ -142,7 +142,7 @@ void sujiggy_entrypoint_11(s32 arg0)
     func_800FE844(2U);
     func_800FE734(1U);
     flag_setMultipleValue(FLAG5_D57_UNK, sujiggy_entrypoint_19() + 1, 4);
-    func_800A9BA0(1, sujiggy_entrypoint_4(arg0), sujiggy_entrypoint_5(arg0));
+    demo_playDemo(DEMO_1_JIGGYWIGGY, sujiggy_entrypoint_4(arg0), sujiggy_entrypoint_5(arg0));
 }
 
 s32 sujiggy_entrypoint_12(void)
@@ -211,7 +211,7 @@ void sujiggy_entrypoint_15(s32 arg0, s32 arg1)
     }
     if (arg1 != 0)
     {
-        _glcutDll_entrypoint_6(0x14FU, 0x67U);
+        _glcutDll_entrypoint_6(MAP_14F_IOH_WOODED_HOLLOW, 0x67U);
         return;
     }
     flag_setValueTrue(FLAG_58A_UNK);
@@ -230,8 +230,8 @@ s32 sujiggy_entrypoint_16(void)
     {
         return 0;
     }
-    sp1C = sujiggy_entrypoint_2(sp24);
-    temp_v1 = sp1C - func_800D035C(1);
+    sp1C = world_getJiggyRequirement(sp24);
+    temp_v1 = sp1C - collectable_getCollected(TYPE_1_JIGGY);
     if (temp_v1 > 0)
     {
         sp1C = temp_v1;
@@ -255,8 +255,8 @@ s32 sujiggy_entrypoint_17(void)
     {
         return -1;
     }
-    sp1C = func_800D035C(1);
-    if (sp1C >= sujiggy_entrypoint_2(sp24))
+    sp1C = collectable_getCollected(TYPE_1_JIGGY);
+    if (sp1C >= world_getJiggyRequirement(sp24))
     {
         var_v1 = 1;
     }

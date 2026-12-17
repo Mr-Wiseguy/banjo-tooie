@@ -60,9 +60,9 @@ void func_80800250_bsbbilldrill(PlayerState*);
 void func_80800298_bsbbilldrill(PlayerState*);
 void func_808002DC_bsbbilldrill(PlayerState*, s32);
 void func_808005C0_bsbbilldrill(PlayerState*);
-void bsbbilldrill_entrypoint_0(PlayerState*);
-void bsbbilldrill_entrypoint_1(PlayerState*);
-void bsbbilldrill_entrypoint_2(PlayerState*);
+void bsbbilldrill_end(PlayerState*);
+void bsbbilldrill_init(PlayerState*);
+void bsbbilldrill_update(PlayerState*);
 s32 bsbbilldrill_entrypoint_3(s32);
 
 #endif // __BS_BBILLDRILL_H__

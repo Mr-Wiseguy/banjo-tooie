@@ -3,6 +3,7 @@
 
 #include "common.h"
 
+void func_800BFD6C(GraphicsBuffers*, s32);
 void func_800BFFF4(void);
 
 #endif

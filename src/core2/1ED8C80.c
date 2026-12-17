@@ -29,9 +29,9 @@ void func_800FF3EC(Actor* actor)
 	if (!(actor->unk64_26))
 	{
 		temp_v0 = actor_getActorData(actor);
-		if (temp_v0->unk28_func != NULL)
+		if (temp_v0->destroy_func != NULL)
 		{
-			temp_v0->unk28_func(actor);
+			temp_v0->destroy_func(actor);
 		}
 		actor->unk64_26 = 1;
 	}
@@ -51,7 +51,29 @@ void func_800FF44C(void)
 	}
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED8C80/func_800FF4A4.s")
+void func_800FF4A4(Actor* arg0)
+{
+	ActorMarker* temp_s0;
+	u32 var_s0;
+
+	temp_s0 = arg0->marker;
+	func_8010381C(arg0);
+	func_80103938(arg0);
+	if (arg0->unk7C_0)
+	{
+		func_800D8808(func_80105494(arg0)->unk24_6);
+		func_80105634(arg0);
+	}
+	temp_s0->unk24_22 = 0;
+	func_80104328(arg0);
+	_subaddieaudioloop_entrypoint_2(arg0);
+	func_80104504(arg0);
+	func_80106EE0(arg0);
+	for (var_s0 = 0; var_s0 < 3; var_s0++)
+	{
+		func_80100074(arg0, var_s0, 0U);
+	}
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED8C80/func_800FF564.s")
 
@@ -62,7 +84,7 @@ void func_800FF62C(void)
 	s32 actorIterator;
 	f32 sp40[3];
 	s32 pad;
-	Unk80132ED0* temp_s1;
+	ActorMarker* temp_s1;
 	s32 var_s3;
 
 	if (func_800BEC1C() != 0)
@@ -77,7 +99,7 @@ void func_800FF62C(void)
 	func_8010D1E8();
 	if (func_800DB9B0() != 0)
 	{
-		func_800E3980(sp40);
+		camera_getCoords(sp40);
 	}
 	else
 	{
@@ -88,7 +110,7 @@ void func_800FF62C(void)
 	//Loop through all actors
 	while (actor != NULL)
 	{
-		temp_s1 = actor->unk0;
+		temp_s1 = actor->marker;
 		if (!(actor->unk64_17))
 		{
 			if (actor->unk74_4)
@@ -165,9 +187,9 @@ void func_800FF62C(void)
 
 void func_800FFA3C(Actor* actor)
 {
-	Unk80132ED0* sp1C;
+	ActorMarker* sp1C;
 
-	sp1C = actor->unk0;
+	sp1C = actor->marker;
 	func_800FF3EC(actor);
 	func_800FF4A4(actor);
 	actorList_erase(sp1C->unk18_5);
@@ -175,21 +197,21 @@ void func_800FFA3C(Actor* actor)
 }
 
 
-void func_800FFA88(Unk80132ED0* a0)
+void actorMarker_mark_delete(ActorMarker* a0)
 {
-    actor_mark_delete(func_80106790(a0));
+    actor_mark_delete(actorList_getFromMarker(a0));
 }
 
 void actor_mark_delete(Actor* actor)
 {
 	Actor* temp_v0;
-	Unk80132ED0* temp_a2;
+	ActorMarker* temp_a2;
 	actor->unk64_17 = 1;
 	D_80135A50++;
 	temp_a2 = actor->unk40;
 	if (temp_a2 != 0 && actor->unk6C_9 != 0x243)
 	{
-		temp_v0 = func_80106790((Unk80132ED0*)actor->unk40);
+		temp_v0 = actorList_getFromMarker(actor->unk40);
 		temp_v0->unk64_17 = 1;
 		actor->unk40 = 0;
 		temp_v0->unk40 = 0;
@@ -228,9 +250,10 @@ void func_800FFC14()
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED8C80/func_800FFECC.s")
 
-u32* func_80100074(Actor* a0, u32 a1, u32 a2)
+//Allocate Extra Memory for Additional actor memory
+u32* func_80100074(Actor* actor, u32 index, u32 size)
 {
-    return func_800FFECC(a0,a1,a2);
+	return func_800FFECC(actor, index, size);
 }
 
 void* actor_getAdditionalMem(Actor* actor, u32 arg1)
@@ -245,7 +268,32 @@ void* actor_getAdditionalMem(Actor* actor, u32 arg1)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED8C80/func_801000D8.s")
 
-#pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED8C80/func_80100120.s")
+void func_80100120(Actor* arg0)
+{
+	void (*initFunc)(Actor*);
+
+	if (!(arg0->unk74_21))
+	{
+		initFunc = actor_getActorData(arg0)->init_func;
+		if (initFunc != NULL)
+		{
+			if (arg0->unk70_3)
+			{
+				if (func_80102F74(arg0, 0x80080000) != 0)
+				{
+					func_8010381C(arg0);
+				}
+			}
+			initFunc(arg0);
+			if (arg0->unk64_17) //If we are Marked for deletion
+			{
+				arg0->unk7C_15 = 1;
+				arg0->unk7C_14 = 0;
+			}
+		}
+		arg0->unk74_21 = 1;
+	}
+}
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED8C80/func_801001D8.s")
 
@@ -253,9 +301,9 @@ void* actor_getAdditionalMem(Actor* actor, u32 arg1)
 
 #pragma GLOBAL_ASM("asm/nonmatchings/core2/1ED8C80/func_801002C0.s")
 
-ActorData* actor_getActorData(Actor* arg0)
+ActorData* actor_getActorData(Actor* actor)
 {
-    return (*arg0->pointerToSyscallEntry)();
+    return (*actor->pointerToSyscallEntry)();
 }
 
 int func_8010038C(Actor* actor, f32* arg1)

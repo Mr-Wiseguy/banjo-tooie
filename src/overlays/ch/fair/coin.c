@@ -2,19 +2,19 @@
 extern s32 D_80800150_chfaircoin;
 extern ActorData D_8080015C_chfaircoin;
 
-void func_80800000_chfaircoin(Actor* arg0)
+void chfaircoin_update(Actor* arg0)
 {
     f32 sp2C;
     f32 temp_f0;
 
-    timer_reachedZero((f32*)&arg0->actorData[3]);
-    temp_f0 = ml_map_f(*(f32*)&arg0->actorData[3], arg0->unk58, 0.0f, 0.0f, 1.0f);
+    timer_reachedZero(&arg0->actorDataf[3]);
+    temp_f0 = ml_map_f(arg0->actorDataf[3], arg0->unk58, 0.0f, 0.0f, 1.0f);
     sp2C = temp_f0;
-    func_800EFE50(arg0->position, (f32*)&arg0->actorData[4], (f32*)&arg0->actorData[0], temp_f0);
+    func_800EFE50(arg0->position, &arg0->actorDataf[4], &arg0->actorDataf[0], temp_f0);
     arg0->position[1] += func_8001395C(sp2C * 3.1415927f) * 200.0f;
-    if (*(f32*)&arg0->actorData[3] == 0.0f) {
+    if (arg0->actorDataf[3] == 0.0f) {
         actor_mark_delete(arg0);
-        func_800FC660(0xE);
+        soundEffect_play(0xE);
     }
 }
 

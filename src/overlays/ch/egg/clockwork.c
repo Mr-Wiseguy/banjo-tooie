@@ -151,7 +151,7 @@ void cheggclockwork_entrypoint_3(s32* arg0, s32 arg1, u32 arg2, s32 arg3);
 
 void func_80800000_cheggclockwork(Actor* arg0)
 {
-    func_800F7BC8(((EggNormalData*)actor_getAdditionalMem(arg0, 0U))->unk3A, 0x4D, arg0->unk0);
+    func_800F7BC8(((EggNormalData*)actor_getAdditionalMem(arg0, 0U))->unk3A, 0x4D, arg0->marker);
     func_808007B4_cheggclockwork(arg0);
     _suegg_entrypoint_2(arg0);
 }

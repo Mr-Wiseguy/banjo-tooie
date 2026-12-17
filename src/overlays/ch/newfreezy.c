@@ -1,4 +1,4 @@
-#include "common.h"
+#include "ch/new/freezy.h"
 
 void func_80800000_chnewfreezy()
 {

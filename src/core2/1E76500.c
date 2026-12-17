@@ -16,7 +16,7 @@ s32 func_8009CC18(PlayerState* self, f32* arg1)
 	return 1;
 }
 
-s32 func_8009CC68(PlayerState* self)
+s32 bs_getControlState(PlayerState* self)
 {
 	if (self->unkF0->unk80 == 0)
 	{

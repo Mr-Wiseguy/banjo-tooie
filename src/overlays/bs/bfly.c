@@ -37,7 +37,7 @@ void func_808000AC_bsbfly(PlayerState* self)
 
 void func_80800128_bsbfly(PlayerState* self)
 {
-    if (!func_8009E77C(self, 9))
+    if (!bs_matchesPreviousStateType(self, BS_STATETYPE_9_FLYING))
     {
         _bastatemem_entrypoint_0(self, 0x20);
         _bafly_entrypoint_5(self);
@@ -49,7 +49,7 @@ void func_80800128_bsbfly(PlayerState* self)
 
 void func_80800188_bsbfly(PlayerState* self)
 {
-    if (!func_8009E74C(self, 9))
+    if (!bs_matchesNextStateType(self, BS_STATETYPE_9_FLYING))
     {
         _bafly_entrypoint_4(self);
         _bastatemem_entrypoint_1(self);
@@ -71,7 +71,7 @@ void func_80800188_bsbfly(PlayerState* self)
 void func_80800248_bsbfly(PlayerState* self)
 {
     baanim_playForDuration_once(self, 0x45, 1.4f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f)
     {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
@@ -229,12 +229,12 @@ void func_80800624_bsbfly(PlayerState* self)
             break;
         case 1:
             _bafly_entrypoint_7(self, 1);
-            temp_f0 = ml_normalizeAngle_f(func_8009BFD8(self) - 30.0f);
+            temp_f0 = ml_normalizeAngle_f(bapitch_getIdeal(self) - 30.0f);
             if ((temp_f0 > 80.0f) && (temp_f0 < 300.0f)) 
             {
                 temp_f0 = 300.0f;
             }
-            func_8009BF5C(self, temp_f0);
+            bapitch_setIdeal(self, temp_f0);
             _bafly_entrypoint_21(self);
             if (sp38 != 0)
             {
@@ -314,7 +314,7 @@ void func_80800A24_bsbfly(PlayerState* self, s32 arg1)
             func_8009FFD8(self, 1, 1, 3, 7);
             _bafly_entrypoint_1(self, self->kazfly->unk10, &sp34, 4200);
             yaw_setIdeal(self, sp38 + 180.0f);
-            func_8009BF5C(self, sp34);
+            bapitch_setIdeal(self, sp34);
             baroll_setIdeal(self, 0);
             func_8009BA9C(self, self->kazfly->unk10);
             func_800A0CF4(self, 1);
@@ -380,7 +380,7 @@ s32 func_80800D80_bsbfly(PlayerState* self, s32 arg1)
         arg1 = 0x4C;
     }
     isStable = player_isStable(self);
-    if((func_8009650C(self) == 0) && (isStable == 0)) 
+    if((player_touchingWall(self) == 0) && (isStable == 0)) 
     {
         return arg1;
     }
@@ -389,11 +389,11 @@ s32 func_80800D80_bsbfly(PlayerState* self, s32 arg1)
         switch (isStable) 
         {
             default:
-                func_800963C0(self, &sp38);
-                var_v0 = func_80096628(self);
+                player_getFloorNormal(self, &sp38);
+                var_v0 = player_getFloorProperties(self);
                 break;
             case 0:
-                func_80096440(self, &sp38);
+                player_getWallTouchNormal(self, &sp38);
                 var_v0 = func_80096434(self);
                 break;
         } 
@@ -507,7 +507,7 @@ void func_80801178_bsbfly(PlayerState* self)
 
     func_8009E0DC(self);
     func_8009E100(self);
-    if (func_8009E74C(self, 9) != 0) {
+    if (bs_matchesNextStateType(self, BS_STATETYPE_9_FLYING) != 0) {
         func_808000AC_bsbfly(self);
     }
     temp_v0 = bs_getNextState(self);
@@ -535,7 +535,7 @@ void func_80801208_bsbfly(PlayerState* self)
     func_80095A40(self);
     func_800961AC(self, 1);
     baroll_setIdeal(self, 0.0f);
-    func_8009BF5C(self, 0.0f);
+    bapitch_setIdeal(self, 0.0f);
     baphysics_reset_gravity(self);
     baphysics_reset_terminal_velocity(self);
     func_80093360(self, 0.0f);
@@ -551,7 +551,7 @@ void func_80801334_bsbfly(PlayerState* self)
     f32 sp28[3];
 
     sp34 = BS_STATE_0_INVALID;
-    func_8009BB24(self, &sp28);
+    baphysics_get_velocity_vec3f(self, &sp28);
     switch (self->unk160.word) {
         case 1:
             break;
@@ -782,7 +782,7 @@ void func_80801AEC_bsbfly(PlayerState* self)
     if (anctrl_isAt(baanim_getAnimCtrlPtr(self), 0.1358f) != 0) {
         func_8009DEC0(self, 0x3FF, 0.6f, 0.7f, 0x2710, 0x2EE0);
     }
-    if (func_8009CC68(self) == 0) {
+    if (bs_getControlState(self) == 0) {
         sp2C = BS_STATE_24_FLYING;
     }
     func_800A0024(self);

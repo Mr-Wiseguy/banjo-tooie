@@ -100,9 +100,9 @@ ActorData* chfactoryrobot_entrypoint_2(void)
 //Camera
 void func_80800024_chfactoryrobot(Actor* arg0)
 {
-    ((f32*)arg0->actorData)[5] = 0.0f;
-    ((f32*)arg0->actorData)[7] = 0.0f;
-    ((f32*)arg0->actorData)[6] = 20.0f;
+    (arg0->actorDataf)[5] = 0.0f;
+    (arg0->actorDataf)[7] = 0.0f;
+    (arg0->actorDataf)[6] = 20.0f;
     func_80105010(arg0);
 }
 
@@ -124,7 +124,7 @@ void func_80800058_chfactoryrobot(Actor* arg0)
         arg0->unk50 = 20.0f;
         if (func_808006DC_chfactoryrobot(arg0, 1.0f, 15.0f) != 0)
         {
-            ((f32*)arg0->actorData)[0] = rand_fBounded(1.0f, 1.2f);
+            (arg0->actorDataf)[0] = rand_fBounded(1.0f, 1.2f);
             func_80101FDC(arg0, 2U);
             return;
         }
@@ -132,7 +132,7 @@ void func_80800058_chfactoryrobot(Actor* arg0)
         return;
     case 2:
         func_80800264_chfactoryrobot(arg0);
-        if (timer_reachedZero((f32*)arg0->actorData) != 0)
+        if (timer_reachedZero(arg0->actorDataf) != 0)
         {
             func_80101FDC(arg0, 3U);
             return;
@@ -144,14 +144,14 @@ void func_80800058_chfactoryrobot(Actor* arg0)
         arg0->unk50 = 20.0f;
         if (func_808006DC_chfactoryrobot(arg0, 1.0f, 15.0f) != 0)
         {
-            ((f32*)arg0->actorData)[0] = rand_fBounded(1.0f, 1.2f);
+            (arg0->actorDataf)[0] = rand_fBounded(1.0f, 1.2f);
             func_80101FDC(arg0, 4U);
             return;
         }
         break;
     case 4:
         func_80800264_chfactoryrobot(arg0);
-        if (timer_reachedZero((f32*)arg0->actorData) != 0)
+        if (timer_reachedZero(arg0->actorDataf) != 0)
         {
             func_80101FDC(arg0, 1U);
             return;
@@ -190,7 +190,7 @@ void func_80800264_chfactoryrobot(Actor* arg0)
         var = 0;
     }
     _subaddieDll_entrypoint_4(arg0, var);
-    ((f32*)arg0->actorData)[4] = _subaddieaudioloop_entrypoint_8(arg0, arg0->position, arg0->unk58 > 0.0f, ((f32*)arg0->actorData)[4]);
+    (arg0->actorDataf)[4] = _subaddieaudioloop_entrypoint_8(arg0, arg0->position, arg0->unk58 > 0.0f, (arg0->actorDataf)[4]);
     if (((arg0->unk70_10) != 5) && (arg0->unk58 > 0.0f))
     {
         func_80101FDC(arg0, 5U);
@@ -203,7 +203,7 @@ s32 func_80800360_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
     switch (arg1)
     {
     case 0x40:
-        func_80106790(arg0->unk3C)->unk3C = NULL;
+        actorList_getFromMarker(arg0->unk3C)->unk3C = NULL;
         func_808005D4_chfactoryrobot(arg0);
         func_80107070(arg0, 3);
         break;
@@ -239,14 +239,14 @@ void func_80800424_chfactoryrobot(Actor* arg0, s32 arg1)
     temp_s0 = func_801040D0();
     func_801015D0(arg0);
     func_800DF41C(temp_s0);
-    ml_vec3f_assign_value(sp38, 0U, ((f32*)arg0->actorData)[5], 0);
+    ml_vec3f_assign_value(sp38, 0U, (arg0->actorDataf)[5], 0);
     func_800D93A0(sp28, sp38);
     func_800DFF2C(temp_s0, 0x12, sp28);
-    ml_vec3f_assign_value(sp38, ((f32*)arg0->actorData)[6], 0U, 0);
+    ml_vec3f_assign_value(sp38, (arg0->actorDataf)[6], 0U, 0);
     func_800D93A0(sp28, sp38);
     func_800DFF2C(temp_s0, 0x6C, sp28);
-    func_800AE1E8(arg0->unk0->unk10, func_800B27E0(arg1), temp_s0);
-    func_800DF72C(func_800AE080(arg0->unk0->unk10));
+    func_800AE1E8(arg0->marker->unk10, func_800B27E0(arg1), temp_s0);
+    func_800DF72C(func_800AE080(arg0->marker->unk10));
 }
 
 //Camera
@@ -256,8 +256,8 @@ void func_80800508_chfactoryrobot(Actor* arg0)
 
     //Find Robot Tube
     _subaddiefind_entrypoint_10(arg0, 0x3BF, arg0->unk74_7);
-    temp_v0 = func_80106790(arg0->unk3C);
-    temp_v0->unk3C = arg0->unk0;
+    temp_v0 = actorList_getFromMarker(arg0->unk3C);
+    temp_v0->unk3C = arg0->marker;
     func_80101FDC(temp_v0, 1U);
     func_80103110(temp_v0, 1U);
     arg0->unk70_25 = temp_v0->unk70_25;
@@ -287,11 +287,11 @@ s32 func_808006DC_chfactoryrobot(Actor* arg0, f32 arg1, f32 arg2)
 {
     f32 gamespeed;
     gamespeed = time_getDelta();
-    arg0->unk54 = ml_clamp_f(ml_absNormalizeAngle_f(arg0->unk54), -80.0f, 80.0f);
-    arg0->unk50 = ml_clamp_f(ml_absNormalizeAngle_f(arg0->unk50), -60.0f, 60.0f);
-    ((f32*)arg0->actorData)[5] = func_800F1FF0(((f32*)arg0->actorData)[5], arg0->unk54, 0.15f, gamespeed * arg1, gamespeed * arg2);
-    ((f32*)arg0->actorData)[6] = func_800F1FF0(((f32*)arg0->actorData)[6], arg0->unk50, 0.15f, gamespeed * arg1, gamespeed * arg2);
-    return func_800F20BC(((f32*)arg0->actorData)[5], arg0->unk54, 4.0f);
+    arg0->unk54 = ml_clamp_f(ml_balancedNormalizeAngle_f(arg0->unk54), -80.0f, 80.0f);
+    arg0->unk50 = ml_clamp_f(ml_balancedNormalizeAngle_f(arg0->unk50), -60.0f, 60.0f);
+    (arg0->actorDataf)[5] = func_800F1FF0((arg0->actorDataf)[5], arg0->unk54, 0.15f, gamespeed * arg1, gamespeed * arg2);
+    (arg0->actorDataf)[6] = func_800F1FF0((arg0->actorDataf)[6], arg0->unk50, 0.15f, gamespeed * arg1, gamespeed * arg2);
+    return func_800F20BC((arg0->actorDataf)[5], arg0->unk54, 4.0f);
 }
 
 //Robot
@@ -311,7 +311,7 @@ void func_808007C4_chfactoryrobot(Actor* arg0)
     temp_s1->unk10 = temp_f0;
     temp_s1->unk28 = 1.0f;
     temp_s1->unk24 = 0.0f;
-    ml_vec3f_copy((f32*)arg0->actorData, arg0->position);
+    ml_vec3f_copy(arg0->actorDataf, arg0->position);
     if (arg0->unk7A_5)
     {
         if (func_80105138(arg0, arg0->position, 0, -500.0f, &sp38) != 0)
@@ -327,7 +327,7 @@ void func_808007C4_chfactoryrobot(Actor* arg0)
     }
     func_80801160_chfactoryrobot(arg0, 1);
     arg0->unk64_24 = 0;
-    ((f32*)arg0->actorData)[1] = ((f32*)arg0->actorData)[1] + 300.0f;
+    (arg0->actorDataf)[1] = (arg0->actorDataf)[1] + 300.0f;
     arg0->unk58 = 1.0f;
 }
 
@@ -377,8 +377,8 @@ void func_80800920_chfactoryrobot(Actor* arg0)
                     _chelectricfence_entrypoint_1(arg0, &sp4C);
                 }
             }
-            func_800C8CB8(temp_v0->unk14, arg0->position);
-            func_800C8E84(temp_v0->unk14, D_80802890_chfactoryrobot[rand_percentChance(0.35f)]);
+            light_setPosition(temp_v0->unk14, arg0->position);
+            light_setColors(temp_v0->unk14, D_80802890_chfactoryrobot[rand_percentChance(0.35f)]);
         }
         else if (temp_v0_3 != 0)
         {
@@ -447,7 +447,7 @@ void func_80800920_chfactoryrobot(Actor* arg0)
         case 6:
             break;
         }
-        if (!(arg0->unk64_29) && (temp_v0->unk18 != 0) && (temp_v0->unk20 == 0.0f) && (ml_vec3f_distance_sq(arg0->position, (f32*)arg0->actorData) < 62500.0f))
+        if (!(arg0->unk64_29) && (temp_v0->unk18 != 0) && (temp_v0->unk20 == 0.0f) && (ml_vec3f_distance_sq(arg0->position, arg0->actorDataf) < 62500.0f))
         {
             func_800C8FE0(temp_v0->unk14, 1);
             temp_v0->unk20 = rand_fBounded(1.2f, 1.6f);
@@ -474,7 +474,7 @@ void func_80800DC4_chfactoryrobot(Actor* arg0)
 }
 
 //Robot Event Handler
-s32 func_80800E40_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
+s32 chfactoryrobot_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     FactoryRobotStruct* temp_v0;
     Actor* temp_v0_2;
@@ -498,7 +498,7 @@ s32 func_80800E40_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
             temp_v0->unk18 = arg0->unk64_29;
             break;
         case 0x90:
-            temp_v0_2 = func_80106790(func_80101080());
+            temp_v0_2 = actorList_getFromMarker(func_80101080());
             _chexploder_entrypoint_9(temp_v0_2, 3, 0);
             _chexploder_entrypoint_13(temp_v0_2, 0xAU);
             if (func_80107070(arg0, 3) == 0)
@@ -528,7 +528,7 @@ s32 func_80800E40_chfactoryrobot(Actor* arg0, s32 arg1, s32 arg2)
 }
 
 //Robot
-void func_80800FFC_chfactoryrobot(Actor* arg0, void* arg1)
+void func_80800FFC_chfactoryrobot(Actor* arg0, GraphicsBuffers* arg1)
 {
     FactoryRobotStruct* temp_v0;
     s32 var_s0;
@@ -622,7 +622,7 @@ s32 func_80801278_chfactoryrobot(Actor* arg0)
         if (temp_s1->unk18 == 0)
         {
             if ((temp_s1->unk1C == 0.0f) && (func_800C0638() == 0)
-                && ((arg0->unk64_29) || ((func_8010D248() != 0) && (func_8010C500(arg0) != 0) && (_suchase_entrypoint_0() == arg0->unk0)))) {
+                && ((arg0->unk64_29) || ((func_8010D248() != 0) && (func_8010C500(arg0) != 0) && (_suchase_entrypoint_0() == arg0->marker)))) {
                 temp_s1->unk18 = 1;
                 temp_s1->unk24 = rand_fBounded(2.0f, 4.0f);
 
@@ -636,7 +636,7 @@ s32 func_80801278_chfactoryrobot(Actor* arg0)
                 }
             }
         }
-        else if (!(arg0->unk64_29) && ((func_8010C500(arg0) == 0) || (_suchase_entrypoint_0() != arg0->unk0)))
+        else if (!(arg0->unk64_29) && ((func_8010C500(arg0) == 0) || (_suchase_entrypoint_0() != arg0->marker)))
         {
             temp_s1->unk18 = 0;
             func_80801C7C_chfactoryrobot(arg0);
@@ -650,8 +650,8 @@ s32 func_80801278_chfactoryrobot(Actor* arg0)
     {
         var_f14 = (f32)temp_s1->unk6;
     }
-    ((f32*)arg0->actorData)[3] = func_800F15F8(((f32*)arg0->actorData)[3], var_f14, gamespeed * 150.0f);
-    if (((f32*)arg0->actorData)[3] != 0.0f)
+    (arg0->actorDataf)[3] = func_800F15F8((arg0->actorDataf)[3], var_f14, gamespeed * 150.0f);
+    if ((arg0->actorDataf)[3] != 0.0f)
     {
         if (temp_s1->unk18 != 0)
         {
@@ -660,11 +660,11 @@ s32 func_80801278_chfactoryrobot(Actor* arg0)
                 sp50 = _subaddiejoy_entrypoint_9(arg0, &arg0->unk54, 1);
                 if (temp_s1->unk1C == 0.0f)
                 {
-                    ml_vec3f_getVecFromYaw((f32*)&arg0->actorData[4], arg0->unk54, ((f32*)arg0->actorData)[3] * sp50);
-                    ((f32*)arg0->actorData)[5] = ml_clamp_f(((f32*)arg0->actorData)[1] - arg0->position[1], -300.0f, 300.0f);
+                    ml_vec3f_getVecFromYaw(&arg0->actorDataf[4], arg0->unk54, (arg0->actorDataf)[3] * sp50);
+                    (arg0->actorDataf)[5] = ml_clamp_f((arg0->actorDataf)[1] - arg0->position[1], -300.0f, 300.0f);
                 }
                 else {
-                    ml_vec3f_clear((f32*)&arg0->actorData[4]);
+                    ml_vec3f_clear(&arg0->actorDataf[4]);
                 }
             }
             else {
@@ -676,8 +676,8 @@ s32 func_80801278_chfactoryrobot(Actor* arg0)
                 }
                 temp_s1->unk2C = func_800F1FF0(temp_s1->unk2C, temp_s1->unk30, 0.15f, time_getDelta() * 10.0f, time_getDelta() * 150.0f);
                 arg0->unk54 = temp_f0_2;
-                ml_vec3f_getVecFromYaw((f32*)&arg0->actorData[4], temp_s1->unk2C, ((f32*)arg0->actorData)[3]);
-                ((f32*)arg0->actorData)[5] = ml_clamp_f(((f32*)arg0->actorData)[1] - arg0->position[1], -300.0f, 300.0f);
+                ml_vec3f_getVecFromYaw(&arg0->actorDataf[4], temp_s1->unk2C, (arg0->actorDataf)[3]);
+                (arg0->actorDataf)[5] = ml_clamp_f((arg0->actorDataf)[1] - arg0->position[1], -300.0f, 300.0f);
             }
 
             func_80801954_chfactoryrobot(arg0);
@@ -685,7 +685,7 @@ s32 func_80801278_chfactoryrobot(Actor* arg0)
         }
         else
         {
-            sp44 = (((u32)(u16)arg0->unk0->unk12_1)) & 0xF;
+            sp44 = (((u32)(u16)arg0->marker->unk12_1)) & 0xF;
             if ((func_8001210C(0xF) == sp44) && (rand_percentChance(0.6f) != 0))
             {
                 arg0->unk54 = rand_fBounded(0.0f, 359.0f);
@@ -694,7 +694,7 @@ s32 func_80801278_chfactoryrobot(Actor* arg0)
             timer_reachedZero(&temp_s1->unk24);
             if (temp_s1->unk24 == 0.0f)
             {
-                if (ml_vec3f_distance_sq((f32*)arg0->actorData, arg0->position) > 6400.0f)
+                if (ml_vec3f_distance_sq(arg0->actorDataf, arg0->position) > 6400.0f)
                 {
                     temp_f0_3 = func_80102D78(arg0, arg0->actorData);
                     if (_subaddierouteDll_entrypoint_4(arg0) != 0)
@@ -705,8 +705,8 @@ s32 func_80801278_chfactoryrobot(Actor* arg0)
 
                     temp_s1->unk2C = func_800F1FF0(temp_s1->unk2C, temp_s1->unk30, 0.15f, time_getDelta() * 10.0f, time_getDelta() * 120.0f);
                     arg0->unk54 = temp_f0_3;
-                    ml_vec3f_getVecFromYaw((f32*)&arg0->actorData[4], temp_s1->unk2C, ((f32*)arg0->actorData)[3]);
-                    ((f32*)arg0->actorData)[5] = ml_clamp_f(((f32*)arg0->actorData)[1] - arg0->position[1], -300.0f, 300.0f);
+                    ml_vec3f_getVecFromYaw(&arg0->actorDataf[4], temp_s1->unk2C, (arg0->actorDataf)[3]);
+                    (arg0->actorDataf)[5] = ml_clamp_f((arg0->actorDataf)[1] - arg0->position[1], -300.0f, 300.0f);
                     if (func_8010B990(arg0, 0x504427) & 0x26)
                     {
                         func_80801C7C_chfactoryrobot(arg0);
@@ -729,7 +729,7 @@ s32 func_80801278_chfactoryrobot(Actor* arg0)
         func_80104580(arg0);
     }
 
-    temp_s1->unk28 += 0.7f * (func_800F12D4(((f32*)arg0->actorData)[3] * sp50, 0.0f, 420.0f, 1.0f, 1.1f) - temp_s1->unk28);
+    temp_s1->unk28 += 0.7f * (func_800F12D4((arg0->actorDataf)[3] * sp50, 0.0f, 420.0f, 1.0f, 1.1f) - temp_s1->unk28);
     return 1;
 }
 
@@ -747,9 +747,9 @@ void func_8080183C_chfactoryrobot(Actor* arg0)
     func_80802398_chfactoryrobot(arg0);
     sp2C[0] *= arg0->scale;
     sp2C[1] *= arg0->scale;
-    temp_v0->unk14 = func_800C8A98();
-    func_800C8E84(temp_v0->unk14, &D_80802890_chfactoryrobot);
-    func_800C8CB8(temp_v0->unk14, arg0->position);
+    temp_v0->unk14 = light_createNew();
+    light_setColors(temp_v0->unk14, &D_80802890_chfactoryrobot);
+    light_setPosition(temp_v0->unk14, arg0->position);
     func_800C8F64(temp_v0->unk14, 3);
     func_800C8D4C(temp_v0->unk14, sp2C);
 
@@ -773,7 +773,7 @@ void func_80801954_chfactoryrobot(Actor* arg0)
         temp_s0->unk10 = func_800F1FF0(temp_s0->unk10, arg0->unk54, 0.1f, gamespeed * 0.5f, gamespeed * 150.0f);
         temp_s0->unkC = func_800F1FF0(temp_s0->unkC, arg0->unk54, 0.2f, gamespeed * 4.0f, gamespeed * 400.0f);
     }
-    temp_v0 = func_8010262C(arg0->unk0, 2U);
+    temp_v0 = func_8010262C(arg0->marker, 2U);
     if (temp_v0 != 0)
     {
         func_800E0AFC(temp_v0, 3, 1.0f, 0.0f, temp_s0->unk10, 0.0f);
@@ -910,7 +910,7 @@ void func_80801D7C_chfactoryrobot(Actor* arg0)
             func_80101FDC(arg0, 3U);
             break;
         }
-        if ((func_80106790(arg0->unk3C)->unk58 > 0.0f) && (temp_s2->unk14 == 0))
+        if ((actorList_getFromMarker(arg0->unk3C)->unk58 > 0.0f) && (temp_s2->unk14 == 0))
         {
             _sudialog_entrypoint_0(0x364, 4);
             pad = temp_s2->unk10;
@@ -925,7 +925,7 @@ void func_80801D7C_chfactoryrobot(Actor* arg0)
                             150.0f,
                             800.0f,
                             0,
-                            func_80106790(((s32*)temp_s2)[sp6C])->position
+                            actorList_getFromMarker(((s32*)temp_s2)[sp6C])->position
                         ) != 0
                         )
                     {
@@ -949,14 +949,14 @@ void func_80801D7C_chfactoryrobot(Actor* arg0)
         }
         break;
     case 4:
-        if ((func_8010D23C() != 0) && (func_8010C500(arg0) != 0) && (func_8008FDC4() & 0x08000000))
+        if ((func_8010D23C() != 0) && (func_8010C500(arg0) != 0) && (activePlayer_getFloorProperties() & 0x08000000))
         {
-            _capod_entrypoint_13(arg0->unk0, NULL, 0xCU, 0x30U);
+            _capod_entrypoint_13(arg0->marker, NULL, 0xCU, 0x30U);
             func_80101FDC(arg0, 6U);
             arg0->unk64_20 = 0;
             arg0->unk58 = 1.0f;
             _chmrtannoy_entrypoint_0();
-            _subaddiedialog_entrypoint_11(arg0->unk0, 0x133BU, 7U, arg0->position, 0xA3U);
+            _subaddiedialog_entrypoint_11(arg0->marker, 0x133BU, 7U, arg0->position, 0xA3U);
         }
         break;
     case 6:
@@ -1032,7 +1032,7 @@ void func_808021D4_chfactoryrobot(Actor* arg0, s32 arg1)
     u8 temp_v0;
 
     func_801015D0(arg0);
-    temp_v0 = func_800D731C(arg0->unk0->unk14);
+    temp_v0 = func_800D731C(arg0->marker->unk14);
     sp1F = temp_v0;
     if (temp_v0 != 0) {
         temp_v0_2 = func_800E8C58(((u8*)arg0->actorData)[16]);
@@ -1101,14 +1101,14 @@ s32 func_80802398_chfactoryrobot(Actor* arg0)
         return 0;
     }
     //I think this is getting the tube
-    sp24 = func_80106790(arg0->unk3C);
+    sp24 = actorList_getFromMarker(arg0->unk3C);
     var_v1 = actor_getAdditionalMem(sp24, 0U);
     if (sp24->unk7C_15 == 0)
     {
         func_808025D4_chfactoryrobot(sp24);
         sp24->unk7C_15 = 1;
     }
-    var_v1->unk0[var_v1->unk10] = arg0->unk0;
+    var_v1->unk0[var_v1->unk10] = arg0->marker;
     var_v1->unk10++;
     return 1;
 }
@@ -1130,19 +1130,19 @@ s32 func_80802470_chfactoryrobot(Actor* arg0, s32 arg1)
         return 0;
     }
 
-    temp_v0 = func_80106790(arg0->unk3C);
+    temp_v0 = actorList_getFromMarker(arg0->unk3C);
     sp28 = actor_getAdditionalMem(temp_v0, 0U);
     if ((arg1 != 0) && (sp28->unk12 != 0))
     {
         sp28->unk13--;
         if (!(sp28->unk13))
         {
-            _capod_entrypoint_13(temp_v0->unk0, NULL, 0xFU, 0x30U);
+            _capod_entrypoint_13(temp_v0->marker, NULL, 0xFU, 0x30U);
             func_80101FDC(temp_v0, 7U);
             temp_v0->unk64_20 = 0;
             temp_v0->unk58 = 1.0f;
-            func_800FC660(0x10U);
-            _subaddiedialog_entrypoint_11(temp_v0->unk0, 0x137BU, 0x44U, temp_v0->position, 0xA3U);
+            soundEffect_play(0x10U);
+            _subaddiedialog_entrypoint_11(temp_v0->marker, 0x137BU, 0x44U, temp_v0->position, 0xA3U);
         }
     }
 
@@ -1150,7 +1150,7 @@ s32 func_80802470_chfactoryrobot(Actor* arg0, s32 arg1)
 
     for (index = 0; index < sp28->unk10; index++)
     {
-        if ((s32)arg0->unk0 == sp28->unk0[index])
+        if ((s32)arg0->marker == sp28->unk0[index])
         {
             sp28->unk0[index] = sp28->unk0[--sp28->unk10];
             return 1;
@@ -1194,7 +1194,7 @@ void func_808025D4_chfactoryrobot(Actor* arg0)
     }
     if ((temp_v0->unk12 != 0) && (flag_getValue(FLAG2_6A3_UNK) == 0) && (func_800EA090() == 3))
     {
-        _capod_entrypoint_13(arg0->unk0, NULL, 8U, 0x10U);
+        _capod_entrypoint_13(arg0->marker, NULL, 8U, 0x10U);
         flag_setValueTrue(FLAG2_6A3_UNK);
     }
 }

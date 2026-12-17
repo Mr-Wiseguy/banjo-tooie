@@ -22,13 +22,13 @@ void func_80800010_badust(PlayerState* arg0)
     switch (arg0->dust->unk9)
     {
     case 0:
-        badust_entrypoint_4(arg0, (func_8009BB18(arg0) + 180.0f) - 70.0f, 20.0f);
+        badust_entrypoint_4(arg0, (baphysics_get_target_yaw(arg0) + 180.0f) - 70.0f, 20.0f);
         return;
     case 1:
-        badust_entrypoint_4(arg0, (func_8009BB18(arg0) + 180.0f) - 10.0f, 20.0f);
+        badust_entrypoint_4(arg0, (baphysics_get_target_yaw(arg0) + 180.0f) - 10.0f, 20.0f);
         return;
     case 2:
-        badust_entrypoint_4(arg0, func_8009BB18(arg0) + 180.0f + 50.0f, 20.0f);
+        badust_entrypoint_4(arg0, baphysics_get_target_yaw(arg0) + 180.0f + 50.0f, 20.0f);
         return;
     }
 }
@@ -50,10 +50,10 @@ void badust_entrypoint_1(PlayerState* arg0)
         {
             if (arg0->dust->unk4 != 0)
             {
-                badust_entrypoint_4(arg0, func_8009BB18(arg0) - 20.0f, 20.0f);
+                badust_entrypoint_4(arg0, baphysics_get_target_yaw(arg0) - 20.0f, 20.0f);
                 return;
             }
-            badust_entrypoint_4(arg0, func_8009BB18(arg0) + 20.0f, 20.0f);
+            badust_entrypoint_4(arg0, baphysics_get_target_yaw(arg0) + 20.0f, 20.0f);
         }
     }
 }
@@ -187,13 +187,13 @@ void badust_entrypoint_9(PlayerState* arg0)
     switch (arg0->dust->unk4)
     {
     case 0:
-        badust_entrypoint_4(arg0, func_8009BB18(arg0) - 20.0f, 40.0f);
+        badust_entrypoint_4(arg0, baphysics_get_target_yaw(arg0) - 20.0f, 40.0f);
         break;
     case 1:
-        badust_entrypoint_4(arg0, func_8009BB18(arg0) + 20.0f, 40.0f);
+        badust_entrypoint_4(arg0, baphysics_get_target_yaw(arg0) + 20.0f, 40.0f);
         break;
     case 2:
-        badust_entrypoint_4(arg0, func_8009BB18(arg0), 30.0f);
+        badust_entrypoint_4(arg0, baphysics_get_target_yaw(arg0), 30.0f);
         break;
     }
     arg0->dust->unk4++;

@@ -28,7 +28,7 @@ ActorData* chhoneyb_entrypoint_1(void)
 
 void func_80800018_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
 {
-    _subaddiedialog_entrypoint_11(arg0->unk0, arg1, arg2, arg0->position, 0x9B);
+    _subaddiedialog_entrypoint_11(arg0->marker, arg1, arg2, arg0->position, 0x9B);
     func_80102424(arg0, 2);
 }
 
@@ -59,7 +59,7 @@ void func_8080011C_chhoneyb(Actor* arg0)
 
     func_80090708(2);
     func_80102424(arg0, 3);
-    *(f32*)&arg0->actorData[7] = 1.0f;
+    arg0->actorDataf[7] = 1.0f;
     arg0->unk58 = 0.25f;
     temp_v0 = activePlayer_getMaxHealth();
     arg0->actorData[6] = temp_v0;
@@ -86,7 +86,7 @@ void func_80800194_chhoneyb(Actor* arg0)
 
 void func_80800240_chhoneyb(Actor* arg0)
 {
-    if (_suexpression_entrypoint_20() != 0)
+    if (_suexpression_entrypoint_20(arg0) != NULL)
     {
         _suexpression_entrypoint_8(arg0, 0);
     }
@@ -153,16 +153,16 @@ void func_808002AC_chhoneyb(Actor* arg0)
         }
         break;
     case 3:
-        func_800FA9F4(0, *(f32*)&arg0->actorData[7]);
+        func_800FA9F4(0, arg0->actorDataf[7]);
         func_800D2498(0x119, arg0->actorData[6], arg0->actorData[3]);
         if (func_800D27F4(0x119) != 0)
         {
-            if (*(f32*)&arg0->actorData[7] < 1.0f)
+            if (arg0->actorDataf[7] < 1.0f)
             {
-                *(f32*)&arg0->actorData[7] += (time_getDelta() * 2/*.0f*/);
-                if (*(f32*)&arg0->actorData[7] > 1.0f)
+                arg0->actorDataf[7] += (time_getDelta() * 2/*.0f*/);
+                if (arg0->actorDataf[7] > 1.0f)
                 {
-                    *(f32*)&arg0->actorData[7] = 1.0f;
+                    arg0->actorDataf[7] = 1.0f;
                     func_800C3FC0(0x66C, ml_map_f(*(s32*)&arg0->actorData[6], 1/*.0f*/, 10.0f, 0.8f, 1.5f), 0x7D00);
                 }
             }
@@ -176,7 +176,7 @@ void func_808002AC_chhoneyb(Actor* arg0)
                     return;
                 }
                 arg0->actorData[6]++;
-                *(f32*)&arg0->actorData[7] = 0.0f;
+                arg0->actorDataf[7] = 0.0f;
                 arg0->unk58 = 0.75f;
             }
         }
@@ -195,28 +195,32 @@ void func_8080062C_chhoneyb(Actor* arg0)
 
 void func_80800680_chhoneyb(Actor* arg0)
 {
-    s32 sp1C;
-    s32 sp18;
-    f32 temp_f0;
-    s32 temp_v0;
+	SUEXPRESSION_STRUCT_2* sp1C;
+	s32 sp18;
+	f32 temp_f0;
 
-    temp_v0 = _suexpression_entrypoint_20();
-    sp1C = temp_v0;
-    sp18 = 0;
-    if (temp_v0 != 0)
-    {
-        if ((func_801022E4(arg0) == 0x4AD) && ((temp_f0 = func_80101F24(arg0), (temp_f0 < 0.12f)) || (temp_f0 > 0.97f) || (func_80102320(arg0, 0.55f, 0.7f) != 0)))
-        {
-            sp18 = 1;
-        }
-        if (sp18 != 0)
-        {
-            _suexpression_entrypoint_18(sp1C, 1);
-        }
-        _suexpression_entrypoint_10(sp1C, arg0->unk0, 0);
-    }
+	if (sp1C) {}
+	sp1C = _suexpression_entrypoint_20(arg0);
+	sp18 = FALSE;
+	if (sp1C == NULL)
+	{
+		return;
+	}
+
+	if (func_801022E4(arg0) == 0x4AD)
+	{
+		temp_f0 = func_80101F24(arg0);
+		if ((temp_f0 < 0.12f) || (temp_f0 > 0.97f) || func_80102320(arg0, 0.55f, 0.7f))
+		{
+			sp18 = TRUE;
+		}
+	}
+	if (sp18)
+	{
+		_suexpression_entrypoint_18(sp1C, 1);
+	}
+	_suexpression_entrypoint_10(sp1C, arg0->marker, 0);
 }
-
 
 void func_80800744_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
 {
@@ -321,10 +325,10 @@ s32 func_80800968_chhoneyb(Actor* arg0, s32 arg1, s32 arg2)
         return 3;
     case EVENT_95_ACTOR_SPAWNED:
         _suexpression_entrypoint_12(_suexpression_entrypoint_7(arg0, 0, 0x9B), 60.0f, 20.0f);
-        if ((flag_getValue(0x4E9) == 0) && (_glcutDll_entrypoint_20() == 0))
+        if ((flag_getValue(FLAG_4E9_FTT_HONEY_B) == 0) && (_glcutDll_entrypoint_20() == 0))
         {
             func_8008F8B0();
-            func_8008F904(&func_8010D5DC, arg0->unk0);
+            func_8008F904(&func_8010D5DC, arg0->marker);
             func_8008F8D8(1);
             func_8008F990(&arg0->actorData[0], 300.0f);
             _susubgame_entrypoint_6(arg0, actor_getAdditionalMem(arg0, 1), 1, 0x60, 0);

@@ -769,8 +769,9 @@ ActorData* _chmusicmenu_entrypoint_2();
 ActorData* _chdeflect_entrypoint_0();
 ActorData* _chjadestatue_entrypoint_1();
 ActorData* _chdrawbridgeswitches_entrypoint_2();
+ActorData* _chtestnpc_entrypoint_0();
 
-GetActorData D_80800090_gemarkersDll[0x490] =
+GetActorData D_80800090_gemarkersDll[] =
 {
 	/*0xb6*/ 0x00000000,
 	/*0xb7*/ _chjamjarsdummy_entrypoint_0,
@@ -1944,7 +1945,7 @@ GetActorData D_80800090_gemarkersDll[0x490] =
 
 s32 gemarkersDll_entrypoint_0(PropId arg0)
 {
-    if ((arg0 < 0xB6) || (arg0 >= 0x546))
+    if ((arg0 < 0xB6) || (arg0 >= ARRLEN(D_80800090_gemarkersDll)+0xB6))
     {
         return 0;
     }

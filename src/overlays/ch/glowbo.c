@@ -8,7 +8,7 @@ void func_80800A48_chglowbo(Actor*);
 void func_80800B10_chglowbo(Actor*);
 void func_80800E28_chglowbo(Actor*);
 void func_80800F64_chglowbo(Actor*);
-void func_80801118_chglowbo(Actor*, s32);
+void func_80801118_chglowbo(Actor*, GraphicsBuffers*);
 s32 func_8080115C_chglowbo(Actor*, s32, u32);
 void func_80801258_chglowbo(Actor* );
 
@@ -221,7 +221,7 @@ void func_80800000_chglowbo(Actor* arg0)
     sp18[0] = (s32)sp18[0] * temp_v0->unk8;
     sp18[1] = (s32)sp18[1] * temp_v0->unk8;
     sp18[2] = (s32)sp18[2] * temp_v0->unk8;
-    func_800C8E84(temp_v0->unk4, sp18);
+    light_setColors(temp_v0->unk4, sp18);
 }
 
 void func_8080013C_chglowbo(Actor* arg0)
@@ -336,7 +336,7 @@ void func_808002F4_chglowbo(Actor* arg0)
                 {
                     ml_vec3f_copy(sp54, arg0->position);
                     sp54[1] += 150.0f;
-                    func_800C8CB8(sp74->unk4, sp54);
+                    light_setPosition(sp74->unk4, sp54);
                     func_80800000_chglowbo(arg0);
                 }
                 if (((sp74->unkC <= 0.0f) && (rand_percentChance(0.1f) != 0)) && (func_8010CAC0(arg0->position, 0x5DCU) != 0))
@@ -361,7 +361,7 @@ void func_808002F4_chglowbo(Actor* arg0)
                     sp48[0] = arg0->position[0];
                     sp48[1] = arg0->position[1] + 150.0f;
                     sp48[2] = arg0->position[2];
-                    func_800C8CB8(sp74->unk4, sp48);
+                    light_setPosition(sp74->unk4, sp48);
                     func_80800000_chglowbo(arg0);
                 }
                 if (func_80101E14(arg0, 0.3f) != 0)
@@ -401,7 +401,7 @@ s32 func_80800880_chglowbo(Actor* arg0, s32 arg1, s32 arg2)
         case EVENT_3E_ACTOR_TOUCHED:
             _fxsparkle_entrypoint_1(arg0->position, 6U);
             if (arg0->unk74_29) {
-                _subaddiedialog_entrypoint_11(arg0->unk0, 0xD03U, 0U, arg0->position, 0U);
+                _subaddiedialog_entrypoint_11(arg0->marker, 0xD03U, 0U, arg0->position, 0U);
                 flag_setValueTrue(FLAG_056_STATE_MEGA_GLOWBO);
                 inventory_incrementValue(0x54U);
             }
@@ -421,7 +421,7 @@ s32 func_80800880_chglowbo(Actor* arg0, s32 arg1, s32 arg2)
             sp2C->unk0 = arg2;
             break;
         case 0x55:
-            sp2C->unk4 = func_800C8A98();
+            sp2C->unk4 = light_createNew();
             func_800C8E54(sp2C->unk4, 100.0f, 750.0f);
             sp2C->unk16 = 1;
             sp2C->unk8 = 0.5f;
@@ -459,7 +459,7 @@ void func_80800A48_chglowbo(Actor* arg0)
         arg0->scale = 0.25f;
     }
     GLOWBO_DATA(arg0)->unkC = 100.0f;
-    temp_v0 = func_800C8A98();
+    temp_v0 = light_createNew();
     sp1C->unk4 = temp_v0;
     func_800C8E54(temp_v0, 100.0f, 750.0f);
     sp1C->unk8 = 0.5f;
@@ -482,7 +482,7 @@ void func_80800B10_chglowbo(Actor* arg0)
         return;
     case 3:
         arg0->unk54 = func_800F1DF4(arg0->position, GLOWBO_DATA(arg0)->unk0);
-        GLOWBO_DATA(arg0)->unk14 = func_800EFB8C(arg0->position, GLOWBO_DATA(arg0)->unk0) / 25.0f;
+        GLOWBO_DATA(arg0)->unk14 = ml_get_dist_horiz_vec3f(arg0->position, GLOWBO_DATA(arg0)->unk0) / 25.0f;
         GLOWBO_DATA(arg0)->unk1C = -80.0f;
         func_80801258_chglowbo(arg0);
         GLOWBO_DATA(arg0)->unk14 = 50.0f;
@@ -567,7 +567,7 @@ void func_80800E28_chglowbo(Actor* arg0)
     {
         arg0->scale = 0.25f;
     }
-    arg0->rotation[1] = (func_80090010() + rand_fBounded(-110.0f, 110.0f));
+    arg0->rotation[1] = (activePlayer_getYaw() + rand_fBounded(-110.0f, 110.0f));
     func_8010D254(sp3C);
     ml_vec3f_getVecFromYaw(GLOWBO_DATA(arg0)->unk0, arg0->rotation[1], 400.0f);
     ml_vec3f_add(GLOWBO_DATA(arg0)->unk0, arg0->position);
@@ -616,7 +616,7 @@ void func_80800F64_chglowbo(Actor* arg0)
     }
 }
 
-void func_80801118_chglowbo(Actor* arg0, s32 arg1)
+void func_80801118_chglowbo(Actor* arg0, GraphicsBuffers* arg1)
 {
     func_800DF5D8(0x80, 0x80, 0x80, _subaddiefade_entrypoint_0(arg0));
     func_80101870(arg0, arg1);
@@ -624,7 +624,7 @@ void func_80801118_chglowbo(Actor* arg0, s32 arg1)
 
 s32 func_8080115C_chglowbo(Actor* arg0, s32 arg1, u32 arg2) {
     if (arg1 == 0x4D) {
-        func_800FFA88(arg0->unk0);
+        actorMarker_mark_delete(arg0->marker);
         return 1;
     }
     return 0;
@@ -667,7 +667,7 @@ void func_80801258_chglowbo(Actor* arg0)
         sp44[1] = sp44[1] + var_f20;
     }
 
-    GLOWBO_DATA(arg0)->unkC = func_800EFB8C(arg0->position, GLOWBO_DATA(arg0)->unk0);
+    GLOWBO_DATA(arg0)->unkC = ml_get_dist_horiz_vec3f(arg0->position, GLOWBO_DATA(arg0)->unk0);
     if (var_s1 > 0)
     {
         GLOWBO_DATA(arg0)->unkC = (f32)(GLOWBO_DATA(arg0)->unkC / (f32)var_s1);

@@ -7,6 +7,7 @@
 
 #include "core2/1E691A0.h"
 #include "core2/1E6F080.h"
+#include "core2/1E700B0.h"
 #include "core2/1E75920.h"
 #include "core2/1E76360.h"
 #include "core2/1E77A20.h"
@@ -30,6 +31,7 @@
 #include "ba/playerstate.h"
 #include "ba/drone.h"
 #include "gc/mapsects.h"
+#include "floorproperties.h"
 
 int player_canBeakBarge(PlayerState*);
 int player_canBeakBomb(PlayerState *);
@@ -63,20 +65,21 @@ s32 func_8008DAC8(s32);
 s32 func_8008DAE8(PlayerState*, f32*, f32); 
 int func_8008DC90(PlayerState*, f32*, f32);
 int func_8008DD04(PlayerState *);
-s32 func_8008DD70(PlayerState*);
+s32 player_inFirstPState(PlayerState*);
 s32 func_8008DD90(PlayerState*);
-s32 func_8008DDEC(PlayerState*, f32*, f32);
-s32 func_8008DE24(PlayerState *);
+s32 player_within_horiz_dist(PlayerState*, f32*, f32);
+s32 player_should_wade(PlayerState *);
 s32 func_8008DE44(s32);
+s32 func_8008DE50(PlayerState*);
 s32 func_8008DE74(PlayerState*);
 int func_8008DEA4(PlayerState*, f32*, f32);
-int func_8008DF18(PlayerState *);
+int bs_trotSlideTimerActive(PlayerState *);
 int func_8008DF8C(PlayerState *, s32);
 int player_isStable(PlayerState*);
 s32 func_8008E0C8(PlayerState*);
 int func_8008E0E8(PlayerState*);
-s32 func_8008E124(PlayerState*);
-int func_8008E148(PlayerState*);
+s32 bs_isUncontrolled(PlayerState*);
+int bs_slideTimerActive(PlayerState*);
 s32 func_8008E1A0(PlayerState*);
 int func_8008E1C4(PlayerState*);
 //Are we Solo Banjo

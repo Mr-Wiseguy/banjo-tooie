@@ -145,6 +145,8 @@ typedef struct {
     s16 unk12;
 }unk80804B84;
 
+f32 _chhandcart_entrypoint_1(ActorMarker*);
+
 s32 func_80800000_chhandcart(void);
 s32 func_80800090_chhandcart(void);
 void func_808000B4_chhandcart(Actor* arg0);
@@ -152,7 +154,7 @@ s32 func_80800194_chhandcart(Actor* arg0);
 void func_808002B8_chhandcart(Actor*, s32);
 void func_80800528_chhandcart(Actor*);
 void func_808007F0_chhandcart(Actor* arg0);
-void func_80800998_chhandcart(Actor*, u32, u32, Unk80132ED0*);
+void func_80800998_chhandcart(Actor*, u32, u32, ActorMarker*);
 void func_80800B00_chhandcart(Actor*);
 void func_80800CD0_chhandcart(Actor*);
 void func_80800FA0_chhandcart(Actor*, s32);

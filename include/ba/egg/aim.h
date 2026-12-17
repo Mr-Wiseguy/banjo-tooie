@@ -23,6 +23,6 @@ s32 _baeggaim_entrypoint_0();
 // func_80800264_baeggaim
 void _baeggaim_entrypoint_1(PlayerState*);
 void _baeggaim_entrypoint_2(PlayerState*);
-// baeggaim_entrypoint_3
+void _baeggaim_entrypoint_3(PlayerState*);
 
 #endif // __BA_EGG_AIM__

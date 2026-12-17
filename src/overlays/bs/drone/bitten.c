@@ -25,7 +25,7 @@ void bsdronebitten_entrypoint_1(PlayerState* self) {
 
     _badata_entrypoint_4(self, &sp28, &sp2C);
     baanim_playForDuration_loopSmooth(self, sp28, sp2C);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     baphysics_set_vertical_velocity(self, 900.0f);
     baphysics_set_gravity(self, -1200.0f);
     bastick_pushZone(self);
@@ -46,7 +46,7 @@ void bsdronebitten_entrypoint_3(PlayerState* self) {
     s32 var_t7;
     nextState = BS_STATE_0_INVALID;
     func_80800000_bsdronebitten(self);
-    if (character_includedInTransformMask(self->unk184, 0x201) && player_canGripGrab(self))
+    if (character_includedInTransformMask(self->unk184, ALLOW_BK | ALLOW_BANJO) && player_canGripGrab(self))
     {
         nextState = BS_STATE_A8_GRIP_GRAB_START;
     }
@@ -132,7 +132,7 @@ void bsdronebitten_entrypoint_8(PlayerState* self)
 BanjoStateId func_80800478_bsdronebitten(PlayerState* self, s32 arg1) {
     BanjoStateId var_v0;
 
-    if (func_8008E124(self) != 0) {
+    if (bs_isUncontrolled(self) != 0) {
         var_v0 = _badata_entrypoint_32(self);
     }
     else {

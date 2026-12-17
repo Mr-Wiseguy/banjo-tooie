@@ -46,14 +46,14 @@ void func_808000C8_bsblongleg(PlayerState* self)
 
 void func_8080013C_bsblongleg(PlayerState* self)
 {
-    if (func_8009E77C(self, 8) == 0) {
+    if (bs_matchesPreviousStateType(self, BS_STATETYPE_8_STILT) == 0) {
         func_8009E53C(self, 1, -50.0f);
         bastick_setZoneMax(self, 0, 0.03f);
         bastick_setZoneMax(self, 1, 1.0f);
         func_800A0CF4(self, 1);
         func_800A0CE8(self, 1);
         func_800A0DD0(self, 1);
-        func_8009BFE4(self, 1000.0f, 12.0f);
+        bapitch_setAngularVelocity(self, 1000.0f, 12.0f);
         baroll_setAngularVelocity(self, 1000.0f, 12.0f);
         baflag_set(self, BA_FLAG_3);
         func_800931AC(self, 2);
@@ -63,7 +63,7 @@ void func_8080013C_bsblongleg(PlayerState* self)
 
 void func_80800204_bsblongleg(PlayerState* self)
 {
-    if (func_8009E74C(self, 8) == 0) {
+    if (bs_matchesNextStateType(self, BS_STATETYPE_8_STILT) == 0) {
         _baalarm_free(self);
         func_8009E53C(self, 1, 0.0f);
         bastick_resetZones(self);
@@ -71,7 +71,7 @@ void func_80800204_bsblongleg(PlayerState* self)
         func_800A0CE8(self, 0);
         func_800A0DD0(self, 0);
         func_800931AC(self, 1);
-        func_8009BF5C(self, 0.0f);
+        bapitch_setIdeal(self, 0.0f);
         baroll_setIdeal(self, 0.0f);
         bastatetimer_clear(self, 2);
         func_800C77DC(1);
@@ -199,7 +199,7 @@ void bsblongleg_entrypoint_5(PlayerState* self)
     {
         next_state = 0x27;
     }
-    if (func_8008DF18(self))
+    if (bs_trotSlideTimerActive(self))
     {
         next_state = 0x55;
     }
@@ -269,7 +269,7 @@ void bsblongleg_entrypoint_9(PlayerState* self) {
     if ((bastick_getZone(self) == BS_STICK_ZONE_ID_0) && func_8009BCD4(self, 1.0f)) {
         next_state = 0x26;
     }
-    if (func_8008DF18(self)) {
+    if (bs_trotSlideTimerActive(self)) {
         next_state = 0x55;
     }
     if (bakey_pressed(self, BUTTON_A) && player_isStable(self))
@@ -393,7 +393,7 @@ void bsblongleg_entrypoint_16(PlayerState* self)
     anctrl_setSubrange(anim_ctrl, 0.0f, 0.42f);
     anctrl_setPlaybackType(anim_ctrl, 1);
     anctrl_start(anim_ctrl);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_1_DEFAULT, 3, BA_PHYSICS_6_AIRBORNE);
     if (bastick_distance(self) != 0.0f) {
         yaw_setIdeal(self, bastick_getAngleRelativeToBanjo(self));
     }
@@ -417,7 +417,7 @@ void bsblongleg_entrypoint_17(PlayerState* self) {
     anim_ctrl = baanim_getAnimCtrlPtr(self);
     func_808000C8_bsblongleg(self);
     func_80800064_bsblongleg(self);
-    func_8009BB24(self, sp34);
+    baphysics_get_velocity_vec3f(self, sp34);
     if ((bakey_released(self, 8) != 0) && (sp34[1] > 0.0f)) {
         baphysics_reset_gravity(self);
     }
@@ -500,7 +500,7 @@ void bsblongleg_entrypoint_20(PlayerState* self)
     baphysics_set_horizontal_velocity(self, rotation[0], baphysics_get_target_horizontal_velocity(self));
     func_800A0CF4(self, 1);
     func_800A0CE8(self, 1);
-    func_8009BFE4(self, 1000.0f, 12.0f);
+    bapitch_setAngularVelocity(self, 1000.0f, 12.0f);
     baroll_setAngularVelocity(self, 1000.0f, 12.0f);
     baphysics_set_target_horizontal_velocity(self, 0.0f);
     func_8009D658(self);
@@ -518,11 +518,11 @@ void bsblongleg_entrypoint_21(PlayerState* self)
     func_808000C8_bsblongleg(self);
     func_8009D658(self);
     _batimer_decrement(self, 0);
-    if (func_8008E148(self) != 0) {
-        func_800963C0(self, sp34);
+    if (bs_slideTimerActive(self)) {
+        player_getFloorNormal(self, sp34);
         func_800F1EA4(sp34, &sp44);
         func_8009D2F0(self, 1, 0.5f);
-        baphysics_set_target_horizontal_velocity(self, ml_map_f(func_8009BFD8(self), 20.0f, 60.0f, 550.0f, 700.0f));
+        baphysics_set_target_horizontal_velocity(self, ml_map_f(bapitch_getIdeal(self), 20.0f, 60.0f, 550.0f, 700.0f));
         baphysics_set_target_yaw(self, sp44);
         _badust_entrypoint_1(self);
     } else {

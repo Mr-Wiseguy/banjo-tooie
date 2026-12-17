@@ -5,6 +5,6 @@
 #include "core2/1EB5980.h"
 #include "core2/1EB3750.h"
 
-s32 _chboggykids_entrypoint_0(Actor*);
+s32 _chboggykids_shouldAppear(Actor*);
 
 #endif

@@ -1,0 +1,36 @@
+#ifndef __CH_NEW_FREEZY_H__
+#define __CH_NEW_FREEZY_H__
+
+#include "common.h"
+#include "core1/mlmtx.h"
+#include "core2/1E6B900.h"
+#include "core2/1E875C0.h"
+#include "core2/1E97EF0.h"
+#include "core2/1EA3AA0.h"
+#include "core2/1EAF950.h"
+#include "core2/1EB2840.h"
+#include "core2/1EB2C90.h"
+#include "core2/1EB5980.h"
+#include "core2/1EB5E70.h"
+#include "core2/1EB93C0.h"
+#include "core2/1EBCFC0.h"
+#include "core2/1EC8070.h"
+#include "core2/1ECA640.h"
+#include "core2/1ECB0F0.h"
+#include "core2/1ECBCC0.h"
+#include "core2/1ED8C80.h"
+#include "core2/1EDA900.h"
+#include "core2/1EDB4D0.h"
+#include "core2/1EDCA30.h"
+#include "core2/1EDFED0.h"
+#include "core2/1EE1510.h"
+#include "core2/1EE4020.h"
+#include "core2/1EE5DF0.h"
+#include "core2/anctrl.h"
+#include "fx/twinkle.h"
+#include "su/baddiefade.h"
+#include "su/baddielink.h"
+#include "su/deflect.h"
+
+
+#endif

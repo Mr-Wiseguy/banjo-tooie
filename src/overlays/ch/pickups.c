@@ -102,12 +102,12 @@ void func_80800110_chpickups(Actor* arg0)
             _fxsparkle_entrypoint_1(arg0->position, 5U);
             func_800FC6B0(0xE);
         }
-        func_800F6388(character_getActiveIndex(), arg0->unk6C_9);
+        character_incrementInventByProp(character_getActiveIndex(), arg0->unk6C_9);
         actor_mark_delete(arg0);
     }
 }
 
-void func_808001A0_chpickups(Unk80132ED0* arg0, f32* arg1)
+void func_808001A0_chpickups(ActorMarker* arg0, f32* arg1)
 {
     Actor* temp_s0;
     s32 sp50[3];
@@ -117,7 +117,7 @@ void func_808001A0_chpickups(Unk80132ED0* arg0, f32* arg1)
     f32 var_f16;
     f32 var_f14;
 
-    temp_s0 = func_80106790(arg0);
+    temp_s0 = actorList_getFromMarker(arg0);
     ml_vec3f_to_vec3i(sp50, arg1);
     switch (temp_s0->unk6C_9)
     {
@@ -191,7 +191,7 @@ void func_80800364_chpickups(Actor* arg0)
         arg0->position[1] = var_f12;
         if (arg0->unk70_10 == 4)
         {
-            if ((arg0->unk0->unk24_22 != 0x37) && (arg0->unk0->unk24_22 == 0x67))
+            if ((arg0->marker->unk24_22 != 0x37) && (arg0->marker->unk24_22 == 0x67))
             {
                 event_sendToActorsOfType(0x4A5, 0x7D, 0);
                 actor_mark_delete(arg0);
@@ -207,16 +207,16 @@ void func_80800528_chpickups(Actor* arg0)
 {
     s32 pad;
     f32 sp28[3];
-    if (func_8008FDEC() != arg0->unk0)
+    if (activePlayer_getHeldMarker() != arg0->marker)
     {
-        func_800F63E0(character_getActiveIndex(), arg0->unk6C_9);
+        character_showInventByProp(character_getActiveIndex(), arg0->unk6C_9);
         actor_mark_delete(arg0);
         return;
     }
     if (arg0->unk64_22)
     {
         func_800F5D44(character_getActiveIndex(), sp28);
-        func_808001A0_chpickups(arg0->unk0, sp28);
+        func_808001A0_chpickups(arg0->marker, sp28);
     }
 }
 
@@ -258,7 +258,7 @@ void func_80800638_chpickups(Actor* arg0)
             func_80800364_chpickups(arg0);
             break;
         }
-        if (((u32)arg0->unk0->unk24_22) == 0x1DD)
+        if (((u32)arg0->marker->unk24_22) == 0x1DD)
         {
             if (flag_getValue(0x5A) != 0)
             {

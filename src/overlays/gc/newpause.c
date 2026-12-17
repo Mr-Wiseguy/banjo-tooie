@@ -255,7 +255,7 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 			_gcnewoption_entrypoint_7(&pauseMenu->optionState);
 			break;
 		case 3: //Any Totals Page
-			_gldbstring_entrypoint_2(0x1864U);
+			_gldbstring_free(0x1864U);
 			pauseMenu->textPointer = NULL;
 			func_8080152C_gcnewpause(pauseMenu);
 			break;
@@ -268,11 +268,11 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 			func_80800DE0_gcnewpause(1.1f);
 			func_800C06C4();
 			func_80018634();
-			if (func_800D395C() != 0)
+			if (game_isReplayMinigame() != 0)
 			{
 				pauseMenu->ActivePauseMenuVariant = 4;
 			}
-			else if (func_800D3948() != 0)
+			else if (game_isMultiplayer() != 0)
 			{
 				if (func_800A946C() == 1)
 				{
@@ -332,7 +332,7 @@ void func_80800534_gcnewpause(PauseState* pauseMenu, u32 targetPage)
 			pauseMenu->Timer = 5.0f; //Set The amount of time in seconds to wait before the grunty fade out
 			func_800FCAE0(0x24, 0, 0x7D0);
 			func_800FCA90(0x24);
-			func_800FC660(0x12);
+			soundEffect_play(0x12);
 			func_80801CCC_gcnewpause(pauseMenu);
 			break;
 		}
@@ -539,9 +539,9 @@ void func_80800E10_gcnewpause(PauseState* pauseMenu, u32 a1)
 	if (a1 != 0)
 	{
 		//Display the Jiggy Value
-		func_800D2498(0xD6, func_800D035C(0x1),0);
+		func_800D2498(0xD6, collectable_getCollected(TYPE_1_JIGGY),0);
 		//Display Note Value
-		func_800D2498(0xD0, func_800D035C(0x6),0);
+		func_800D2498(0xD0, collectable_getCollected(TYPE_6_NOTE),0);
 	}
 	else
 	{
@@ -603,7 +603,7 @@ s32 func_80800FA8_gcnewpause(u32 arg0) {
 		if (temp_v0 != 0)
 		{
 			temp_s2 = func_800D27A4(index + 0xE1);
-			if (func_80801844_gcnewpause(temp_v0, func_800D129C(index), index + 0x11, temp_s2, 1, arg0) != 0)
+			if (func_80801844_gcnewpause(temp_v0, collectable_getNumJinjoOfColor(index), index + 0x11, temp_s2, 1, arg0) != 0)
 			{
 				var_s3 = 1;
 			}
@@ -1005,7 +1005,7 @@ s32 func_80801AF8_gcnewpause(u32 arg0)
 	var_a0 = D_80802130_gcnewpause[index].itemType;
 	while (D_80802130_gcnewpause[index].itemType != -1)
 	{
-		temp_v0 = func_800D035C(D_80802130_gcnewpause[index].itemType);
+		temp_v0 = collectable_getCollected(D_80802130_gcnewpause[index].itemType);
 
 		if (temp_v0 != 0 && (func_8080190C_gcnewpause(temp_v0, D_80802130_gcnewpause[index].uiPosition, D_80802130_gcnewpause[index].itemIcon, 5U, (s32)arg0) != 0))
 		{

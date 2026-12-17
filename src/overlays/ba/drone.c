@@ -71,7 +71,7 @@ void badrone_entrypoint_12(PlayerState* self, s32 arg1) {
 
 void badrone_entrypoint_13(PlayerState* self, f32* arg1) {
 	ml_vec3f_copy(self->unk54->unk10, arg1);
-	if ((self->unk54->unk0 == 1) && (func_8009BAF4(self) == 0xC)) {
+	if ((self->unk54->unk0 == 1) && (baphysics_get_physics_type(self) == 0xC)) {
 		_bamovegoto_entrypoint_12(self, arg1);
 	}
 }

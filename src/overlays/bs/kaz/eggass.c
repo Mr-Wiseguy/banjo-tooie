@@ -1,8 +1,7 @@
 #include "bs/kaz/eggass.h"
 
-s32 D_808002C0_bskazeggass[];
 
-void bskazeggass_entrypoint_0(PlayerState *self) {
+void bskazeggass_init(PlayerState *self) {
     _bskaz_entrypoint_1(self);
     baanim_playForDuration_once(self, ASSET_28E_ANIM_BZKAZEGGASS_UNKNOWN, 0.75);
     func_8009FFD8(self, 1, 3, 1, 3);
@@ -11,11 +10,11 @@ void bskazeggass_entrypoint_0(PlayerState *self) {
     func_800A0CDC(self, 1);
     self->unk160.word = 1;
     self->unk15C.word = 1;
-    self->unk164.word = func_80094510(self);
+    self->unk164.word = player_getCurrentEggType(self);
     bainput_enable(self, 5, 0);
 }
 
-void bskazeggass_entrypoint_1(PlayerState *self) {
+void bskazeggass_update(PlayerState *self) {
     BanjoStateId next_state;
     AnimCtrl *sp28;
     s32 sp24;
@@ -55,13 +54,20 @@ void bskazeggass_entrypoint_1(PlayerState *self) {
     bs_setState(self, next_state);
 }
 
-void bskazeggass_entrypoint_2(PlayerState *self) {
+void bskazeggass_end(PlayerState *self) {
     bainput_enable(self, 5, 1);
     baphysics_reset_gravity(self);
     func_800A0CDC(self, 0);
     _bskaz_entrypoint_2(self);
 }
 
-s32 bskazeggass_entrypoint_3(s32 idx) {
+BsScript D_808002C0_bskazeggass[] = {
+    _bskazeggass_end,
+    _bskazeggass_init,
+    _bskazeggass_update,
+    func_80099B94
+};
+
+BsScript bskazeggass_entrypoint_3(s32 idx) {
     return D_808002C0_bskazeggass[idx];
 }

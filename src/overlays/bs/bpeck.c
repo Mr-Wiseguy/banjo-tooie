@@ -23,7 +23,7 @@ void bsbpeck_entrypoint_0(PlayerState* self)
         func_80095588(self, 2);
     }
     baanim_playForDuration_once(self, 0x1A, 0.2f);
-    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORN);
+    func_8009FFD8(self, BAANIM_UPDATE_1_NORMAL, YAW_TYPE_3_BOUNDED, 1, BA_PHYSICS_6_AIRBORNE);
     yaw_setVelocityBounded(self, 1200.0f, 10.0f);
     func_800A0CF4(self, 1);
     baphysics_set_gravity(self, -1400.0f);

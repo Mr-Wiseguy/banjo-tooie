@@ -4,7 +4,7 @@ extern ActorData D_80800770_chjigsaw;
 extern ActorData D_808007B8_chjigsaw;
 
 
-void func_80800000_chjigsaw(Actor* arg0, Unk80132ED0* arg1)
+void func_80800000_chjigsaw(Actor* arg0, ActorMarker* arg1)
 {
     if ((func_8010A6B0(arg0, arg1->unk18_5) != 0) && (flag_getValue(FLAG2_665_UNK) == 0))
     {
@@ -21,7 +21,7 @@ void func_80800070_chjigsaw(Actor* arg0)
         actor_mark_delete(arg0);
         return;
     }
-    func_800D05E4((s32)arg0->unk50, 1, arg0->unk0);
+    collectable_setMarkerForJiggy((s32)arg0->unk50, 1, arg0->marker);
     if (arg0->unk58 != 0.0f)
     {
         func_800FC6B0(0x18U);
@@ -43,7 +43,7 @@ void func_8080011C_chjigsaw(Actor* arg0)
 
 void func_8080017C_chjigsaw(Actor* arg0)
 {
-    func_800D05E4((s32)arg0->unk50, 1, NULL);
+    collectable_setMarkerForJiggy((s32)arg0->unk50, 1, NULL);
     if (arg0->unk6C_0 != 0)
     {
         func_800C8B84(arg0->unk6C_0);
@@ -55,7 +55,7 @@ void func_808001D0_chjigsaw(Actor* arg0)
     func_80105834(arg0);
     func_8080011C_chjigsaw(arg0);
 }
-void func_808001F8_chjigsaw(Actor* arg0)
+void chjigsaw_update(Actor* arg0)
 {
     s32 temp_s1;
     f32 spA0;
@@ -84,7 +84,7 @@ void func_808001F8_chjigsaw(Actor* arg0)
             }
             else
             {
-                arg0->position[1] += *(f32*)&arg0->actorData[7] * spA0;
+                arg0->position[1] += arg0->actorDataf[7] * spA0;
             }
         }
     }
@@ -118,23 +118,23 @@ void func_808001F8_chjigsaw(Actor* arg0)
         {
             ml_vec3f_copy(sp60, arg0->position);
             sp60[1] += 100.0f;
-            func_800C8CB8(arg0->unk6C_0, sp60);
+            light_setPosition(arg0->unk6C_0, sp60);
         }
         func_8080011C_chjigsaw(arg0);
     }
 }
 
-void func_808004A0_chjigsaw(Actor* arg0, s32 arg1)
+void func_808004A0_chjigsaw(Actor* arg0, GraphicsBuffers* arg1)
 {
     f32 sp2C[3];
 
     ml_vec3f_assign_value(sp2C, 0.0f, arg0->unk54, 0.0f);
     func_80101970(arg0);
     func_800DF47C(func_801015D0, arg0);
-    func_800DE448(arg0->position, sp2C, arg0->scale, NULL, func_8010347C(arg0->unk0));
+    func_800DE448(arg0->position, sp2C, arg0->scale, NULL, func_8010347C(arg0->marker));
 }
 
-s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2)
+s32 chjigsaw_eventHandler(Actor* arg0, s32 eventId, s32 arg2)
 {
     f32 sp1C[3];
 
@@ -143,7 +143,7 @@ s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2)
     switch (eventId)
     {
         case EVENT_3E_ACTOR_TOUCHED:
-            func_80800000_chjigsaw(arg0, (Unk80132ED0*)arg2);
+            func_80800000_chjigsaw(arg0, (ActorMarker*)arg2);
             break;
         case 0x12:
             arg0->unk64_19 = (u32)arg2;
@@ -166,11 +166,11 @@ s32 func_80800518_chjigsaw(Actor* arg0, s32 eventId, s32 arg2)
             actor_mark_delete(arg0);
             break;
         case 0x55:
-            arg0->unk6C_0 = func_800C8A98();
+            arg0->unk6C_0 = light_createNew();
             func_800CF9E4((s32)arg0->unk50, 1, arg0->unk6C_0);
             ml_vec3f_copy(&sp1C, arg0->position);
             sp1C[1] += 100.0f;
-            func_800C8CB8(arg0->unk6C_0, &sp1C);
+            light_setPosition(arg0->unk6C_0, &sp1C);
             break;
         default:
             return 0;
@@ -185,7 +185,7 @@ ActorData* chjigsaw_entrypoint_0()
 
 void func_808006CC_chjigsaw(Actor* arg0)
 {
-    if (func_800D395C() != 0)
+    if (game_isReplayMinigame() != 0)
     {
         actor_mark_delete(arg0);
         return;

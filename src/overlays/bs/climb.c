@@ -38,11 +38,12 @@ void func_8080005C_bsclimb(PlayerState* self)
 
 void func_808000E8_bsclimb(PlayerState* self)
 {
-	if (func_8009861C(self) == 2)
+	//Ladder
+	if (player_getClimbType(self) == 2)
 	{
 		func_8009D2D8(self, 3);
 	}
-	else
+	else//Pole
 	{
 		func_8009D2D8(self, 6);
 	}
@@ -63,7 +64,7 @@ void func_808000E8_bsclimb(PlayerState* self)
 
 void func_808001D0_bsclimb(PlayerState* self)
 {
-	if (func_8009E74C(self, 0xA) == 0) {
+	if (bs_matchesNextStateType(self, BS_STATETYPE_A_CLIMB) == 0) {
 		func_800A4E30(self);
 		bastick_resetZones(self);
 		func_8008CA4C(self, BAANIM_UPDATE_1_NORMAL);
@@ -91,8 +92,8 @@ void bsclimb_entrypoint_0(PlayerState* self) {
 	f32 sp24[3];
 
 	activePlayer_getCoords(sp30);
-	func_80098590(self, sp24);
-	if (func_8009E77C(self, 0xA) == 0) {
+	player_getClimbBase_pos(self, sp24);
+	if (bs_matchesPreviousStateType(self, BS_STATETYPE_A_CLIMB) == 0) {
 		func_800F1E6C(sp30, sp24, &sp3C);
 		yaw_setIdeal(self, sp3C);
 		yaw_applyIdeal(self);
@@ -161,24 +162,100 @@ void bsclimb_entrypoint_4(PlayerState* self) {
 	func_808000E8_bsclimb(self);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/bs/climb/bsclimb_entrypoint_5.s")
+void bsclimb_entrypoint_5(PlayerState* arg0)
+{
+	BanjoStateId nextState;
+	f32 sp30[3];
+	f32 sp24[3];
+
+	nextState = BS_STATE_0_INVALID;
+	func_800956B8(arg0);
+	func_8080005C_bsclimb(arg0);
+	if (baanim_isAt(arg0, 0.25f) != 0)
+	{
+		func_80800000_bsclimb(arg0, 0);
+	}
+	if (baanim_isAt(arg0, 0.75f) != 0)
+	{
+		func_80800000_bsclimb(arg0, 1);
+	}
+	if ((func_80800298_bsclimb(arg0) == 0) && (baphysics_get_vertical_velocity(arg0) < 30.0f)) {
+		nextState = 0x4F;
+	}
+	player_getCoords(arg0, sp30);
+	if ((func_8009BB0C(arg0) < 0.0f) && (player_getClimbBase_height(arg0) == sp30[1]))
+	{
+		nextState = BS_STATE_1_IDLE;
+	}
+	if ((func_80098640(arg0) == 2) && (func_8009BB0C(arg0) > 0.0f) && (player_getClimbTop_height(arg0) == sp30[1]))
+	{
+		if (func_800985C4(arg0, sp24) != 0)
+		{
+			nextState = _badrone_entrypoint_23(arg0, sp24);
+		}
+		else
+		{
+			nextState = 0x51;
+		}
+	}
+	if (bakey_pressed(arg0, BUTTON_A) != 0)
+	{
+		nextState = 5;
+	}
+	if (arg0->unk160.word == 0) {
+		nextState = BS_STATE_1_IDLE;
+	}
+	arg0->unk160.word = 0;
+	bs_setState(arg0, nextState);
+}
 
 void bsclimb_entrypoint_6(PlayerState* self)
 {
     func_808001D0_bsclimb(self);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/bs/climb/bsclimb_entrypoint_7.s")
+s32 bsclimb_entrypoint_7(s32 arg0) {
+	return D_8080090C_bsclimb[arg0];
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/bs/climb/bsclimb_entrypoint_8.s")
+void bsclimb_entrypoint_8(PlayerState* arg0) {
+	baanim_playForDuration_loopSmooth(arg0, 0xB2, 2.64f);
+	func_8008CA4C(arg0, BAANIM_UPDATE_1_NORMAL);
+	func_808000E8_bsclimb(arg0);
+	baphysics_set_type(arg0, BA_PHYSICS_7_FREEZE);
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/bs/climb/bsclimb_entrypoint_9.s")
+void bsclimb_entrypoint_9(PlayerState* arg0) {
+	BanjoStateId nextState;
+
+	nextState = BS_STATE_0_INVALID;
+	if (bs_getControlState(arg0) == 0)
+	{
+		nextState = 0x4F;
+	}
+	bs_setState(arg0, nextState);
+}
 
 void bsclimb_entrypoint_10(PlayerState* self)
 {
     func_808001D0_bsclimb(self);
 }
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/bs/climb/bsclimb_entrypoint_11.s")
+s32 bsclimb_entrypoint_11(s32 arg0) {
+	return D_8080091C_bsclimb[arg0];
+}
 
-#pragma GLOBAL_ASM("asm/nonmatchings/overlays/bs/climb/bsclimb_entrypoint_12.s")
+void bsclimb_entrypoint_12(PlayerState* arg0)
+{
+	if (func_8009E6EC(arg0) == 0xC)
+	{
+		arg0->unk160.word = 1;
+	}
+	else
+	{
+		func_80099B94(arg0);
+		return;
+	}
+	func_8009E830(arg0, 1);
+	bs_setState(arg0, BS_STATE_0_INVALID);
+}

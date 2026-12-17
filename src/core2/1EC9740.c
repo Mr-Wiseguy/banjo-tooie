@@ -13,14 +13,14 @@ void func_800EFE50(f32* arg0, f32* arg1, f32* arg2, f32 arg3)
     }
 }
 
-int func_800EFED0(f32* arg0, f32* arg1, f32* arg2)
+int ml_vec3f_within_bounds(f32* bound0, f32* bound1, f32* point)
 {
-    return arg0[0] < arg2[0]
-        && arg2[0] < arg1[0]
-        && arg0[1] < arg2[1]
-        && arg2[1] < arg1[1]
-        && arg0[2] < arg2[2]
-        && arg2[2] < arg1[2];
+    return bound0[0] < point[0]
+        && point[0] < bound1[0]
+        && bound0[1] < point[1]
+        && point[1] < bound1[1]
+        && bound0[2] < point[2]
+        && point[2] < bound1[2];
 }
 
 int position_isWithinRangeOf(f32* arg0, f32 arg1, f32* arg2)
@@ -29,7 +29,7 @@ int position_isWithinRangeOf(f32* arg0, f32 arg1, f32* arg2)
     //Get Diff
     ml_getdiff_vec3f(diff, arg2, arg0);
     //Compare squared length
-    return ml_vec3f_magnitude_sq(diff) <= (arg1 * arg1);
+    return ml_vec3f_magnitude_sq(diff) <= SQ(arg1);
 }
 
 int func_800F0008(f32* arg0, f32 arg1, f32* arg2, f32 arg3)
@@ -39,15 +39,15 @@ int func_800F0008(f32* arg0, f32 arg1, f32* arg2, f32 arg3)
 
     ml_getdiff_vec3f(diff, arg0, arg2);
     temp_f2 = arg1 + arg3;
-    return ml_vec3f_magnitude_sq(diff) <= (temp_f2 * temp_f2);
+    return ml_vec3f_magnitude_sq(diff) <= SQ(temp_f2);
 }
 
-int func_800F0064(f32* arg0, f32 arg1, f32* arg2)
+int ml_vec3f_within_horizontal_distance(f32* point0, f32 dist, f32* point1)
 {
     s32 var_v0;
 
     var_v0 = 0;
-    return func_800EFC7C(arg0, arg2) < (arg1 * arg1);
+    return ml_get_dist_sq_horiz_vec3f(point0, point1) < SQ(dist);
 }
 
 int func_800F00A4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32* arg4)
@@ -56,17 +56,17 @@ int func_800F00A4(f32* arg0, f32 arg1, f32 arg2, f32 arg3, f32* arg4)
     {
         return 0;
     }
-    return func_800EFC7C(arg0, arg4) < (arg1 * arg1);
+    return ml_get_dist_sq_horiz_vec3f(arg0, arg4) < SQ(arg1);
 }
 
-//ml_vec3w_within_horizontal_distance
-int func_800F0130(s32* arg0, s32 arg1, s32* arg2)
+//ml_vec3i_within_horizontal_distance
+int ml_vec3i_within_horizontal_distance(s32* point0, s32 dist, s32* point1)
 {
     s32 diff[3];
 
-    diff[0] = arg2[0] - arg0[0];
-    diff[2] = arg2[2] - arg0[2];
-    return ((diff[0] * diff[0]) + (diff[2] * diff[2])) < (arg1 * arg1);
+    diff[0] = point1[0] - point0[0];
+    diff[2] = point1[2] - point0[2];
+    return (SQ(diff[0]) + SQ(diff[2])) < SQ(dist);
 }
 
 void func_800F018C(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
@@ -142,7 +142,7 @@ void func_800F03AC(f32* arg0, f32* arg1, f32* arg2, f32* arg3)
     ml_getdiff_vec3f(arg0, arg3, sp1C);
 }
 
-void func_800F0410(f32* arg0, f32* arg1, f32* arg2)
+void func_800F0410(f32* arg0, f32 tri[3][3], f32* arg2)
 {
     f32 sp54;
     f32 sp50;
@@ -151,9 +151,9 @@ void func_800F0410(f32* arg0, f32* arg1, f32* arg2)
     f32 sp34[3];
     f32 sp28[3];
 
-    func_800F0274(sp40, arg1, &arg1[3], arg2);
-    func_800F0274(sp34, &arg1[3], &arg1[6], arg2);
-    func_800F0274(sp28, &arg1[6], arg1, arg2);
+    func_800F0274(sp40, tri[0], tri[1], arg2);
+    func_800F0274(sp34, tri[1], tri[2], arg2);
+    func_800F0274(sp28, tri[2], tri[0], arg2);
     sp54 = ml_vec3f_distance_sq(sp40, arg2);
     sp50 = ml_vec3f_distance_sq(sp34, arg2);
     temp_f0 = ml_vec3f_distance_sq(sp28, arg2);
@@ -254,7 +254,7 @@ s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5
     ml_getdiff_vec3f(sp68, arg1, arg2);
     ml_getdiff_vec3f(sp5C, sp68, sp74);
     sp48 = (sp74[0] * sp5C[0]) + (sp74[2] * sp5C[2]);
-    sp44 = (sp5C[0] * sp5C[0]) + (sp5C[2] * sp5C[2]);
+    sp44 = SQ(sp5C[0]) + SQ(sp5C[2]);
     if (sp44 != 0.0f)
     {
         if (-sp48 / sp44 < 0.0f)
@@ -271,7 +271,7 @@ s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5
             ml_vec3f_copy(sp50, sp68);
         }
         temp_f2 = arg3 * arg3;
-        sp40 = (sp50[0] * sp50[0]) + (sp50[2] * sp50[2]);
+        sp40 = SQ(sp50[0]) + SQ(sp50[2]);
         if (temp_f2 < sp40)
         {
             return 0;
@@ -295,7 +295,7 @@ s32 func_800F0734(f32* arg0, f32* arg1, f32* arg2, f32 arg3, f32 arg4, f32* arg5
         }
         return 0;
     }
-    if (func_800F0064(arg0, arg3, arg2) != 0)
+    if (ml_vec3f_within_horizontal_distance(arg0, arg3, arg2) != 0)
     {
         if ((arg0[1] < arg2[1]) && (arg2[1] < arg1[1]))
         {
@@ -341,7 +341,7 @@ s32 func_800F0BD0(f32* arg0, f32* arg1, f32 arg2, f32 arg3)
 f32 func_800F0C68(s32 arg0, f32* arg1, f32 arg2, f32 arg3)
 {
     ml_vec3f_normalizeMagnitude(arg1);
-    return arg2 / sqrtf((arg2 * arg2) + (arg3 * arg3));
+    return arg2 / sqrtf(SQ(arg2) + SQ(arg3));
 }
 
 s32 func_800F0CB4(f32* arg0, f32* arg1, f32* arg2, f32* arg3)

@@ -261,14 +261,14 @@ void func_80800748_chwarppad(Actor* arg0)
                     sp34 = 0xCEF;
                 }
                 func_80800F34_chwarppad(arg0, 5, 1);
-                _subaddiedialog_entrypoint_11(arg0->unk0, sp34, 0xF, NULL, 0);
+                _subaddiedialog_entrypoint_11(arg0->marker, sp34, 0xF, NULL, 0);
             }
         }
         break;
     case 2:
         if ((flag_getValue(FLAG_3EE_FTT_FIRST_WARP_AVAILABLE) == 0) && !(arg0->unk74_30))
         {
-            if (_subaddiedialog_entrypoint_11(arg0->unk0, func_808000B4_chwarppad(arg0) == 0 ? 0xCED : 0xCEE, 0xA, arg0->position, 0) != 0)
+            if (_subaddiedialog_entrypoint_11(arg0->marker, func_808000B4_chwarppad(arg0) == 0 ? 0xCED : 0xCEE, 0xA, arg0->position, 0) != 0)
             {
                 arg0->unk74_30 = 1;
                 func_808003B8_chwarppad(arg0);
@@ -479,7 +479,7 @@ void func_80800F34_chwarppad(Actor* arg0, s32 arg1, s32 arg2)
     if (!(arg0->unk64_20))
     {
         ml_vec3f_assign_value(sp2C, 0.0f, func_8010CD28(arg0), 0.0f);
-        _capod_entrypoint_2(arg0->unk0, 0x1AU, 0);
+        _capod_entrypoint_2(arg0->marker, 0x1AU, 0);
         _capod_entrypoint_8(1);
         _capod_entrypoint_9(0, &D_8080134C_chwarppad);
         _capod_entrypoint_10(0, arg0->position);

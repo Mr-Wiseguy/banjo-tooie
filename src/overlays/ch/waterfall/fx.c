@@ -22,10 +22,10 @@ void func_8080000C_chwaterfallfx(Actor* arg0)
     ml_vec2f_to_vec3f(sp34, sp40);
 
     ml_vec3f_apply_scale(sp34, arg0->unk74_7);
-    ml_vec3f_sum((f32*)&arg0->actorData[4], arg0->position, sp34);
+    ml_vec3f_sum(&arg0->actorDataf[4], arg0->position, sp34);
     ml_getdiff_vec3f(arg0->actorData, arg0->position, sp34);
     temp_f0 = ml_vec3f_distance(&arg0->actorData[4], arg0->actorData);
-    ((f32*)arg0->actorData)[7] = 0.6f * temp_f0;
+    (arg0->actorDataf)[7] = 0.6f * temp_f0;
     temp_f0 /= 25.0f;
     temp_f0 += 8.0f;
     arg0->actorData[3] = (s32)temp_f0;
@@ -36,7 +36,7 @@ void func_8080000C_chwaterfallfx(Actor* arg0)
     arg0->unk50 = (f32)((s32)temp_f0 * 1.5f);
 }
 
-void func_80800148_chwaterfallfx(Actor* arg0)
+void chwaterfallfx_update(Actor* arg0)
 {
     _subaddieaudioloop_entrypoint_5(arg0, arg0->position, 1, 0xC80, &D_80800458_chwaterfallfx);
     if (arg0->unk5F != 0)
@@ -57,7 +57,7 @@ void func_80800148_chwaterfallfx(Actor* arg0)
     }
 }
 
-s32 func_808001E4_chwaterfallfx(s32 arg0, s32 arg1, s32 arg2) 
+s32 chwaterfallfx_eventHandler(Actor* arg0, s32 arg1, s32 arg2)
 {
     return 0;
 }
@@ -71,8 +71,8 @@ void func_808001F8_chwaterfallfx(Actor* arg0)
     f32 sp80[3];
 
 
-    func_800E3980(spA4);
-    if ((ml_vec3f_distance_sq(arg0->position, spA4) < 2.5e7f) && (func_800E3E8C(arg0->position, ((f32*)arg0->actorData)[7])))
+    camera_getCoords(spA4);
+    if ((ml_vec3f_distance_sq(arg0->position, spA4) < 2.5e7f) && (func_800E3E8C(arg0->position, (arg0->actorDataf)[7])))
     {
         temp_fp = func_800B5BE4(0x23);
         var_s4 = 0;

@@ -5,9 +5,9 @@ extern MoveData D_808001E0_chmole_maya[];
 extern ActorData D_80800210_chmole_maya;
 extern ActorData D_80800258_chmole_maya;
 
-void func_80800000_chmole_maya(Actor* a0, u32 a1, u32 a2)
+void chmole_maya_eventHandler(Actor* a0, u32 a1, u32 a2)
 {
-	_sumole_entrypoint_3(a0, a1, a2, D_808001E0_chmole_maya);
+	_sumole_eventHandler(a0, a1, a2, D_808001E0_chmole_maya);
 }
 
 void func_80800024_chmole_maya(Actor* a0)
@@ -33,8 +33,8 @@ void func_808000C0_chmole_maya(Actor* actor)
     {
         actor->unk7C_14 = 0;
         flag_setValueTrue(FLAG_506_FTT_CS_JAMJARS);
-        _subaddiedialog_entrypoint_11(actor->unk0, 0xDBFU, 0xCU, actor->position, 0x6FU);
-        _capod_entrypoint_13(actor->unk0, NULL, 0xBU, 0x20U);
+        _subaddiedialog_entrypoint_11(actor->marker, 0xDBFU, 0xCU, actor->position, 0x6FU);
+        _capod_entrypoint_13(actor->marker, NULL, 0xBU, 0x20U);
     }
 }
 
